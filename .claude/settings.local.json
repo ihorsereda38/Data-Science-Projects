@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bash \"/c/Users/Ihor/AppData/Local/Temp/claude/C--Users-Ihor-Desktop-Data-Science-Projects/ac8f7ab3-3877-4fde-9b46-fa5f5b7efe4b/scratchpad/restructure.sh\")",
+      "Bash(python -c \"import json; json.load\\(open\\('17_gradient-boosting-tabular-competition/Solution17.ipynb', encoding='utf-8'\\)\\); print\\('valid JSON'\\)\")"
+    ]
+  }
+}
