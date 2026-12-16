@@ -47,12 +47,12 @@ The "Telco Customer Churn" dataset (Kaggle / IBM sample dataset), ~7,000 custome
 - Interpretation and write-up: 1 hr
 
 ## Evaluation checklist
-- [ ] Preprocessing is done inside a `Pipeline`/`ColumnTransformer`, fit only on training data
-- [ ] A naive baseline is reported alongside the model for comparison
-- [ ] At least 4 classification metrics are reported, not just accuracy
-- [ ] A precision-recall curve is plotted and a threshold decision is explicitly justified
-- [ ] At least 5 coefficients are converted to odds ratios and interpreted
-- [ ] The stakeholder memo recommends a specific, actionable threshold/action
+- [+] Preprocessing is done inside a `Pipeline`/`ColumnTransformer`, fit only on training data
+- [+] A naive baseline is reported alongside the model for comparison
+- [+] At least 4 classification metrics are reported, not just accuracy
+- [+] A precision-recall curve is plotted and a threshold decision is explicitly justified
+- [+] At least 5 coefficients are converted to odds ratios and interpreted
+- [+] The stakeholder memo recommends a specific, actionable threshold/action
 
 ## Common pitfalls
 - Reporting accuracy as the headline metric on an imbalanced target.
