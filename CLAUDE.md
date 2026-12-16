@@ -71,3 +71,16 @@ When he starts working on a project, ask **1–2 knowledge-check questions** fro
 ## 9. Writing briefs
 
 Writing or rewriting project briefs (`NN_*.md`, BCI modules) is curriculum design, not solving — do it fully. Briefs never contain solution code, consistent with the README.
+
+## 10. Concept documents (`CONCEPTS.md`)
+
+Every project folder gets a `CONCEPTS.md` (+ `CONCEPTS_answers.md`), written one phase ahead of the learner. Pilot and reference format: [B01](B01_signals-dsp-fundamentals/CONCEPTS.md). Writing them is curriculum design (rule 9) — do it fully. Format chosen by Ihor:
+- **Part A — Map:** concepts per milestone, prerequisite check, targeted reading list.
+- **Part B — Concepts:** ~60 % workbook (derivations with ✏️ exercises, answers in `CONCEPTS_answers.md`), ~40 % textbook (deep, continuous explanation). Go deep: derive *how* things are computed (e.g. how logistic-regression coefficients are fitted), don't just name them.
+- **Part C — Readiness self-test:** questions only, no answers.
+
+Boundaries, so the document stays H0 and does not repeat the `Churn_concepts_guide.docx` problem:
+- Toy / synthetic examples only — never the project's dataset, never its results.
+- Anything that *is* a milestone deliverable (a derivation, a trade-off paragraph, an implementation) is a 🔒 item: guided steps or guiding questions only, no answer in either file.
+- No code for learning-goal parts. Incidental how-tos (loading, units, channel names) may be given directly.
+- Using `CONCEPTS.md` does not lower *P* in the evaluation.

@@ -79,3 +79,21 @@ One-sentence summary: The cleanest and most methodologically correct project so 
 1. **Redo milestone 8 properly** (~30 min): show the key features (contract, tenure, internet service, payment method, monthly charges) for the 10 customers, and explain each wrong prediction from those values.
 2. **Close the understanding gap without the guide** (~30 min): answer knowledge-check questions 2 and 3 in a markdown cell, then rewrite the odds-ratio part of `notes.md` in your own words.
 3. **Hygiene** (~15 min): don't overwrite `X`/`X_train` in the stretch section; replace "not significant" with what you actually measured; update `notes.md`; let Claude remove `.venv` from git.
+
+## Knowledge check results (2026-12-16, first attempt)
+| Q | Result | Note |
+|---|---|---|
+| 1 | Partial (2/4) | Leakage named. Wrong mechanism: tuning on test does not hurt training, it makes the test estimate optimistic. "CV model less overfitted" is not the reason. |
+| 2 | Partial (2/4) | Odds 0.2/0.8 = 1/4 and ×3.41 correct; stopped at odds 0.85 and called it the answer — never converted back to a probability. |
+| 3 | Not shown (0.5/4) | Restated the fact, no derivation. |
+| 4 | Not shown (0.5/4) | No ranking-vs-calibration distinction. |
+
+Re-ask Q2–Q4 at the next session start.
+
+### Second attempt (same day, with H1/H2 nudges)
+| Q | Result | Note |
+|---|---|---|
+| 1 | Partial (2/4) | Still frames it as "biases further training"; out-of-fold mechanism given by tutor (H2), not by learner. |
+| 2 | Solved (4/4) | odds/(1+odds) = 3.41/7.41 ≈ 46 %. |
+| 3 | Partial (2.5/4) | Logit derived correctly (one step skipped); odds(x+1)/odds(x) = e^β not done. |
+| 4 | Partial (2.5/4) | Intercept up and mean probability up are correct; link "constant shift → ranking unchanged → AUC unchanged" and the calibration definition missing. |
