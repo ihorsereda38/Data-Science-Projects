@@ -1,6 +1,6 @@
 # 22. Recommender Systems — Collaborative Filtering Movie Recommender
 
-**Tier:** Intermediate (22/50) | **Estimated time:** 8 hours | **Prerequisites:** [10. K-Means Clustering](../10_kmeans-clustering-customer-segmentation/10_kmeans-clustering-customer-segmentation.md), [11. Dimensionality Reduction](../11_dimensionality-reduction-pca-tsne/11_dimensionality-reduction-pca-tsne.md)
+**Tier:** Intermediate (22/50) | **Estimated time:** 8 hours | **Prerequisites:** [10. K-Means Clustering](../10_kmeans-clustering-customer-segmentation/10_kmeans-clustering-customer-segmentation.md), [11. Spatial Decomposition of EEG](../11_eeg-spatial-decomposition-pca-ica-tsne/11_eeg-spatial-decomposition-pca-ica-tsne.md)
 
 ## Objective
 Build a movie recommender system progressing through three classical approaches — popularity-based, user/item collaborative filtering, and matrix factorization — on real user rating data, and evaluate them with recommendation-specific metrics rather than plain accuracy.

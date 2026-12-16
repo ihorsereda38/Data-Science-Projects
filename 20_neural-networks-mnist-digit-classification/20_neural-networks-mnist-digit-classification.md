@@ -1,6 +1,6 @@
 # 20. Neural Networks From Scratch — Handwritten Digit Classification (MNIST)
 
-**Tier:** Intermediate (20/50) | **Estimated time:** 9 hours | **Prerequisites:** [11. Dimensionality Reduction](../11_dimensionality-reduction-pca-tsne/11_dimensionality-reduction-pca-tsne.md), [12. Regularization](../12_regularization-hyperparameter-tuning-housing/12_regularization-hyperparameter-tuning-housing.md)
+**Tier:** Intermediate (20/50) | **Estimated time:** 9 hours | **Prerequisites:** [11. Spatial Decomposition of EEG](../11_eeg-spatial-decomposition-pca-ica-tsne/11_eeg-spatial-decomposition-pca-ica-tsne.md), [12. Regularization](../12_regularization-hyperparameter-tuning-housing/12_regularization-hyperparameter-tuning-housing.md)
 
 ## Objective
 Understand neural networks from the ground up by first implementing a basic feedforward network's forward and backward pass with plain `numpy` (no deep learning framework), then reproducing it with a real framework (Keras/PyTorch) on MNIST — so the framework never feels like magic.

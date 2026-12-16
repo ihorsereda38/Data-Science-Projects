@@ -1,6 +1,6 @@
 # 17. Gradient Boosting Machines — Kaggle-Style Tabular Competition
 
-**Tier:** Intermediate (17/50) | **Estimated time:** 9–10 hours | **Prerequisites:** [08. Decision Trees & Random Forests](../08_decision-trees-random-forests-loan-default/08_decision-trees-random-forests-loan-default.md), [09. Model Evaluation](../09_model-evaluation-cross-validation-medical-diagnosis/09_model-evaluation-cross-validation-medical-diagnosis.md)
+**Tier:** Intermediate (17/50) | **Estimated time:** 9–10 hours | **Prerequisites:** [08. Decision Trees & Random Forests](../08_decision-trees-random-forests-loan-default/08_decision-trees-random-forests-loan-default.md), [09. Evaluating BCI Decoders](../09_bci-decoder-evaluation-cross-validation/09_bci-decoder-evaluation-cross-validation.md)
 
 ## Objective
 Enter (or replicate) a real Kaggle tabular competition and build a competitive gradient boosting solution using XGBoost and LightGBM, including proper cross-validation, early stopping, hyperparameter tuning, and ensembling — the modern default toolkit for structured/tabular ML.
@@ -59,6 +59,15 @@ An active or past Kaggle "Playground Series" competition, or a well-known past c
 - Setting early stopping using the same fold used for final scoring, inflating your CV estimate.
 - Chasing marginal hyperparameter gains for hours while ignoring much larger available gains from feature engineering.
 - Building an ensemble from two highly correlated models (e.g., two XGBoost runs with slightly different seeds) and being surprised it barely helps — diverse models ensemble better than near-duplicates.
+
+## Shortened scope (BCI path)
+This project is **shortened** to ≈ 5 h in the [BCI roadmap](../BCI_ROADMAP.md): do milestones 1, 3, 4, 5 and 8 (baseline, early stopping inside CV, tuning, XGBoost vs. LightGBM, CV-vs-leaderboard reflection). Do milestones 2, 6 and 7 only as a short paragraph each, and skip the stretch goals. Use the saved time for the bridge.
+
+## BCI bridge (≈ 1.5 h): boosting vs. linear decoders on EEG features
+1. Take the band-power features of BNCI2014_001 from project 09 / B04 (left vs. right, both sessions).
+2. Compare LightGBM (early stopping inside each training fold) with shrinkage-LDA and with CSP + LDA from B04, within-session (run-grouped CV) and cross-session.
+3. Test the difference across the 9 subjects (paired Wilcoxon, as in project 09).
+4. Write 5–8 sentences: why do boosted trees, the default winner on tabular data, usually *not* beat linear decoders on EEG? Consider sample size per subject, feature structure (band power is roughly log-normal and linearly separable), and non-stationarity between sessions.
 
 ## Stretch goals
 - Add CatBoost to the comparison, particularly if your dataset has many high-cardinality categorical features (CatBoost's native categorical handling is a real differentiator).

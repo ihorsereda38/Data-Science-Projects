@@ -1,6 +1,6 @@
 # 30. Fairness, Bias & Ethics in ML — Auditing a Model for Discriminatory Bias
 
-**Tier:** Advanced (30/50) | **Estimated time:** 9 hours | **Prerequisites:** [25. Model Interpretability](../25_model-interpretability-shap-lime-credit-risk/25_model-interpretability-shap-lime-credit-risk.md), [09. Model Evaluation](../09_model-evaluation-cross-validation-medical-diagnosis/09_model-evaluation-cross-validation-medical-diagnosis.md)
+**Tier:** Advanced (30/50) | **Estimated time:** 9 hours | **Prerequisites:** [25. Model Interpretability](../25_model-interpretability-shap-lime-credit-risk/25_model-interpretability-shap-lime-credit-risk.md), [09. Evaluating BCI Decoders](../09_bci-decoder-evaluation-cross-validation/09_bci-decoder-evaluation-cross-validation.md)
 
 ## Objective
 Conduct a full fairness audit of a trained classifier on a dataset with documented historical bias concerns (recidivism risk scoring), measuring multiple, sometimes mutually incompatible fairness definitions, and then apply and evaluate bias mitigation techniques at the pre-processing, in-processing, and post-processing stages.

@@ -1,6 +1,6 @@
 # 10. K-Means Clustering — Customer Segmentation for Marketing
 
-**Tier:** Novice (10/50) | **Estimated time:** 6–7 hours | **Prerequisites:** [09. Model Evaluation](../09_model-evaluation-cross-validation-medical-diagnosis/09_model-evaluation-cross-validation-medical-diagnosis.md)
+**Tier:** Novice (10/50) | **Estimated time:** 6–7 hours | **Prerequisites:** [09. Evaluating BCI Decoders](../09_bci-decoder-evaluation-cross-validation/09_bci-decoder-evaluation-cross-validation.md)
 
 ## Objective
 Your first unsupervised learning project: segment retail customers into meaningful groups based on purchasing behavior (recency, frequency, monetary value) using K-means clustering, and translate the resulting clusters into an actionable marketing strategy.
@@ -59,6 +59,16 @@ Build an RFM (Recency, Frequency, Monetary) table from a transactional dataset �
 - Picking K purely from the elbow plot when the elbow is ambiguous — always cross-check with silhouette scores and business sense.
 - Treating cluster labels as ground truth and forgetting that a different random seed or K can produce a meaningfully different (and equally "valid") segmentation — K-means is not deterministic without fixing `random_state` and using `n_init`.
 - Presenting a PCA 2D plot as if it fully represents the clustering — remind your audience it's a projection, not the full picture.
+
+## Shortened scope (BCI path)
+This project is **shortened** to ≈ 4 h in the [BCI roadmap](../BCI_ROADMAP.md): do milestones 1–7 compactly, write milestone 8 as one paragraph without the revenue estimate, and skip the stretch goals. Use the time for the bridge below.
+
+## BCI bridge (≈ 2 h): EEG microstates
+Resting-state EEG can be described as a sequence of a few quasi-stable scalp topographies ("microstates", classically labeled A–D), found with a modified k-means.
+1. Load the resting runs (1 and 2) of 3–5 subjects of EEGMMIDB, band-pass 1–40 Hz, average reference.
+2. Compute the global field power (GFP) and take the topographies at GFP peaks.
+3. Cluster them with standard k-means (K = 2…8). Then explain why standard k-means is the wrong distance here: a topography and its sign-flipped version represent the same brain state. Implement or use a polarity-invariant variant (e.g. the `pycrostates` package).
+4. Choose K with the same tools as in this project (inertia and silhouette, plus interpretability), plot the cluster topographies, and compare eyes open vs. eyes closed in time coverage per microstate.
 
 ## Stretch goals
 - Compare K-means results to an alternative algorithm (e.g., hierarchical/agglomerative clustering with a dendrogram) on the same data and discuss where they agree/disagree.

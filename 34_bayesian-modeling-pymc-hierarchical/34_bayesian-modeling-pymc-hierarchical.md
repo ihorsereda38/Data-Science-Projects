@@ -1,15 +1,15 @@
 # 34. Bayesian Modeling & Probabilistic Programming — Hierarchical Bayesian Models with PyMC
 
-**Tier:** Advanced (34/50) | **Estimated time:** 10 hours | **Prerequisites:** [13. Hypothesis Testing & A/B Testing](../13_hypothesis-testing-ab-testing-website-conversion/13_hypothesis-testing-ab-testing-website-conversion.md), [04. Linear Regression](../04_linear-regression-house-prices/04_linear-regression-house-prices.md)
+**Tier:** Advanced (34/50) | **Estimated time:** 10 hours | **Prerequisites:** [13. Hypothesis Testing — A/B and Neural Data](../13_hypothesis-testing-ab-and-neural-data/13_hypothesis-testing-ab-and-neural-data.md), [04. Linear Regression](../04_linear-regression-house-prices/04_linear-regression-house-prices.md)
 
 ## Objective
 Rebuild a regression problem and an A/B test from a fully Bayesian perspective using probabilistic programming (PyMC), then extend to a hierarchical/multilevel model on grouped data (e.g., multiple stores or regions) — learning to reason in terms of full posterior distributions instead of single point estimates and p-values.
 
 ## Why this matters
-Bayesian methods provide a coherent framework for incorporating prior knowledge, quantifying uncertainty as full distributions rather than single numbers, and naturally handling hierarchical/grouped data structures (partial pooling) that frequentist approaches handle awkwardly. Many modern data science teams use Bayesian methods specifically for A/B testing (safe to peek — connecting back to [Project 13](../13_hypothesis-testing-ab-testing-website-conversion/13_hypothesis-testing-ab-testing-website-conversion.md)'s stretch goal) and for multilevel business data (e.g., "each store has its own effect, but stores share information").
+Bayesian methods provide a coherent framework for incorporating prior knowledge, quantifying uncertainty as full distributions rather than single numbers, and naturally handling hierarchical/grouped data structures (partial pooling) that frequentist approaches handle awkwardly. Many modern data science teams use Bayesian methods specifically for A/B testing (safe to peek — connecting back to [Project 13](../13_hypothesis-testing-ab-and-neural-data/13_hypothesis-testing-ab-and-neural-data.md)'s stretch goal) and for multilevel business data (e.g., "each store has its own effect, but stores share information").
 
 ## The dataset
-Two components: (1) reuse your simulated A/B test data from [Project 13](../13_hypothesis-testing-ab-testing-website-conversion/13_hypothesis-testing-ab-testing-website-conversion.md) for the Bayesian A/B testing portion; (2) a grouped/hierarchical dataset such as per-store or per-region sales data (e.g., the Rossmann Store Sales dataset from Project 31, aggregated to a store-level effect) for the hierarchical modeling portion.
+Two components: (1) reuse your simulated A/B test data from [Project 13](../13_hypothesis-testing-ab-and-neural-data/13_hypothesis-testing-ab-and-neural-data.md) for the Bayesian A/B testing portion; (2) a grouped/hierarchical dataset such as per-store or per-region sales data (e.g., the Rossmann Store Sales dataset from Project 31, aggregated to a store-level effect) for the hierarchical modeling portion.
 
 ## Suggested tools
 `PyMC`, `ArviZ` (for posterior diagnostics and visualization), `numpy`, `matplotlib`.

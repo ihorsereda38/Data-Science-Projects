@@ -9,7 +9,7 @@ Take a previously trained model (reuse your Project 17 or 18 model) and build th
 A model that only exists in a notebook delivers zero business value. MLOps is the set of practices that makes machine learning models reliable, reproducible, and maintainable in production — closing the gap between "it worked in my notebook" and "it serves real predictions safely and repeatably." This is often the single most valuable skill gap between junior and senior data scientists.
 
 ## The dataset
-No new dataset — reuse your trained model artifact and pipeline from [Project 17](../17_gradient-boosting-tabular-competition/17_gradient-boosting-tabular-competition.md) (gradient boosting) or [Project 18](../18_imbalanced-classification-credit-card-fraud/18_imbalanced-classification-credit-card-fraud.md) (fraud detection). The focus here is entirely on engineering the model's lifecycle, not on modeling itself.
+No new dataset — reuse your trained model artifact and pipeline from [Project 17](../17_gradient-boosting-tabular-competition/17_gradient-boosting-tabular-competition.md) (gradient boosting) or [Project 18](../18_rare-event-detection-p300-speller/18_rare-event-detection-p300-speller.md) (fraud detection). The focus here is entirely on engineering the model's lifecycle, not on modeling itself.
 
 ## Suggested tools
 `MLflow` (experiment tracking and model registry), `FastAPI` (serving), `Docker`, `pytest`, `GitHub Actions` (CI/CD), `Pydantic` (input validation).

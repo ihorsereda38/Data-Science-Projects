@@ -59,6 +59,18 @@ A loan approval/credit dataset such as "Loan Prediction Problem Dataset" or "Loa
 - Adding many interaction features "just in case" without testing each one's marginal value — this is how leakage and overfitting sneak in.
 - Declaring a feature "important" based on one CV run without checking variance across folds/seeds.
 
+## BCI bridge (≈ 2 h, after the main project)
+*Uses `features_mi.csv` from [B02](../B02_neuroscience-eeg-mne-basics/B02_neuroscience-eeg-mne-basics.md). Do this after B02.*
+
+Repeat the core idea of this project (model fixed, only the features change) on motor-imagery EEG, using logistic regression and **run-grouped** cross-validation (`GroupKFold` with `run` as groups):
+1. **Baseline**: log-variance of the band-pass filtered signal per channel (C3, Cz, C4).
+2. **+ band split**: separate mu (8–12 Hz) and beta (13–30 Hz) log band power.
+3. **+ relative power**: band power divided by total 4–40 Hz power (does it reduce between-trial scaling differences?).
+4. **+ Hjorth parameters** (activity, mobility, complexity) per channel. Derive mobility and complexity from the signal's derivatives yourself.
+5. **+ hemispheric asymmetry**: C3 − C4 log power, the EEG analogue of an interaction feature.
+
+Build the same ablation table (mean ± SD AUC over 10 subjects) and answer: which step helps across subjects, and which helps only some? Every feature must be computed **from a single epoch only**. A feature that uses statistics across epochs (e.g. normalizing by the mean of all trials) is a leak unless it is fitted inside the CV pipeline.
+
 ## Stretch goals
 - Repeat the entire ablation study with a different fixed model (e.g., a shallow decision tree) and see whether the same feature engineering steps help equally, revealing which improvements are model-agnostic vs. logistic-regression-specific.
 - Use permutation importance on your final model to double-check that the features you engineered are actually being used, not just present.

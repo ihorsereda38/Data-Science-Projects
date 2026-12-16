@@ -1,6 +1,6 @@
 # 31. Time Series Deep Learning — Multi-Horizon Forecasting with Prophet & LSTM
 
-**Tier:** Advanced (31/50) | **Estimated time:** 9 hours | **Prerequisites:** [14. Classical Time Series](../14_time-series-arima-retail-sales-forecasting/14_time-series-arima-retail-sales-forecasting.md), [28. Deep Learning for NLP](../28_deep-learning-nlp-rnn-lstm-text-classification/28_deep-learning-nlp-rnn-lstm-text-classification.md)
+**Tier:** Advanced (31/50) | **Estimated time:** 9 hours | **Prerequisites:** [14. Time Series & Spectral Analysis](../14_time-series-spectral-analysis-neural-signals/14_time-series-spectral-analysis-neural-signals.md), [28. Deep Learning for NLP](../28_deep-learning-nlp-rnn-lstm-text-classification/28_deep-learning-nlp-rnn-lstm-text-classification.md)
 
 ## Objective
 Extend your time series forecasting toolkit beyond SARIMA to Facebook Prophet (an automated, business-friendly decomposition model) and an LSTM-based deep learning forecaster, on a more complex multi-seasonal series, with proper multi-horizon evaluation.
@@ -16,7 +16,7 @@ A dataset with multiple seasonalities and known events — energy/electricity de
 
 ## Milestones
 1. **Multi-seasonality diagnosis**: visualize the series at multiple time granularities (hourly-within-day, daily-within-week, monthly-within-year) to confirm which seasonal patterns actually exist before modeling them.
-2. **Prophet baseline**: fit Prophet with default settings, plot its automatic trend/seasonality decomposition, and evaluate forecast accuracy via walk-forward validation (reusing the discipline from [Project 14](../14_time-series-arima-retail-sales-forecasting/14_time-series-arima-retail-sales-forecasting.md)).
+2. **Prophet baseline**: fit Prophet with default settings, plot its automatic trend/seasonality decomposition, and evaluate forecast accuracy via walk-forward validation (reusing the discipline from [Project 14](../14_time-series-spectral-analysis-neural-signals/14_time-series-spectral-analysis-neural-signals.md)).
 3. **Prophet with holidays and regressors**: add a holiday calendar and any known external regressors (e.g., promotions, temperature) to Prophet, and measure the accuracy improvement over the baseline.
 4. **Sequence framing for deep learning**: transform the time series into supervised learning windows (sliding input window → forecast horizon), and correctly split train/validation/test in temporal order (no shuffling across time).
 5. **LSTM forecaster**: build and train an LSTM-based sequence-to-sequence (or sequence-to-vector) forecaster on the windowed data, using proper scaling fit only on the training period.

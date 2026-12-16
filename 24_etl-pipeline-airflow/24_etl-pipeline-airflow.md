@@ -1,6 +1,6 @@
 # 24. ETL Pipeline Engineering — Automated Data Pipeline with Airflow
 
-**Tier:** Intermediate (24/50) | **Estimated time:** 9 hours | **Prerequisites:** [03. Data Cleaning](../03_data-cleaning-messy-retail-sales/03_data-cleaning-messy-retail-sales.md), [05. SQL](../05_sql-ecommerce-business-insights/05_sql-ecommerce-business-insights.md), [15. Web Scraping](../15_web-scraping-custom-dataset-construction/15_web-scraping-custom-dataset-construction.md)
+**Tier:** Intermediate (24/50) | **Estimated time:** 9 hours | **Prerequisites:** [03. Data Cleaning](../03_data-cleaning-messy-retail-sales/03_data-cleaning-messy-retail-sales.md), [05. SQL](../05_sql-ecommerce-business-insights/05_sql-ecommerce-business-insights.md), [15. Neural Dataset Construction](../15_neural-dataset-construction-bids/15_neural-dataset-construction-bids.md)
 
 ## Objective
 Turn a manual, notebook-based data workflow into a scheduled, monitored, automated ETL (Extract-Transform-Load) pipeline using Apache Airflow — moving from "I ran a notebook once" to "this runs reliably every day without me."
@@ -9,7 +9,7 @@ Turn a manual, notebook-based data workflow into a scheduled, monitored, automat
 Data science value is worthless if the underlying data pipeline breaks silently. Data engineering fundamentals — orchestration, idempotency, monitoring, and failure handling — are frequently what separates a data scientist who ships one-off analyses from one who builds systems the business can actually depend on. This project is your first taste of the "MLOps-adjacent" engineering discipline that becomes central later in this curriculum.
 
 ## The dataset
-Reuse the retail/e-commerce data sources from earlier projects (e.g., the Online Retail or Olist datasets), simulating them as if they arrived in daily batches (split your static dataset into date-partitioned chunks to emulate incremental daily loads), or combine a static "dimension" dataset with your web scraper from [Project 15](../15_web-scraping-custom-dataset-construction/15_web-scraping-custom-dataset-construction.md) as a simulated daily "fact" feed.
+Reuse the retail/e-commerce data sources from earlier projects (e.g., the Online Retail or Olist datasets), simulating them as if they arrived in daily batches (split your static dataset into date-partitioned chunks to emulate incremental daily loads), or combine a static "dimension" dataset with your web scraper from [Project 15](../15_neural-dataset-construction-bids/15_neural-dataset-construction-bids.md) as a simulated daily "fact" feed.
 
 ## Suggested tools
 `Apache Airflow` (running locally via Docker or `pip install apache-airflow`), `pandas`, `SQLite`/`PostgreSQL` as the destination store, `great_expectations` or simple custom assertions for data quality checks.

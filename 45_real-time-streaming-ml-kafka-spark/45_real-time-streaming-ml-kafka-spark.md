@@ -1,6 +1,6 @@
 # 45. Real-Time Streaming ML — Fraud Detection on Kafka + Spark Streaming with Online Learning
 
-**Tier:** Expert (45/50) | **Estimated time:** 11 hours | **Prerequisites:** [18. Imbalanced Classification](../18_imbalanced-classification-credit-card-fraud/18_imbalanced-classification-credit-card-fraud.md), [27. Big Data Processing](../27_big-data-spark-distributed-processing/27_big-data-spark-distributed-processing.md), [39. MLOps Foundations](../39_mlops-foundations-cicd-deployment/39_mlops-foundations-cicd-deployment.md)
+**Tier:** Expert (45/50) | **Estimated time:** 11 hours | **Prerequisites:** [18. Rare-Event Detection — P300 Speller](../18_rare-event-detection-p300-speller/18_rare-event-detection-p300-speller.md), [27. Big Data Processing](../27_big-data-spark-distributed-processing/27_big-data-spark-distributed-processing.md), [39. MLOps Foundations](../39_mlops-foundations-cicd-deployment/39_mlops-foundations-cicd-deployment.md)
 
 ## Objective
 Rebuild the credit card fraud detector from Project 18 as a real-time streaming system: ingest a simulated transaction stream through Kafka, score transactions with a model in near real-time via Spark Structured Streaming, and confront the specific challenges of streaming ML — latency budgets, feature computation without full-history access, and concept drift.
@@ -9,7 +9,7 @@ Rebuild the credit card fraud detector from Project 18 as a real-time streaming 
 A trained model sitting in a notebook cannot stop fraud in real time — production fraud detection, ad bidding, and anomaly monitoring systems must score events within a strict latency budget as they arrive, often computing features from a stream rather than a static table. This project is where batch ML thinking (Projects 1–44, mostly) meets the very different constraints of streaming systems, including the fact that the world the model was trained on keeps changing under it.
 
 ## The dataset
-Reuse the Credit Card Fraud dataset from [Project 18](../18_imbalanced-classification-credit-card-fraud/18_imbalanced-classification-credit-card-fraud.md), replayed as a simulated stream (using its `Time` column to control replay pacing) through Kafka, rather than as a static batch.
+Reuse the Credit Card Fraud dataset from [Project 18](../18_rare-event-detection-p300-speller/18_rare-event-detection-p300-speller.md), replayed as a simulated stream (using its `Time` column to control replay pacing) through Kafka, rather than as a static batch.
 
 ## Suggested tools
 `Apache Kafka` (or a lightweight alternative like `Redpanda` for local development), `PySpark Structured Streaming`, your trained model from Project 18 (or Project 39's packaged version), `pandas`, `matplotlib`.

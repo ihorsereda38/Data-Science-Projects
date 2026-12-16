@@ -61,6 +61,13 @@ A loan default dataset such as "Give Me Some Credit" (Kaggle) or "Lending Club L
 - Tuning hyperparameters using the test set instead of a separate validation set or cross-validation, silently leaking test information into your model choice.
 - Assuming random forests can't overfit — they can, especially with very deep trees and too few estimators; always verify with a validation curve.
 
+## BCI bridge (≈ 2 h, after the main project)
+*Uses `features_mi.csv` from [B02](../B02_neuroscience-eeg-mne-basics/B02_neuroscience-eeg-mne-basics.md).*
+
+1. Fit a random forest on the motor-imagery band-power features of each subject and compare it with your project 07 logistic regression under the same **run-grouped** CV.
+2. **Importance vs. neurophysiology**: plot impurity-based and permutation importances per channel and band. Do C3/C4 mu and beta come out on top, as ERD theory predicts? If a frontal channel wins, what would you suspect (hint: eyes)?
+3. **The OOB trap**: compare the out-of-bag score with run-grouped CV accuracy. The OOB score treats every trial as independent, so trials from the same run end up in "out-of-bag" sets of trees trained on their neighbours. Quantify the optimism and explain it in two sentences. This is the bridge into project 09.
+
 ## Stretch goals
 - Add an Extra Trees (`ExtraTreesClassifier`) comparison and discuss how extra randomization changes the bias-variance trade-off versus a standard random forest.
 - Plot a partial dependence plot for your top 2 features to visualize the shape of their relationship with default risk.

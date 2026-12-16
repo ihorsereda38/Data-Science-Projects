@@ -1,6 +1,6 @@
 # 26. Causal Inference — Estimating Treatment Effects with Propensity Score Matching
 
-**Tier:** Intermediate (26/50) | **Estimated time:** 8–9 hours | **Prerequisites:** [13. Hypothesis Testing & A/B Testing](../13_hypothesis-testing-ab-testing-website-conversion/13_hypothesis-testing-ab-testing-website-conversion.md), [06. Logistic Regression](../06_logistic-regression-customer-churn/06_logistic-regression-customer-churn.md)
+**Tier:** Intermediate (26/50) | **Estimated time:** 8–9 hours | **Prerequisites:** [13. Hypothesis Testing — A/B and Neural Data](../13_hypothesis-testing-ab-and-neural-data/13_hypothesis-testing-ab-and-neural-data.md), [06. Logistic Regression](../06_logistic-regression-customer-churn/06_logistic-regression-customer-churn.md)
 
 ## Objective
 Estimate the causal effect of a "treatment" (e.g., a marketing email campaign, a discount, a training program) on an outcome using **observational** data — where, unlike Project 13's clean randomized A/B test, you cannot randomize and must instead correct for confounding using propensity score matching and related methods.

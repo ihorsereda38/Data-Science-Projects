@@ -1,6 +1,6 @@
 # 23. Anomaly Detection — Industrial Sensor & Network Intrusion Detection
 
-**Tier:** Intermediate (23/50) | **Estimated time:** 8 hours | **Prerequisites:** [10. K-Means Clustering](../10_kmeans-clustering-customer-segmentation/10_kmeans-clustering-customer-segmentation.md), [18. Imbalanced Classification](../18_imbalanced-classification-credit-card-fraud/18_imbalanced-classification-credit-card-fraud.md)
+**Tier:** Intermediate (23/50) | **Estimated time:** 8 hours | **Prerequisites:** [10. K-Means Clustering](../10_kmeans-clustering-customer-segmentation/10_kmeans-clustering-customer-segmentation.md), [18. Rare-Event Detection — P300 Speller](../18_rare-event-detection-p300-speller/18_rare-event-detection-p300-speller.md)
 
 ## Objective
 Detect rare, abnormal patterns in two settings — a network intrusion dataset and a sensor/time-series dataset — using unsupervised and semi-supervised anomaly detection methods (statistical thresholds, Isolation Forest, One-Class SVM, and autoencoder reconstruction error), for cases where labeled anomalies are scarce or nonexistent.

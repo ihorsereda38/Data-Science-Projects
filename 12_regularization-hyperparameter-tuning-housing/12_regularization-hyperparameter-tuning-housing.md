@@ -59,6 +59,14 @@ Reuse the Ames Housing dataset from [Project 04](../04_linear-regression-house-p
 - Assuming Lasso's feature selection is stable — rerunning with slightly different data or a different alpha can select a different subset, especially among correlated features.
 - Interpreting Ridge/Lasso coefficients the same way as unregularized OLS coefficients (their scale and interpretation shift because they're intentionally biased estimators).
 
+## BCI bridge (≈ 2 h, after the main project): shrinkage in the n ≪ p regime
+EEG decoders usually have more features than trials: e.g. 64 channels × 9 frequency bands = 576 features, but only ~45 trials per class.
+1. Build such a feature matrix for one EEGMMIDB subject (log band power, 64 channels, 9 bands of 4 Hz between 4 and 40 Hz).
+2. Compare under run-grouped CV: plain LDA, **shrinkage LDA** (`LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto")`, which uses the Ledoit-Wolf estimator), L2 logistic regression and L1 logistic regression.
+3. Plot accuracy vs. number of training trials per class (10 → all) for each. Where does regularization matter most?
+4. **The math behind it**: plot the eigenvalue spectrum of the sample covariance vs. the Ledoit-Wolf covariance of the training features. Explain why the smallest sample eigenvalues are underestimated (and the largest overestimated) when n is close to p, and why that hurts LDA, which inverts the covariance.
+5. Which channels/bands survive in the L1 model? Compare with the sensorimotor theory from B02.
+
 ## Stretch goals
 - Add polynomial degree as a second tunable hyperparameter (alongside alpha) and jointly grid-search both.
 - Compare Lasso-selected features to the features selected via the Recursive Feature Elimination approach from [Project 07](../07_feature-engineering-loan-approval/07_feature-engineering-loan-approval.md).

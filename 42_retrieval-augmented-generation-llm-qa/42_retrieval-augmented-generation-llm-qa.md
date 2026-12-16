@@ -1,6 +1,6 @@
 # 42. Retrieval-Augmented Generation (RAG) — LLM-Powered Question Answering over Documents
 
-**Tier:** Expert (42/50) | **Estimated time:** 11 hours | **Prerequisites:** [32. Transformer NLP](../32_transformer-nlp-bert-fine-tuning/32_transformer-nlp-bert-fine-tuning.md), [11. Dimensionality Reduction](../11_dimensionality-reduction-pca-tsne/11_dimensionality-reduction-pca-tsne.md)
+**Tier:** Expert (42/50) | **Estimated time:** 11 hours | **Prerequisites:** [32. Transformer NLP](../32_transformer-nlp-bert-fine-tuning/32_transformer-nlp-bert-fine-tuning.md), [11. Spatial Decomposition of EEG](../11_eeg-spatial-decomposition-pca-ica-tsne/11_eeg-spatial-decomposition-pca-ica-tsne.md)
 
 ## Objective
 Build a complete Retrieval-Augmented Generation system that answers questions grounded in a specific document corpus (not the LLM's general training knowledge) — covering chunking strategy, embedding-based retrieval, prompt construction, and rigorous evaluation of both retrieval quality and answer faithfulness/hallucination.
