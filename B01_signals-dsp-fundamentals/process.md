@@ -6,3 +6,4 @@
 - 2026-12-18 · H0 · Milestone 1 (anti-aliasing) · explained in general what a digital filter is (CONCEPTS §7), anti-aliasing question left to him
 - 2026-12-18 · H0 · Milestone 1 (alias formula, tie case) · solved alone: showed abs() makes the round direction irrelevant at f/fs = m + 1/2
 - 2026-12-19 · H0 · CONCEPTS ex. 3.3/3.4 (not milestones) · 3.4 correct; 3.3 right idea but k dropped in lines 3–4, e^{-i2πn}=1 and realness of x not stated; advised chaining LHS→RHS
+- 2026-12-19 · H0 · CONCEPTS ex. 3.3 revised · k fixed, steps justified; only 'x real' still missing in the conjugation step
