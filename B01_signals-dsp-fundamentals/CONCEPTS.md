@@ -16,6 +16,12 @@ Exercise markers:
 | 🔒 | This *is* (part of) a milestone. Guided steps only, **no answer anywhere**. Your notebook is the answer. Stuck → ask Claude, and the hint ladder applies. |
 | 💡 | Intuition or practical note, no exercise. |
 
+Every ✏️ exercise is tagged with the milestone it prepares and a priority:
+- **core**: the milestone builds directly on it. Do it carefully (time-box 20 min, then check the answer).
+- **quick**: a 5-minute check. If you can see the answer in your head, write one line and move on.
+
+A ➡️ **checkpoint** at the end of a section means you now have everything for that milestone: switch to the notebook before reading on.
+
 What this document is not: it never uses the project's EEG data, and it contains no code for a milestone. Using it does not count as help in the evaluation (it is H0: general theory). The 🔒 steps are what you are graded on.
 
 ---
@@ -34,6 +40,20 @@ What this document is not: it never uses the project's EEG data, and it contains
 | 6 Causal vs. zero-phase | Causality, phase, group delay, time reversal, forward–backward filtering | 8, 9 |
 | 7 Line noise | Notch filter as pole–zero pair, Q factor, ringing, harmonics | 10 |
 | 8 First EEG spectrum | Alpha rhythm, 1/f background, band power, log ratios | 6.5, 11 |
+
+## A1b. Study path (what to do, in which order)
+
+| Step | Read | ✏️ core | ✏️ quick | Then do |
+|---|---|---|---|---|
+| 0 | Part A | – | A2 (all 6) | – |
+| 1 | §1, §2 | 2.1, 2.2 | 1.1 | **Milestone 1** |
+| 2 | §3 | 3.1, 3.2 | 3.3, 3.4 | **Milestone 2** |
+| 3 | §4, §5 | 5.1 | 1.2, 4.1 | **Milestone 3** |
+| 4 | §6 | 6.1, 6.2, 6.3 | – | **Milestone 4** |
+| 5 | §7, §8 | 8.1 | 7.1, 7.2 | **Milestone 5** |
+| 6 | §9 | 9.1 | – | **Milestone 6** |
+| 7 | §10 | – | 10.1, 10.2 | **Milestone 7** |
+| 8 | §11 (+ reread §6.5) | – | – | **Milestone 8**, then Part C |
 
 ## A2. Prerequisite check (5 min)
 
@@ -79,7 +99,7 @@ Notation used everywhere:
 
 ## 1. Complex exponentials — the alphabet of DSP
 
-*(textbook)*
+*(textbook)* · prepares **Milestone 1 (and the language for all others)**
 
 ### 1.1 Euler's formula
 
@@ -107,15 +127,15 @@ Complex exponentials at different frequencies are **orthogonal**. Over a whole n
 
 💡 Analogy from linear algebra: the Fourier transform is a change of basis. The standard basis says "how much signal at time $n$". The Fourier basis says "how much signal at frequency $k$". Same vector, different coordinates.
 
-**✏️ Exercise 1.1** — Write $\sin(2\pi f t)$ as a sum of two phasors. What are their complex amplitudes?
+**✏️ Exercise 1.1** · *Milestone 1 · quick* — Write $\sin(2\pi f t)$ as a sum of two phasors. What are their complex amplitudes?
 
-**✏️ Exercise 1.2** — Show that $\cos\alpha\cos\beta = \tfrac12[\cos(\alpha-\beta) + \cos(\alpha+\beta)]$ using only phasors (no trig tables). This identity is behind "multiplying two signals shifts frequencies", which you need in Section 4.
+**✏️ Exercise 1.2** · *Milestone 3 · quick* — Show that $\cos\alpha\cos\beta = \tfrac12[\cos(\alpha-\beta) + \cos(\alpha+\beta)]$ using only phasors (no trig tables). This identity is behind "multiplying two signals shifts frequencies", which you need in Section 4.
 
 ---
 
 ## 2. Sampling and aliasing
 
-*(workbook)*
+*(workbook)* · prepares **Milestone 1**
 
 ### 2.1 What sampling does
 
@@ -131,11 +151,11 @@ Take a phasor at frequency $f$ and sample it:
 
 $$e^{i2\pi f n / f_s}$$
 
-**✏️ Exercise 2.1** — Show that the frequencies $f$ and $f + k f_s$ (for any integer $k$) give *identical* samples. Use A2 question 5.
+**✏️ Exercise 2.1** · *Milestone 1 · core* — Show that the frequencies $f$ and $f + k f_s$ (for any integer $k$) give *identical* samples. Use A2 question 5.
 
 So in the sampled world, frequency is only defined **modulo $f_s$**. The spectrum of a sampled signal repeats every $f_s$.
 
-**✏️ Exercise 2.2** — Now for a real cosine: show that $\cos(2\pi f n/f_s)$ and $\cos(2\pi (f_s - f) n/f_s)$ give identical samples. (Hint: $\cos$ is even, and use Exercise 2.1.)
+**✏️ Exercise 2.2** · *Milestone 1 · core* — Now for a real cosine: show that $\cos(2\pi f n/f_s)$ and $\cos(2\pi (f_s - f) n/f_s)$ give identical samples. (Hint: $\cos$ is even, and use Exercise 2.1.)
 
 💡 Exercise 2.1 says the spectrum repeats every $f_s$. Exercise 2.2 says that, for real signals, it is also mirrored. Together: everything you can know about a real sampled signal lives in $[0, f_s/2]$. Any frequency outside that range is "folded" back into it, like a paper strip folded in a zig-zag at multiples of $f_s/2$.
 
@@ -155,11 +175,13 @@ $f_s / 2$ is the **Nyquist frequency**. Note the direction of the theorem: it is
 
 💡 **Simulating "continuous" signals.** A computer has no continuous signals. The brief's trick: generate the signal at a very high rate (e.g. 10 kHz) as a stand-in for $x(t)$, then take every $m$-th sample to "sample" it. Plot the fine signal as a line and the samples as dots.
 
+> ➡️ **Checkpoint: you now have everything for Milestone 1.** Do it before you read on.
+
 ---
 
 ## 3. The Discrete Fourier Transform (DFT)
 
-*(mix: definitions are textbook, proofs are workbook)*
+*(mix: definitions are textbook, proofs are workbook)* · prepares **Milestone 2**
 
 ### 3.1 Definition
 
@@ -175,13 +197,13 @@ This is the convention used by NumPy (no $1/N$ in the forward transform, $1/N$ i
 
 ### 3.2 Orthogonality
 
-**✏️ Exercise 3.1** — Prove:
+**✏️ Exercise 3.1** · *Milestone 2 · core* — Prove:
 
 $$\sum_{n=0}^{N-1} e^{i 2\pi (k - m) n / N} = \begin{cases} N & k = m \\ 0 & k \ne m \end{cases} \qquad (0 \le k, m < N)$$
 
 (Hint: geometric series, A2 question 3. What is $r$, and why is $r^N = 1$?)
 
-**✏️ Exercise 3.2** — Use Exercise 3.1 to show that the inverse DFT really inverts the forward DFT: plug the forward formula into the inverse one and simplify.
+**✏️ Exercise 3.2** · *Milestone 2 · core* — Use Exercise 3.1 to show that the inverse DFT really inverts the forward DFT: plug the forward formula into the inverse one and simplify.
 
 ### 3.3 The DFT as a matrix
 
@@ -201,7 +223,7 @@ Because of Section 2.2 (frequency only matters modulo $f_s$), bins with $k > N/2
 
 ### 3.5 Symmetry for real signals
 
-**✏️ Exercise 3.3** — Show that for real $x[n]$: $X[N - k] = \overline{X[k]}$. Conclude that the magnitude spectrum is symmetric and that bins $k > N/2$ carry no new information. (This is why `np.fft.rfft` exists.)
+**✏️ Exercise 3.3** · *Milestones 2, 4 · quick* — Show that for real $x[n]$: $X[N - k] = \overline{X[k]}$. Conclude that the magnitude spectrum is symmetric and that bins $k > N/2$ carry no new information. (This is why `np.fft.rfft` exists.)
 
 ### 3.6 The DTFT: what the DFT is a sample of
 
@@ -211,7 +233,7 @@ $$X(f) = \sum_{n=0}^{N-1} x[n]\, e^{-i 2\pi f n / f_s}, \qquad f \in \mathbb{R}$
 
 It is continuous in $f$ and periodic with period $f_s$.
 
-**✏️ Exercise 3.4** — Show that $X[k] = X(f_k)$. In words: the DFT samples the DTFT at $N$ equally spaced frequencies.
+**✏️ Exercise 3.4** · *Milestone 2 · quick* — Show that $X[k] = X(f_k)$. In words: the DFT samples the DTFT at $N$ equally spaced frequencies.
 
 The DTFT is the "true" spectrum of your $N$ samples. The DFT just looks at it through $N$ evenly spaced points.
 
@@ -221,11 +243,13 @@ The DTFT is the "true" spectrum of your $N$ samples. The DFT just looks at it th
 3. So which property is fixed by the original $N$ samples, and which one changes with padding? Write the conclusion in terms of "information" vs. "interpolation".
 4. Use Section 5.2 (width of the main lobe) to predict when two sinusoids at $f_1$ and $f_2$ *cannot* be resolved, however much you pad. Then build the example.
 
+> ➡️ **Checkpoint: you now have everything for Milestone 2.** Do it before you read on.
+
 ---
 
 ## 4. Convolution and the convolution theorem
 
-*(textbook)*
+*(textbook)* · prepares **Milestones 3 and 5**
 
 ### 4.1 Convolution
 
@@ -247,13 +271,13 @@ Two consequences drive this whole module:
 
 💡 **Circular vs. linear.** The DFT treats your $N$ samples as one period of an infinitely repeating signal. If you multiply two DFTs and transform back, the result wraps around. To get linear convolution with FFTs you must zero-pad both signals to length $\ge N_x + N_h - 1$. `scipy.signal.fftconvolve` does this for you.
 
-**✏️ Exercise 4.1** — Prove the first relation ($x * h \leftrightarrow XH$) for the DTFT of finite sequences. (Substitute, then change the summation variable $n \to n' = n - m$.)
+**✏️ Exercise 4.1** · *Milestones 3, 5 · quick* — Prove the first relation ($x * h \leftrightarrow XH$) for the DTFT of finite sequences. (Substitute, then change the summation variable $n \to n' = n - m$.)
 
 ---
 
 ## 5. Spectral leakage and windows
 
-*(mix)*
+*(mix)* · prepares **Milestone 3**
 
 ### 5.1 Why leakage happens
 
@@ -265,7 +289,7 @@ The cleaner way to see it: an observed signal is the infinite sine **multiplied*
 
 ### 5.2 The spectrum of the rectangular window
 
-**✏️ Exercise 5.1** — Compute the DTFT of the rectangle $w[n] = 1$ for $0 \le n < N$. Show that
+**✏️ Exercise 5.1** · *Milestone 3 · core* — Compute the DTFT of the rectangle $w[n] = 1$ for $0 \le n < N$. Show that
 
 $$|W(f)| = \left|\frac{\sin(\pi f N / f_s)}{\sin(\pi f / f_s)}\right|$$
 
@@ -293,11 +317,13 @@ Reference values (for checking your plots, not for copying into conclusions):
 
 **🔒 Milestone 3 — the trade-off paragraph.** Guiding questions only: what do you gain and what do you pay when you go from rectangular to Hann? Is there a window with both the narrowest main lobe *and* the lowest side lobes? Why not? (Think about what tapering does to the "effective length" of the recording.) In which EEG situation would you care more about side lobes than about resolution?
 
+> ➡️ **Checkpoint: you now have everything for Milestone 3.** Do it before you read on.
+
 ---
 
 ## 6. Power spectra
 
-*(mix)*
+*(mix)* · prepares **Milestones 4 and 8**
 
 ### 6.1 Energy, power, and why EEG needs power
 
@@ -312,7 +338,7 @@ The "/Hz" matters: $S(f)$ is a *density*. Power is the area under it, never a si
 
 ### 6.2 Parseval's theorem
 
-**✏️ Exercise 6.1** — Prove the DFT version of Parseval:
+**✏️ Exercise 6.1** · *Milestone 4 · core* — Prove the DFT version of Parseval:
 
 $$\sum_{n=0}^{N-1} |x[n]|^2 = \frac{1}{N}\sum_{k=0}^{N-1} |X[k]|^2$$
 
@@ -326,7 +352,7 @@ The simplest PSD estimate is the **periodogram**:
 
 $$\hat S[k] = \frac{1}{f_s N}\,|X[k]|^2 \qquad \text{(two-sided, µV²/Hz)}$$
 
-**✏️ Exercise 6.2** — Using Parseval, show that $\sum_k \hat S[k]\,\Delta f$ with $\Delta f = f_s/N$ equals the mean power $P$. This is what fixes the factor $\frac{1}{f_s N}$.
+**✏️ Exercise 6.2** · *Milestone 4 · core* — Using Parseval, show that $\sum_k \hat S[k]\,\Delta f$ with $\Delta f = f_s/N$ equals the mean power $P$. This is what fixes the factor $\frac{1}{f_s N}$.
 
 **One-sided spectrum.** For real signals, bins $k$ and $N-k$ have the same power (Exercise 3.3). So we fold the negative half onto the positive half: **double** every bin with $0 < f < f_s/2$, but **not** the bin at $f = 0$ (DC) and not the bin at exactly $f_s/2$ (exists only for even $N$), because they have no mirror partner. Forgetting the doubling, or doubling DC, is the most common PSD bug.
 
@@ -349,7 +375,7 @@ The trade-off, which **🔒 Milestone 4** asks you to show:
 - Variance drops roughly as $1/K$ (somewhat less with overlap, because overlapping segments are correlated).
 - Fixed total length $N$: longer segments ⇒ fewer segments ⇒ finer resolution but noisier estimate. You can't have both.
 
-**✏️ Exercise 6.3** — You have 60 s of EEG at 160 Hz and want to separate two peaks 0.5 Hz apart. What is the minimum segment length $L$ in samples and in seconds? About how many non-overlapping segments do you get? What does that mean for the noise of the estimate?
+**✏️ Exercise 6.3** · *Milestones 4, 8 · core* — You have 60 s of EEG at 160 Hz and want to separate two peaks 0.5 Hz apart. What is the minimum segment length $L$ in samples and in seconds? About how many non-overlapping segments do you get? What does that mean for the noise of the estimate?
 
 💡 SciPy's `welch` subtracts the mean of each segment by default (`detrend='constant'`). If you compare its integral to the time-domain power for Parseval, compare it to the **variance**, not to the mean square, unless your signal has zero mean.
 
@@ -367,11 +393,13 @@ $$\log_{10}\frac{P_{\text{closed}}}{P_{\text{open}}} = \log_{10} P_{\text{closed
 
 A ratio of 1 means no change (log = 0), regardless of the subject's absolute power.
 
+> ➡️ **Checkpoint: you now have everything for Milestone 4.** Do it before you read on.
+
 ---
 
 ## 7. Linear time-invariant (LTI) systems and filters
 
-*(textbook, with exercises)*
+*(textbook, with exercises)* · prepares **Milestone 5**
 
 ### 7.1 LTI and the impulse response
 
@@ -394,13 +422,13 @@ This is the meaning of `(b, a)` in SciPy: `b` are the feed-forward coefficients,
 
 ### 7.3 Frequency response
 
-**✏️ Exercise 7.1** — Feed the phasor $x[n] = e^{i\omega n}$ into an FIR filter. Show that the output is $y[n] = H(e^{i\omega})\, e^{i\omega n}$ with
+**✏️ Exercise 7.1** · *Milestone 5 · quick* — Feed the phasor $x[n] = e^{i\omega n}$ into an FIR filter. Show that the output is $y[n] = H(e^{i\omega})\, e^{i\omega n}$ with
 
 $$H(e^{i\omega}) = \sum_k h[k]\, e^{-i\omega k}$$
 
 Complex exponentials are **eigenfunctions** of LTI systems: they come out with the same frequency, only multiplied by one complex number $H$. That number is the **frequency response**: $|H|$ is the gain, $\arg H$ is the phase shift. Note that $H$ is the DTFT of $h$ (Section 3.6), as the convolution theorem predicts.
 
-**✏️ Exercise 7.2** — The 2-point moving average $y[n] = \tfrac12(x[n] + x[n-1])$.
+**✏️ Exercise 7.2** · *Milestone 5 · quick* — The 2-point moving average $y[n] = \tfrac12(x[n] + x[n-1])$.
 (a) Compute $H(e^{i\omega})$ and write it as $e^{-i\omega/2}\cdot(\text{real function})$.
 (b) Where is $|H| = 0$? Which frequency in Hz is that for $f_s = 160$?
 (c) What is the phase? What does it mean physically?
@@ -423,7 +451,7 @@ The frequency response is $H(z)$ evaluated on the **unit circle** $z = e^{i\omeg
 
 ## 8. Filter design: magnitude, phase, delay
 
-*(mix)*
+*(mix)* · prepares **Milestones 5 and 6**
 
 ### 8.1 Specification
 
@@ -451,7 +479,7 @@ It is the delay of the *envelope* of a narrow-band signal around $\omega$: how l
 - If $\tau_g$ is constant over the passband (**linear phase**), all frequencies are delayed equally: the waveform's shape is preserved, only shifted.
 - If $\tau_g$ varies, different frequencies arrive at different times: the waveform is distorted (e.g. an ERP peak changes shape or latency).
 
-**✏️ Exercise 8.1** — Let $h[n]$ be a symmetric FIR filter of length $M+1$: $h[n] = h[M - n]$. Show that $H(e^{i\omega}) = e^{-i\omega M/2}\, A(\omega)$ with $A(\omega)$ real. Conclude that the group delay is $M/2$ samples at all frequencies. (Hint: pair the terms $n$ and $M-n$. Exercise 7.2 is the case $M = 1$.)
+**✏️ Exercise 8.1** · *Milestones 5, 6 · core* — Let $h[n]$ be a symmetric FIR filter of length $M+1$: $h[n] = h[M - n]$. Show that $H(e^{i\omega}) = e^{-i\omega M/2}\, A(\omega)$ with $A(\omega)$ real. Conclude that the group delay is $M/2$ samples at all frequencies. (Hint: pair the terms $n$ and $M-n$. Exercise 7.2 is the case $M = 1$.)
 
 So **symmetric FIR filters have exactly linear phase**, and their delay is half their length. IIR filters can't have exactly linear phase while being causal and stable. Their group delay is largest near the band edges.
 
@@ -473,11 +501,13 @@ $$H(z) = \prod_{j} \frac{b_{0j} + b_{1j} z^{-1} + b_{2j} z^{-2}}{1 + a_{1j} z^{-
 
 Each quadratic's roots are well conditioned. Same filter mathematically, robust numerically. Rule: for IIR, always use `output='sos'` and `sosfilt` / `sosfiltfilt`. Demonstrating the failure of `(b, a)` is part of **🔒 Milestone 5**.
 
+> ➡️ **Checkpoint: you now have everything for Milestone 5.** Do it before you read on.
+
 ---
 
 ## 9. Causal vs. zero-phase filtering
 
-*(workbook)*
+*(workbook)* · prepares **Milestone 6**
 
 ### 9.1 Causality
 
@@ -487,7 +517,7 @@ A filter is **causal** if $h[n] = 0$ for $n < 0$: the output at time $n$ uses on
 
 Offline, you have the whole recording, so you can cheat: filter forward, reverse the result in time, filter again, reverse back. SciPy's `filtfilt` / `sosfiltfilt` do this.
 
-**✏️ Exercise 9.1** — Time reversal. Let $v[n] = u[-n]$ for a real signal $u$. Show that $V(e^{i\omega}) = \overline{U(e^{i\omega})}$.
+**✏️ Exercise 9.1** · *Milestone 6 · core* — Time reversal. Let $v[n] = u[-n]$ for a real signal $u$. Show that $V(e^{i\omega}) = \overline{U(e^{i\omega})}$.
 
 **🔒 Milestone 6 — what forward–backward does.** Guided steps:
 1. Write the spectrum after step 1 (forward filter) in terms of $X$ and $H$.
@@ -499,17 +529,19 @@ Offline, you have the whole recording, so you can cheat: filter forward, reverse
 
 💡 **Edge effects.** Every filter needs some samples to "warm up" (roughly its impulse-response length). Near the start and end of a signal, the output is distorted. `filtfilt` pads the signal at both ends to reduce this, but the rule from the brief stands: filter the **continuous** recording, then cut epochs, never the other way round.
 
+> ➡️ **Checkpoint: you now have everything for Milestone 6.** Do it before you read on.
+
 ---
 
 ## 10. Line noise and notch filters
 
-*(mix)*
+*(mix)* · prepares **Milestone 7**
 
 ### 10.1 Where it comes from
 
 Mains power (50 Hz in Europe, 60 Hz in the Americas) couples into the electrodes and cables capacitively and inductively. Because the interference is not a perfect sine, it also has **harmonics** at 100, 150, … Hz. Line noise is usually far larger than the EEG itself (tens of µV vs. a few µV), but it is extremely narrow-band.
 
-**✏️ Exercise 10.1** — An EEG system samples at $f_s = 160$ Hz without a good anti-aliasing filter. At which frequency does the 100 Hz harmonic appear in the recording? Is it inside a band you'd care about for BCI?
+**✏️ Exercise 10.1** · *Milestone 7 · quick* — An EEG system samples at $f_s = 160$ Hz without a good anti-aliasing filter. At which frequency does the 100 Hz harmonic appear in the recording? Is it inside a band you'd care about for BCI?
 
 ### 10.2 The notch filter
 
@@ -525,7 +557,7 @@ The impulse response decays like $r^n$, so the time constant is about $1/(1-r)$ 
 
 $$\tau \approx \frac{1}{\pi\, \text{BW}} \text{ seconds}$$
 
-**✏️ Exercise 10.2** — A notch at 50 Hz with $Q = 30$. What is BW? About how long does it ring after a sharp transient? Would that matter for an ERP that lasts 500 ms?
+**✏️ Exercise 10.2** · *Milestone 7 · quick* — A notch at 50 Hz with $Q = 30$. What is BW? About how long does it ring after a sharp transient? Would that matter for an ERP that lasts 500 ms?
 
 The general principle (an uncertainty relation, like the window trade-off in Section 5): **narrow in frequency ⇔ long in time.** A very sharp notch removes almost nothing else from the spectrum, but smears transients over a long time.
 
@@ -533,11 +565,13 @@ The general principle (an uncertainty relation, like the window trade-off in Sec
 
 💡 Modern pipelines often avoid notch filters altogether: they use spectrum interpolation or fit and subtract sinusoids (e.g. ZapLine, or MNE's `notch_filter(method='spectrum_fit')`). Good to know the names. Not needed here.
 
+> ➡️ **Checkpoint: you now have everything for Milestone 7.** Do it before you read on.
+
 ---
 
 ## 11. The alpha rhythm
 
-*(textbook — just enough neuroscience for Milestone 8; B02 goes deeper)*
+*(textbook — just enough neuroscience for Milestone 8; B02 goes deeper)* · prepares **Milestone 8**
 
 ### 11.1 What it is
 
@@ -563,6 +597,8 @@ The **individual alpha frequency** (peak position) varies between people (roughl
 - MNE stores EEG in **volts**. Multiply by $10^6$ to get µV, so your PSD comes out in µV²/Hz.
 - EEGMMIDB channel names come with trailing dots (e.g. `"O1.."`). `mne.datasets.eegbci.standardize(raw)` renames them to standard names.
 - Runs 1 and 2 are about one minute each. Check what that means for your Welch segment length (Exercise 6.3).
+
+> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C.
 
 ---
 

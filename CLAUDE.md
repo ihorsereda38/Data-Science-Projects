@@ -78,6 +78,7 @@ Every project folder gets a `CONCEPTS.md` (+ `CONCEPTS_answers.md`), written one
 - **Part A — Map:** concepts per milestone, prerequisite check, targeted reading list.
 - **Part B — Concepts:** ~60 % workbook (derivations with ✏️ exercises, answers in `CONCEPTS_answers.md`), ~40 % textbook (deep, continuous explanation). Go deep: derive *how* things are computed (e.g. how logistic-regression coefficients are fitted), don't just name them.
 - **Part C — Readiness self-test:** questions only, no answers.
+- **Milestone links:** a study-path table in Part A (read → core/quick exercises → milestone), each section header says which milestone it prepares, each ✏️ exercise is tagged `Milestone N · core|quick`, and a ➡️ checkpoint ends the section after which a milestone can be done.
 
 Boundaries, so the document stays H0 and does not repeat the `Churn_concepts_guide.docx` problem:
 - Toy / synthetic examples only — never the project's dataset, never its results.
