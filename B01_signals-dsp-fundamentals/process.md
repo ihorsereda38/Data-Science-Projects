@@ -8,3 +8,4 @@
 - 2026-12-19 · H0 · CONCEPTS ex. 3.3/3.4 (not milestones) · 3.4 correct; 3.3 right idea but k dropped in lines 3–4, e^{-i2πn}=1 and realness of x not stated; advised chaining LHS→RHS
 - 2026-12-19 · H0 · CONCEPTS ex. 3.3 revised · k fixed, steps justified; only 'x real' still missing in the conjugation step
 - 2026-12-19 · H1 · Milestone 1 (signal generation) · clarified the task: deterministic sines on a fine grid, then sampling at 100 Hz; guiding questions on decimation alignment and sign/phase of the alias
+- 2026-12-20 · H2 · Milestone 1 (fine-grid sine) · pointed to np.arange and np.sin; asked what k means physically (N = k·fs) and which index step gives 100 Hz
