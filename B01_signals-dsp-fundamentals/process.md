@@ -10,3 +10,4 @@
 - 2026-12-19 · H1 · Milestone 1 (signal generation) · clarified the task: deterministic sines on a fine grid, then sampling at 100 Hz; guiding questions on decimation alignment and sign/phase of the alias
 - 2026-12-20 · H2 · Milestone 1 (fine-grid sine) · pointed to np.arange and np.sin; asked what k means physically (N = k·fs) and which index step gives 100 Hz
 - 2026-12-20 · H1 · Milestone 1 (verify alias for 3 freqs) · reviewed his check cell: slice step/stop mix frequency with index, abs() hides sign, round+== fragile, prints arrays not a verdict; no code given
+- 2026-12-20 · H1 · Milestone 1 (verify alias for 3 freqs) · reviewed notebook: slice fix correct; flagged sign claim without evidence, test passes for f_alias=f or f+fs (cannot fail), 4/6 cases non-aliasing, N vs fs_cont in step, int truncation, round+== fragility; no code given
