@@ -31,3 +31,4 @@
 - 2026-12-22 · H0 · Milestone 2 (zero-padding) · gave the definition with a toy example; it was missing from brief and CONCEPTS
 - 2026-12-22 · H1 · Milestone 2 (zero-padding, guided step 1) · he found that terms n >= N vanish and that N changes in the exponent; asked him to compare X_pad[2] with X[1] and interpret X_pad[1]
 - 2026-12-22 · H1 · Milestone 2 (zero-padding, guided step 2) · frequencies of X[1] and X_pad[2] correct (2 Hz), saw that X_pad[1] has no original bin; swapped n and k (used one term x[1]e^(..k) instead of the sum over n); asked him to write out all four terms
+- 2026-12-22 · H1 · Milestone 3 (Ex. 5.1) · derived closed form himself (general geometric-series formula given on request) and asked for a check; flagged that the phase factor was set to 1, asked what the exercise's LHS is; zeros and |W(0)| open
