@@ -1,4 +1,5 @@
 {
+
 /* ---------- Small helpers ---------- */
 const $ = s => document.querySelector(s);
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -16,12 +17,14 @@ const span = sec => { const m = Math.round(sec / 60); return m < 60 ? `${m} min`
 const total = list => list.reduce((a, b) => a + b, 0);
 const many = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const STATES = { todo: 'To do', now: 'In progress', done: 'Done' };
+const set = (sel, text) => { const el = $(sel); if (el.textContent !== String(text)) el.textContent = text; };
+const and = list => list.replace(/, ([^,]*)$/, ' and $1');
+const upper = t => t.charAt(0).toUpperCase() + t.slice(1);
 
 /* ---------- State ---------- */
 let D, db = null, ask;                                          // data.json, saved data, Claude
-const S = { id: null, tab: 'progress', timer: null, sessions: [], progress: {}, reviews: [], hints: [], ready: false, off: '' };
-let R = null, H = { text: '' }, pics = [], lastRoute = '';      // review in progress, hint form, photos
+const S = { id: null, timer: null, sessions: [], progress: {}, reviews: [], hints: [], ready: false, off: '' };
+let R = null, H = { text: '' }, pics = [], page = '';           // review in progress, hint form, photos, open page
 
 const stop = id => D.projects.find(p => p.id === id);
 const place = id => D.projects.findIndex(p => p.id === id);
@@ -66,7 +69,7 @@ function toast(text, label, action) {
   toastTimer = setTimeout(() => box.replaceChildren(), label ? 9000 : 5000);
 }
 
-/* ---------- Timer and orb ---------- */
+/* ---------- Timer ---------- */
 let busy = false;
 async function toggle() {
   if (!S.ready || busy) return;
@@ -84,124 +87,85 @@ async function toggle() {
       S.timer = null;
       if (sec >= 60) S.sessions = [...S.sessions.filter(x => x.id !== s.id), s];
       if (sec < 60) toast('Under a minute, so it isn’t saved.');
-      else if (sec > 4 * 3600) toast(`${span(sec)} saved for ${t.p}. Is that right?`, 'Change it', openEntries);
+      else if (sec > 4 * 3600) toast(`${span(sec)} saved for ${t.p}. Is that right?`, 'Change it', openHours);
       else toast(`${span(sec)} saved for ${t.p}.`);
     }
   } catch (e) { S.timer = t; notSaved(e); }
   busy = false;
   paint();
 }
-
 function clock() {
-  const week = since(monday(key())), h = Math.floor(week / 3600);
-  const text = `${h}:${pad(Math.floor(week / 60) % 60)}:${pad(week % 60)}`;
-  const cells = [...text].map((c, i) => `<i${c === ':' ? ' class="c"' : i > text.length - 3 ? ' class="s"' : ''}>${c}</i>`).join('');
-  if ($('#time').innerHTML !== cells) $('#time').innerHTML = cells;
-  const note = S.off || (S.ready ? `of ${D.goal} h this week` : 'Loading your hours…');
-  if ($('#cap').dataset.t !== note + S.open) {
-    $('#cap').dataset.t = note + S.open;
-    $('#cap').innerHTML = `${esc(note)} <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="${S.open ? 'M2 9.500L7 4.500L12 9.500' : 'M2 4.500L7 9.500L12 4.500'}"/></svg>`;
-  }
-  const label = `${span(week)} of ${D.goal} hours this week. ${S.open ? 'Hide' : 'Show'} the hours per day`;
-  if ($('#clock').getAttribute('aria-label') !== label) $('#clock').setAttribute('aria-label', label);
-  const orb = S.timer ? `Pause<small>${esc(S.timer.p)}, ${running() < 60 ? 'just started' : span(running())}</small>` : `Start<small>${esc(S.id)}</small>`;
-  if ($('#orbtext').dataset.t !== orb) { $('#orbtext').dataset.t = orb; $('#orbtext').innerHTML = orb; }
-  $('#orb').disabled = !S.ready;
-  $('#orb').classList.toggle('run', Boolean(S.timer));
+  const week = since(monday(key())), t = S.timer, now = t && (running() < 60 ? 'just started' : span(running()));
+  set('#time', `${Math.floor(week / 3600)}:${pad(Math.floor(week / 60) % 60)}`);
+  set('#cap', S.off || (S.ready ? `of ${D.goal} h this week` : 'Loading your hours…'));
+  $('#clock').setAttribute('aria-label', `${S.off ? `${S.off}. ` : ''}${span(week)} of ${D.goal} hours this week. Open your hours`);
+  $('#now').hidden = !t;
+  if (t) { $('#now').href = `#today/${t.p}`; set('#now-p', t.p); set('#now-t', now); }
+  $('#play').disabled = !S.ready;
+  $('#play').setAttribute('aria-label', t ? `Pause, ${t.p}, ${now}` : `Start the timer for ${S.id}`);
+  $('#play path').setAttribute('d', t ? 'M6 4h4.200v16H6zM13.800 4H18v16h-4.200z' : 'M7.500 3.800v16.400L21 12z');
+  seat();
 }
 
-/* The black circle is the weekly goal, one mark per hour. Areas: middle blob = this week, dark = today, smallest = this session. */
-const blob = (cx, cy, r, seed, t, soft) => {
-  const n = 10, f = v => v.toFixed(1);
-  const P = Array.from({ length: n }, (_, i) => {
-    const a = i / n * 2 * Math.PI, k = 1 + soft * (Math.sin(2 * a + t * .6 + seed) + .55 * Math.sin(3 * a - t * .45 + seed * 2));
-    return [cx + Math.cos(a) * r * k, cy + Math.sin(a) * r * k];
-  });
-  return P.reduce((d, p, i) => {
-    const a = P[(i + n - 1) % n], b = P[(i + 1) % n], c = P[(i + 2) % n];
-    return `${d}C${f(p[0] + (b[0] - a[0]) / 6)} ${f(p[1] + (b[1] - a[1]) / 6)} ${f(b[0] - (c[0] - p[0]) / 6)} ${f(b[1] - (c[1] - p[1]) / 6)} ${f(b[0])} ${f(b[1])}`;
-  }, `M${f(P[0][0])} ${f(P[0][1])}`) + 'Z';
-};
-let drift = 2, energy = 0, frame = 0, lastFrame = 0;
-function drawOrb() {
-  const goal = D.goal * 3600, size = (sec, min, max) => Math.min(max, Math.max(min, 100 * Math.sqrt(sec / goal)));
-  const sway = (a, b) => 1 + energy * (a * Math.sin(drift * .5 + b));
-  const [outer, week, today, session] = document.querySelectorAll('#orb .w'), sum = since(monday(key()));
-  const w = size(sum, 52, 99), d = size(since(key()), 34, 92), x = (99 - w) * .12, y = (99 - w) * -.1;   // today always lies inside the week
-  outer.setAttribute('d', blob(-3 * sway(1.2, 0), 4, 104 + 3 * energy, .6, drift, .022 + .02 * energy));
-  week.setAttribute('d', blob(x * sway(1.4, 1), y * sway(1.4, 2), w, 2.4, drift, .03 + .04 * energy));
-  today.setAttribute('d', blob(x + (w - d) * -.62 * sway(.8, 3), y + (w - d) * .5 * sway(.8, 4), d, 4.1, drift, .03 + .04 * energy));
-  session.setAttribute('d', energy > .02 ? blob(Math.sin(drift * .37) * 26, -20 + Math.cos(drift * .29) * 16, size(running(), 24, 80) * energy, 5.3, drift, .06) : '');
-  $('#orb .arc').style.display = sum ? '' : 'none';
-  $('#orb .arc').setAttribute('stroke-dasharray', `${(Math.min(1, sum / goal) * 200 * Math.PI).toFixed(1)} 999`);
+/* The line is the week, from 0 h on the left to the goal on the right, and the button sits where you are.
+   It is flat until you study. Then it moves like a brain signal that starts at the button. */
+let at = 0, energy = 0, drift = 3, frame = 0, lastFrame = 0;
+function seat() {
+  const room = $('#work').getBoundingClientRect(), d = $('#play').offsetWidth;
+  if (!room.width) return;
+  at = room.left + d / 2 + Math.min(1, since(monday(key())) / 3600 / D.goal) * (room.width - d);
+  $('#play').style.translate = `${(at - d / 2).toFixed(1)}px`;
+  if (!frame) line();
 }
-function drawDial() {
-  $('#orb .marks').setAttribute('d', Array.from({ length: D.goal }, (_, i) => {
-    const a = i / D.goal * 2 * Math.PI, at = r => `${(Math.sin(a) * r).toFixed(1)} ${(-Math.cos(a) * r).toFixed(1)}`;
-    return `M${at(i ? 102 : 101)}L${at(i ? 107 : 112)}`;
-  }).join(''));
+function line() {
+  const box = $('#week'), w = box.clientWidth, mid = box.clientHeight / 2, high = Math.min(40, mid * .7) * energy;
+  const y = (u, reach, low, s) => mid - high * (1 - Math.exp(-((u / 80) ** 2))) * (low + (1 - low) * Math.exp(-u / reach)) * (.6 + .4 * Math.sin(u / 71 - drift * .8 + s))
+    * (.5 * Math.sin(u / 9.4 - drift * 5 + s) + .28 * Math.sin(u / 5.6 - drift * 7.4 + 1) + .4 * Math.sin(u / 27 - drift * 2 + 2 * s));
+  const run = (to, reach, low, s) => {
+    let d = `M${at.toFixed(1)} ${mid}`;
+    if (!high) return `${d}H${to}`;
+    for (let u = 2, far = Math.abs(to - at) + 2; u < far; u += 2) d += `L${(at + Math.sign(to - at) * u).toFixed(1)} ${y(u, reach, low, s).toFixed(1)}`;
+    return d;
+  };
+  $('#week .rec').setAttribute('d', run(0, 560, .28, 1));
+  $('#week .rest').setAttribute('d', run(w, 150, 0, 4));
 }
 function animate(now) {
-  if (now - lastFrame < 30) { frame = requestAnimationFrame(animate); return; }   // 30 pictures a second are enough for slow water
+  if (now - lastFrame < 30) { frame = requestAnimationFrame(animate); return; }   // 30 pictures a second are enough and save the battery
   const dt = Math.min(.05, (now - lastFrame) / 1000 || 0), goal = S.timer ? 1 : 0;
   lastFrame = now;
-  drift += dt * (.5 + energy);
-  energy += (goal - energy) * Math.min(1, dt * 2.2);
+  drift += dt;
+  energy += (goal - energy) * Math.min(1, dt * 3);
   if (!goal && energy < .01) energy = 0;
-  drawOrb();
+  line();
   frame = goal || energy ? requestAnimationFrame(animate) : 0;
 }
-function moveOrb() {
-  if (calm.matches || document.hidden) { cancelAnimationFrame(frame); frame = 0; energy = S.timer ? 1 : 0; drawOrb(); }
+function move() {
+  if (calm.matches || document.hidden || page !== 'today') { cancelAnimationFrame(frame); frame = 0; energy = S.timer ? 1 : 0; if (page === 'today') line(); }
   else if (!frame && (S.timer || energy)) { lastFrame = 0; frame = requestAnimationFrame(animate); }
-  else if (!frame) drawOrb();
 }
 
-/* ---------- Hours chart ---------- */
-let placed = false;
-function plot() {
-  const box = $('#plotbox'), room = box.clientWidth;
-  if (!S.open || !room) return;
-  const today = key(), now = monday(today), base = 148, top = 20;
-  const days = {};
-  for (const s of past()) days[s.day] = (days[s.day] ?? 0) + s.sec / 3600;
-  if (S.timer) { const k = key(new Date(S.timer.start)); days[k] = (days[k] ?? 0) + running() / 3600; }
-  const oldest = plus(now, -7 * 40), first = Object.keys(days).filter(k => days[k] > 0 && k <= today).sort()[0] ?? today;
-  const start = monday(first < oldest ? oldest : first), index = gap(start, now) / 7;
-  const fit = room / Math.max(index + 1, room > 600 ? 4 : 2), bar = Math.min(34, Math.max(15, Math.floor((fit - 21) / 7))), wide = bar * 7 + 21;   // wide bars while there are few weeks
-  const count = Math.max(index + 1, Math.floor(room / wide));
-  const sums = Array.from({ length: count }, (_, w) => total(Array.from({ length: 7 }, (_, d) => days[plus(start, w * 7 + d)] ?? 0)));
-  const high = Math.max(D.goal + 2, ...sums) * 1.06, y = h => base - h / high * (base - top), n = v => v.toFixed(1);
-  let out = '', spoken = [];
-  sums.forEach((sum, w) => {
-    const x0 = w * wide + 8;
-    let run = 0;
-    for (let d = 0; d < 7; d++) {
-      const k = plus(start, w * 7 + d), h = days[k] ?? 0, before = run, x = x0 + d * bar;
-      if (k > today) break;
-      run += h;
-      if (before > 0) out += `<rect x="${x + 1}" y="${n(y(run))}" width="${bar - 2}" height="${n(y(h) - y(run))}" rx="3" fill="none" stroke="var(--pen)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
-      if (h > 0) out += `<rect x="${x + 1}" y="${n(y(h))}" width="${bar - 2}" height="${n(base - y(h))}" rx="3" fill="${k === today ? 'var(--pen)' : 'url(#bar)'}"><title>${esc(day(k))}: ${esc(span(h * 3600))}</title></rect>`;
-    }
-    if (sum > 0) { out += `<text class="sum" x="${x0 + bar * (Math.min(6, gap(plus(start, w * 7), today)) + .5)}" y="${n(Math.max(12, y(sum) - 6))}" text-anchor="middle">${n(sum)} h</text>`; spoken.push(`week of ${day(plus(start, w * 7))}: ${n(sum)} hours`); }
-    out += `<path d="M${(w + 1) * wide - 3} ${base - 4}v8" stroke="var(--ink)" stroke-width="1.2"/><text x="${x0 + bar * 3.5}" y="168" text-anchor="middle"${w === index ? ' style="font-weight:700;fill:var(--ink)"' : ''}>${esc(day(plus(start, w * 7)))}</text>`;
-  });
-  const width = Math.max(room, count * wide);
-  $('#plot').setAttribute('width', width);
-  $('#plot').setAttribute('aria-label', `Hours per week, goal ${D.goal}. ${spoken.join(', ') || 'No hours logged yet.'}`);
-  $('#plot').innerHTML = `<path d="M0 ${n(y(D.goal))}H${width}" stroke="var(--pen)" stroke-width="1.4" stroke-dasharray="7 6"/>${out}<path d="M0 ${base}H${width}" stroke="var(--ink)" stroke-width="1.2"/>`;
-  $('#yaxis').innerHTML = `<g fill="none" stroke="var(--ink)" stroke-width="1.2"><path d="M33 ${base}V4"/><path d="M28.500 9.500L33 4"/></g><text x="26" y="${n(y(D.goal) + 4.500)}" text-anchor="end">${D.goal}</text>`;
-  if (!placed) { box.scrollLeft = (index + 2) * wide - room; placed = true; }
+/* ---------- Hours ---------- */
+let allWeeks = false;
+function weeks() {
+  const sums = {}, now = monday(key()), list = [];
+  for (const s of past()) sums[monday(s.day)] = (sums[monday(s.day)] ?? 0) + s.sec / 3600;
+  if (S.timer) { const k = monday(key(new Date(S.timer.start))); sums[k] = (sums[k] ?? 0) + running() / 3600; }
+  for (let k = now, first = Object.keys(sums).sort()[0] ?? now; k >= first; k = plus(k, -7)) list.push([k, sums[k] ?? 0]);
+  const some = allWeeks ? list : list.slice(0, 8), top = Math.max(D.goal, ...some.map(x => x[1]));
+  $('#weeks').style.setProperty('--goal', `${(D.goal / top * 100).toFixed(1)}%`);
+  $('#weeks').innerHTML = some.map(([k, h]) => `<li><span${k === now ? '' : ' class="mut"'}>${k === now ? 'This week' : esc(day(k))}</span><span class="track"><i style="width:${(h / top * 100).toFixed(1)}%"></i></span><b>${h.toFixed(1)} h</b></li>`).join('');
+  $('#all-weeks').hidden = list.length === some.length;
+  set('#all-weeks', `All ${list.length} weeks`);
+  set('#goal', `The mark on each line is your goal of ${D.goal} h.`);
+  set('#forecast', forecast());
 }
-
-/* ---------- Edit hours ---------- */
-function openEntries() {
+function openHours() { $('#edit').open = true; location.hash = '#hours'; }
+function form() {
   $('#a-p').innerHTML = D.projects.map(p => `<option${p.id === S.id ? ' selected' : ''}>${esc(p.id)}</option>`).join('');
   $('#a-d').value = $('#a-d').max = key();
   $('#a-m').value = '';
   entries();
-  $('#entries').showModal();
-  $('#entries').append($('#toast'));   // everything outside an open dialog can't be tapped, so messages move into it
 }
 function entries() {
   const list = [...S.sessions].sort((a, b) => b.day.localeCompare(a.day) || b.start - a.start).slice(0, 40), long = list.find(s => s.sec > 4 * 3600);
@@ -214,7 +178,7 @@ function setSessions(list) { S.sessions = list; paint(); entries(); }
 
 /* ---------- Message and forecast ---------- */
 function messages() {
-  if (!S.ready) return [{ text: S.off ? 'Your saved progress isn’t here right now. This is the state of your last session with Claude.' : 'Loading your saved progress…' }];
+  if (!S.ready) return S.off ? [{ text: 'Your saved progress isn’t here right now. This is the state of your last session with Claude.' }] : [];
   const out = [], today = key(), here = place(current().id);
   if (running() > 4 * 3600) out.push({ text: `The timer has been running for ${span(running())}. If you forgot it, pause it and correct the minutes.` });
   for (const d of D.dates) {
@@ -224,11 +188,7 @@ function messages() {
       if (near && open.length) out.push({ text: `${many(open.length, 'fix').replace('fixs', 'fixes')} ${open.length === 1 ? 'is' : 'are'} open in project ${d.fixes}, about ${total(open.map(f => f.min))} minutes. ${d.text}`, go: d.fixes, label: `Open ${d.fixes}` });
     } else if (d.before ? near && here < place(d.before) : today >= d.show && today <= d.until) out.push({ text: d.text });
   }
-  if (!out.length) {
-    const p = current(), m = openMilestone(p);
-    out.push({ text: m ? `Next: ${p.id}, milestone ${m}: ${p.ms[m - 1].t}.` : `Next: ${p.id}, ${p.t}.`, go: p.id, label: `Open ${p.id}` });
-  }
-  return out;
+  return out.filter(m => m.go !== S.id);
 }
 function forecast() {
   const known = D.projects.filter(p => p.ph > 0 && share(p) === 1 && logged(p.id) > 0);
@@ -244,107 +204,59 @@ function forecast() {
   return `At ${pace.toFixed(1)} h a week, the portfolio is ready in ${month(ready)}. ${late ? `The goal is December 2027, which needs ${need.toFixed(1)} h a week.` : 'That is in time for December 2027.'} You need ${factor.toFixed(1)} times the planned hours.`;
 }
 let allMessages = false;
-function card() {
+function note() {
   const list = messages(), more = list.length - 1;
-  const html = `<h2>Important</h2>${(allMessages ? list : list.slice(0, 1)).map(m => `<p>${esc(m.text)}</p>${m.go ? `<button class="link" type="button" data-go="${esc(m.go)}/progress">${esc(m.label)}</button>` : ''}`).join('')}${more && !allMessages ? `<button class="link" type="button" id="more">${more} more</button>` : ''}`;
-  if ($('#important').dataset.t !== html) { $('#important').dataset.t = html; $('#important').innerHTML = html; }
-  $('#forecast').innerHTML = `<h2>Forecast</h2><p>${esc(forecast())}</p>`;
+  const html = (allMessages ? list : list.slice(0, 1)).map(m => `<p>${esc(m.text)}${m.go ? ` <a class="go" href="#today/${esc(m.go)}">${esc(m.label)}</a>` : ''}</p>`).join('') + (more > 0 && !allMessages ? `<p><button class="link" type="button" id="more">${more} more</button></p>` : '');
+  if ($('#note').dataset.t !== html) { $('#note').dataset.t = html; $('#note').innerHTML = html; }
 }
 
 /* ---------- Path ---------- */
-function strip() {
-  $('#stops').innerHTML = D.projects.map(p => `<button type="button" data-id="${p.id}" title="${esc(p.t)}">${p.id}</button>`).join('');
+function path() {
+  const here = current(), all = total(D.projects.map(p => finished(p) ? 1 : share(p))) / D.projects.length * 100;
+  const old = [...document.querySelectorAll('#phases details')], open = old.length ? old.filter(d => d.open).map(d => +d.dataset.n) : [here.ph];
+  $('#far').style.width = `${all.toFixed(1)}%`;
+  set('#pct', `${Math.round(all)} % done`);
+  $('#phases').innerHTML = [{ n: 0, name: 'First projects' }, ...D.phases].map(g => `<details class="phase" data-n="${g.n}"${open.includes(g.n) ? ' open' : ''}><summary><h3>${esc(g.name)}</h3><span class="mut">${esc(g.when ?? '')}</span></summary>
+    ${g.goal ? `<p>${esc(g.goal)}.</p>` : ''}<ul>${D.projects.filter(p => p.ph === g.n).map(p => `<li><a href="#today/${p.id}"${p === here ? ' class="here"' : ''}><span class="n">${p.id}</span><span>${esc(p.t)}</span><span class="mut">${p.eval ? `grade ${esc(p.eval.grade)}` : share(p) ? `${doneCount(p)} of ${p.ms.length}` : ''}</span></a></li>`).join('')}</ul></details>`).join('');
 }
-function marks() {
-  for (const b of $('#stops').children) {
-    const p = stop(b.dataset.id), on = p.id === S.id;
-    b.classList.toggle('fin', finished(p));
-    b.classList.toggle('part', !finished(p) && share(p) > 0);
-    b.setAttribute('aria-pressed', on);
-    b.tabIndex = on ? 0 : -1;
-    b.setAttribute('aria-label', `${p.id}: ${p.t}, ${finished(p) ? 'finished' : share(p) > 0 ? `${Math.round(share(p) * 100)} % done` : 'not started'}`);
-  }
-  const all = total(D.projects.map(p => finished(p) ? 1 : share(p))) / D.projects.length * 100;
-  $('#done').style.width = `max(${all.toFixed(2)}%, 14px)`;
-  trace();
-  $('#pct').textContent = `${Math.round(all)} %`;
-  $('#pct').title = `${Math.round(all)} % of the whole path is done`;
-}
-/* The finished part of the path is a made-up brain signal that grows with every milestone. */
-function trace() {
-  const w = $('#done').clientWidth, at = x => 9.6 + Math.min(1, x / 9, (w - x) / 9) * (3.4 * Math.sin(x * .52) + 2.6 * Math.sin(x * .21 + 1) + 1.7 * Math.sin(x * 1.07 + 2));
-  $('#done path').setAttribute('d', `M${Array.from({ length: Math.floor(w / 1.5) + 1 }, (_, i) => `${i * 1.5} ${at(i * 1.5).toFixed(1)}`).join('L')}`);
-}
-function centre(smooth) {
-  const box = $('#stops'), b = box.querySelector(`[data-id="${S.id}"]`);
-  box.scrollTo({ left: b.offsetLeft + b.offsetWidth / 2 - box.clientWidth / 2, behavior: smooth && !calm.matches ? 'smooth' : 'instant' });
-}
-function select(id, { scroll = true, tab, focus } = {}) {
-  if (tab) S.tab = tab;
-  if (id !== S.id || tab) {
-    S.id = id;
-    try { localStorage.setItem('stop', id); } catch {}
-    marks(); clock(); panel();
-  }
-  if (scroll) centre(true);
-  if (focus) $('#stops').querySelector(`[data-id="${id}"]`).focus({ preventScroll: true });
-}
-const step = (n, focus) => select(D.projects[Math.min(D.projects.length - 1, Math.max(0, place(S.id) + n))].id, { focus });
 
-/* ---------- Details below the path ---------- */
-let shown = 0;
-const GLASS = '<svg viewBox="-74 -74 148 148" aria-hidden="true"><clipPath id="glass"><circle r="72"/></clipPath><g clip-path="url(#glass)"><g id="water"><path d="M-148 0C-124-9-98-9-74 0S-24 9 0 0 50-9 74 0 124 9 148 0V170H-148Z"/><path d="M-148 4C-124 13-98 13-74 4S-24-5 0 4 50 13 74 4 124-5 148 4V170H-148Z"/></g></g><circle r="72.500"/></svg>';
-function panel() {
-  shown++;
-  for (const t of document.querySelectorAll('.tabs button')) {
-    const on = t.id === `t-${S.tab}`;
-    t.setAttribute('aria-selected', on);
-    t.tabIndex = on ? 0 : -1;
-    if (on) $('#panel').setAttribute('aria-labelledby', t.id);
-  }
-  S.tab === 'progress' ? progressPanel(stop(S.id)) : docPanel(stop(S.id), S.tab, shown);
+/* ---------- The project on the first page ---------- */
+const DOCS = { concepts: 'Concepts', task: 'Task', evaluation: 'Evaluation' };
+const reading = (p, x) => `First read <a class="go" href="#read/${p.id}/concepts/${x.read.match(/\d+/)?.[0] ?? ''}">${esc(and(x.read))}</a>${x.core ? `, then do exercise${x.core.includes(',') ? 's' : ''} ${esc(and(x.core))}` : ''}${x.quick ? `${x.core ? ' and' : ', then'} quickly check ${esc(and(x.quick))}` : ''}.`;
+const row = (id, n, title, body, now) => `<details id="${id}"${now ? ' open' : ''}><summary><span class="n">${n}</span><span>${title}</span></summary><div class="in">${body}</div></details>`;
+let drawn = '';
+function project() {
+  const p = stop(S.id), e = p.eval, here = current().id, off = S.ready ? '' : ' disabled', next = openMilestone(p), left = openFixes(p);
+  const sig = JSON.stringify([p.id, here, S.ready, S.off, p.ms.map((m, i) => state(p, i + 1) === 'done'), S.progress[p.id]?.fixes]);
+  if (sig === drawn) { spent(p); return; }
+  const same = drawn.startsWith(`["${p.id}"`), open = same ? [...document.querySelectorAll('#steps details[open]')].map(d => d.id) : [], focus = same && document.activeElement?.id;
+  if (same) H.text = $('#tried')?.value ?? H.text;
+  drawn = sig;
+  $('#project').innerHTML = `<h2><span class="mut">${p.id}</span> ${esc(p.t)}</h2>
+    ${p.docs.length ? `<p class="row">${Object.keys(DOCS).filter(d => p.docs.includes(d)).map(d => `<a class="link go" href="#read/${p.id}/${d}">${DOCS[d]}</a>`).join('')}</p>` : ''}
+    ${e ? `<p>${e.score} %, grade ${esc(e.grade)}. Weakest: ${[...e.crit].sort((a, b) => a[1] - b[1]).slice(0, 2).map(([t, v]) => `${esc(t.toLowerCase())} (${v} of 4)`).join(' and ')}.</p>` : ''}
+    <p class="mut" id="spent"></p>${p.id !== here ? `<p><a class="link go" href="#today/${here}">Back to ${here}</a></p>` : ''}`;
+  spent(p);
+  if (!S.ready && !S.off) { $('#steps').innerHTML = '<p class="mut">Loading your progress…</p>'; return; }
+  const step = (m, i) => {
+    const n = i + 1, done = state(p, n) === 'done', now = n === next && !left.length;
+    return `<li data-m="${n}"${now ? ' class="now"' : ''}>${row(`m-${n}`, n, esc(m.t), `${n === next && p.prep?.[n] ? `<p>${reading(p, p.prep[n])}</p>` : ''}<p class="mut">${inline(upper(m.d))}</p>
+      <div class="row"><button class="line" type="button" id="set-${n}" data-set="${done ? 'todo' : 'done'}"${off}>${done ? 'Not done yet' : 'Mark as done'}</button>${done ? '' : `<button class="link" type="button" id="stuck-${n}" data-stuck="${n}">I’m stuck</button>`}</div>${done ? '' : `<div class="help" data-m="${n}"></div>`}`, now)}</li>`;
+  };
+  const items = p.ms.map((m, i) => ({ html: step(m, i), done: state(p, i + 1) === 'done' })), ready = items.filter(x => x.done);
+  $('#steps').innerHTML = (e ? left.length
+      ? `<p class="big" id="fixhead">${left.length} ${left.length === 1 ? 'fix' : 'fixes'} left, about ${total(left.map(f => f.min))} minutes</p>` : `<p class="big" id="fixhead">All fixes are done</p><p>Say “evaluate project ${p.id}” in Claude Code for a new grade.</p>` : '')
+    + (e ? `<div class="fix">${e.fixes.map((f, i) => `<label><input type="checkbox" id="fix-${p.id}-${i}" data-fix="${i}"${S.progress[p.id]?.fixes?.[fixKey(p, i)] ? ' checked' : ''}${off}><span>${inline(f.t)}${f.d ? `<small>${inline(upper(f.d))}</small>` : ''}</span><span class="mut">${f.min} min</span></label>`).join('')}</div>` : '')
+    + (!p.ms.length ? `<p>The brief for ${p.id} isn’t written yet. Briefs come one phase ahead, so they fit what you know by then.</p>` : '')
+    + (p.ms.length && !next && !e ? `<p class="big">All ${p.ms.length} milestones are done</p><p>Say “evaluate project ${p.id}” in Claude Code. It starts with a 30 to 45 minute test without help.</p>` : '')
+    + `<ol>${items.filter(x => !x.done).map(x => x.html).join('')}</ol>`
+    + (ready.length ? row('done', '', `${ready.length} done`, `<ol>${ready.map(x => x.html).join('')}</ol>`) : '')
+    + (!e && next ? row('watch', '', 'Your usual mistakes', D.watch.map(w => `<p>${esc(w.t)}. <span class="mut">${esc(w.d)}</span></p>`).join('')) : '');
+  for (const id of open) if ($(`#${id}`) && !$(`#done #${id}`)) $(`#${id}`).open = true;   // what was open stays open
+  if (focus) { $(`#${focus}`)?.focus({ preventScroll: true }); if (document.activeElement?.id !== focus) $('#steps summary')?.focus({ preventScroll: true }); }
+  help();
 }
-function progressPanel(p) {
-  const e = p.eval, off = S.ready ? '' : ' disabled';
-  const steps = p.ms.map((m, i) => `<li data-m="${i + 1}"><i aria-hidden="true">${i + 1}</i><details><summary>${esc(m.t)}</summary><p>${inline(m.d.charAt(0).toUpperCase() + m.d.slice(1))}</p></details><select id="st-${p.id}-${i + 1}" aria-label="Status of milestone ${i + 1}"${off}>${Object.entries(STATES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></li>`).join('');
-  const low = e ? e.crit.map(c => c[1]).sort((a, b) => a - b)[1] : 0;
-  const weak = e
-    ? `<div class="two"><div class="bars-box"><p class="mut">Points out of 4, weakest first</p><ul class="bars">${[...e.crit].sort((a, b) => a[1] - b[1]).map(([name, v]) => `<li${v <= low ? ' class="low"' : ''}>${esc(name)}<span><i style="width:${v / 4 * 100}%"></i></span><b>${v}</b></li>`).join('')}</ul></div>
-       <div class="fix"><p class="mut" id="fixhead"></p>${e.fixes.map((f, i) => `<label><input type="checkbox" id="fix-${p.id}-${i}" data-fix="${i}"${off}><span>${inline(f.t)}${f.d ? `<small>${inline(f.d.charAt(0).toUpperCase() + f.d.slice(1))}</small>` : ''}</span><span class="mut">${f.min} min</span></label>`).join('')}</div></div>`
-    : `<p class="mut">${p.id} hasn’t been evaluated. These points repeat across your evaluated projects, so watch out for them here:</p><ul class="two watch">${D.watch.map(w => `<li><b>${esc(w.t)}</b><span>${esc(w.d)}</span></li>`).join('')}</ul>`;
-  $('#panel').innerHTML = `<div class="head"><div><h2><span>${p.id}</span> ${esc(p.t)}</h2>${p.sub ? `<p class="mut">${esc(p.sub)}</p>` : ''}<p class="mut" id="hoursline"></p></div>${p.ms.length ? `<div class="big">${GLASS}<span>Done</span><b id="share"></b></div>` : ''}</div>
-    <section aria-labelledby="mh"><h3 id="mh">Milestones</h3>${p.ms.length ? `<ol class="ms">${steps}</ol>` : `<p class="mut">The brief for ${p.id} isn’t written yet. Briefs come one phase ahead, so they fit what you know by then.</p>`}</section>
-    <section class="weak" aria-labelledby="wh"><div class="row"><h3 id="wh">Weak points</h3>${e ? `<span class="mut">${e.score} %, grade ${esc(e.grade)}, “${esc(e.verdict)}”</span>` : ''}</div>${weak}</section>`;
-  patch();
-}
-/* Bring the visible panel up to date without rebuilding it, so focus and open details stay. */
-function patch() {
-  $('#panel').classList.toggle('wait', !S.ready);
-  if (S.tab !== 'progress' || !$('#hoursline')) return;
-  const p = stop(S.id), next = openMilestone(p), prep = p.prep?.[next];
-  $('#hoursline').textContent = `About ${p.h} h planned, ${logged(p.id) ? span(logged(p.id)) : 'none'} logged${p.ph ? `. Phase ${p.ph}: ${D.phases[p.ph - 1].name}` : ''}`;
-  for (const li of document.querySelectorAll('.ms li')) {
-    const s = state(p, li.dataset.m), box = li.querySelector('select');
-    li.dataset.s = s; box.disabled = !S.ready;
-    if (box.value !== s) box.value = s;
-    const old = li.querySelector('.prep');
-    if (+li.dataset.m !== next || !prep) old?.remove();
-    else if (!old) {
-      const text = [prep.read && `read ${prep.read}`, prep.core && `do exercise ${prep.core}`, prep.quick && `check ${prep.quick} quickly`].filter(Boolean).join(', ');
-      li.insertAdjacentHTML('beforeend', `<p class="prep mut">Before you start: ${esc(text)}. <button class="link" type="button" data-section="${esc(prep.read.match(/\d+/)?.[0] ?? '')}">Open Concepts</button></p>`);
-    }
-  }
-  if ($('#share')) {
-    const s = share(p);
-    $('#share').textContent = `${Math.round(s * 100)} %`;
-    $('#water').style.transform = `translateY(${s ? s < 1 ? 72 - 144 * s : -90 : 90}px)`;
-  }
-  if (p.eval) {
-    const open = openFixes(p);
-    $('#fixhead').textContent = open.length ? `To repair, about ${total(open.map(f => f.min))} minutes` : `All repaired. Say “evaluate project ${p.id}” in Claude Code for a new grade.`;
-    for (const box of document.querySelectorAll('[data-fix]')) { box.checked = Boolean(S.progress[p.id]?.fixes?.[fixKey(p, box.dataset.fix)]); box.disabled = !S.ready; }
-  }
-}
+const spent = p => set('#spent', `${logged(p.id) ? `${span(logged(p.id))} of about` : 'About'} ${Math.round(p.h * 2) / 2} h`);
 function setProgress(id, part, k, v) {
   const old = S.progress[id];
   S.progress[id] = { ...old, [part]: { ...old?.[part], [k]: v } };
@@ -377,7 +289,7 @@ async function rich(text) {
     const to = a.getAttribute('href') ?? '', other = to.match(/(?:^|\/)(\d\d|B\d\d)_[^/]*\/([^/#]*)/), file = other?.[2] ?? to, id = other?.[1] ?? S.id;
     const tab = /^CONCEPTS\.md/.test(file) ? 'concepts' : /^evaluation\.md/.test(file) ? 'evaluation' : other && /\.md$/.test(file) && !/answers|notes|process/i.test(file) ? 'task' : '';
     if (/^https?:/.test(to)) Object.assign(a, { target: '_blank', rel: 'noopener' });
-    else if (tab && stop(id)?.docs.includes(tab)) { a.href = '#home'; a.dataset.go = `${id}/${tab}`; }
+    else if (tab && stop(id)?.docs.includes(tab)) { a.href = `#read/${id}/${tab}`; }
     else a.replaceWith(...a.childNodes);
   }
   for (const t of page.querySelectorAll('table')) {
@@ -390,38 +302,34 @@ async function rich(text) {
   }
   return page;
 }
-const MISSING = {
-  concepts: p => `There is no concept document for ${p.id} yet. B01 is the pilot. The others follow once you’ve said what to change there.`,
-  task: p => `The brief for ${p.id} isn’t written yet. Briefs come one phase ahead, so they fit what you know by then.`,
-  evaluation: p => `${p.id} hasn’t been evaluated. When its milestones are done, say “evaluate project ${p.id}” in Claude Code. It starts with a 30 to 45 minute test without help.`,
-};
-async function docPanel(p, name, run) {
-  const box = $('#panel');
-  if (!p.docs.includes(name)) { box.innerHTML = `<p class="mut">${esc(MISSING[name](p))}</p>`; return; }
+let shown = 0;
+async function read(id, tab, section) {
+  const run = ++shown, p = stop(id), box = $('#doc');
+  $('#back').href = `#today/${id}`;
+  set('#back', `Back to ${id}`);
+  $('#toc').hidden = true;
+  if (!p?.docs.includes(tab)) { box.innerHTML = '<p>This document doesn’t exist yet.</p>'; return; }
   box.innerHTML = '<p class="mut">Opening the document…</p>';
   try {
-    const answer = await fetch(`docs/${p.id}-${name}.md`);
+    const answer = await fetch(`docs/${id}-${tab}.md`);
     if (!answer.ok) throw answer.status;
-    const page = await rich(await answer.text());
+    const text = await rich(await answer.text());
     if (run !== shown) return;
-    const doc = document.createElement('article'), nav = document.createElement('div');
-    doc.className = 'doc'; doc.append(page);
-    nav.className = 'toc'; nav.setAttribute('role', 'group'); nav.setAttribute('aria-label', 'Sections');
-    for (const h of doc.querySelectorAll('h2')) {
+    box.replaceChildren(text);
+    const heads = [...box.querySelectorAll('h2')];
+    $('#toc nav').replaceChildren(...heads.map(h => {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = h.textContent.replace(/\s*[—(].*$/, '');
       b.onclick = () => h.scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth' });
-      nav.append(b);
-    }
-    box.replaceChildren(...(nav.children.length > 2 ? [nav] : []), doc);
-    if (S.section) {
-      [...doc.querySelectorAll('h2')].find(h => h.textContent.startsWith(`${S.section}.`))?.scrollIntoView();
-      S.section = '';
-    }
-  } catch { if (run === shown) box.innerHTML = '<p>The document couldn’t be opened. Check your connection and choose the tab again.</p>'; }
+      return b;
+    }));
+    $('#toc').hidden = heads.length < 3;
+    $('#toc').open = innerWidth >= 800;
+    if (section) heads.find(h => h.textContent.startsWith(`${section}.`))?.scrollIntoView();
+  } catch { if (run === shown) box.innerHTML = '<p>The document couldn’t be opened. Check your connection and try again.</p>'; }
 }
 
-/* ---------- Learning tab: which questions are due (rules in QUESTIONS.md) ---------- */
+/* ---------- Questions: which ones are due (rules in QUESTIONS.md) ---------- */
 function progressOf(q) {
   const out = { due: q.due, n: q.n, last: null, waiting: false };
   for (const r of S.reviews.filter(r => r.q === q.id && r.at > Date.parse(D.synced)).sort((a, b) => a.at - b.at)) {
@@ -517,33 +425,33 @@ Give exactly one hint. ${LADDER[earlier.length]}
 If their text shows a serious mistake (data leakage, evaluating on training data, no baseline, a conclusion that the numbers don't support), name it first in one sentence, without the fix.
 Write short, simple English, at most 80 words. Put formulas in LaTeX between $ signs. Reply with the hint only.`;
 
-/* ---------- Learning tab: review ---------- */
+/* ---------- Questions: one at a time ---------- */
 const fill = async (sel, text) => { const el = $(sel); if (!el) return; el.innerHTML = `<p>${inline(text)}</p>`; try { const page = await rich(text); if (el.isConnected) el.replaceChildren(page); } catch {} };
 function newRound() { R = { queue: dueNow().slice(0, 4).map(x => x.q.id), i: 0, stage: 'ask', text: '' }; pics = []; }
-const field = (label, button, extra) => `<label class="lab" for="answer">${label}</label><textarea id="answer" class="paper" placeholder="Type your answer, or add a photo of your handwritten solution">${esc(R.text)}</textarea><div class="pics" id="pics"></div><input id="file" type="file" accept="image/*" multiple hidden>
-  <div class="row"><button class="main" type="button" id="check">${button}</button><button class="line" type="button" id="photo" hidden>Add a photo</button>${extra}</div><p class="err" id="rerr" role="alert"></p>`;
-const steps = () => `<div class="steps" aria-hidden="true">${R.queue.map((_, i) => `<i${i <= R.i ? ' class="on"' : ''}></i>`).join('')}</div>`;
+const field = (label, button, extra) => `<label class="mut" for="answer">${label}</label><textarea id="answer">${esc(R.text)}</textarea><div class="pics" id="pics"></div><input id="file" type="file" accept="image/*" multiple hidden>
+  <div class="row"><button class="main" type="button" id="check">${button}</button><button class="link" type="button" id="photo" hidden>Add a photo</button>${extra}</div><p class="err" id="rerr" role="alert"></p>`;
 const backOn = q => { const x = progressOf(q); return x.due ? `Comes back on ${day(x.due)}.` : 'That was the third correct answer, so this question is done.'; };
 function review() {
-  const box = $('#review'), q = question(R.queue[R.i]);
+  const box = $('#ask'), q = question(R.queue[R.i]);
+  $('#where').innerHTML = q ? `<h2>Question ${R.i + 1} of ${R.queue.length}</h2><p class="mut">${esc(origin(q))}</p>` : '<h2>Questions</h2>';
   if (!q) {
     const later = D.questions.map(progressOf).filter(x => x.due && !x.waiting).map(x => x.due).sort(), more = dueNow().length, next = later.find(k => k > key());
-    box.innerHTML = `<h3>${R.queue.length ? 'Done for today' : more ? 'Ready' : 'Nothing is due today'}</h3><p class="mut">${more ? `${many(more, 'question')} ${more === 1 ? 'is' : 'are'} still due.` : next ? `The next review is on ${day(next)}, with ${many(later.filter(k => k === next).length, 'question')}.` : 'New questions come when you finish a section or a test.'}</p>${more ? '<p><button class="main" type="button" id="again">Next questions</button></p>' : ''}`;
+    box.innerHTML = `<p class="big">${R.queue.length ? 'Done for today' : more ? 'Ready' : 'Nothing is due today'}</p><p class="mut">${more ? `${many(more, 'question')} ${more === 1 ? 'is' : 'are'} still due.` : next ? `The next review is on ${day(next)}, with ${many(later.filter(k => k === next).length, 'question')}.` : 'New questions come when you finish a section or a test.'}</p>${more ? '<p><button class="main" type="button" id="again">Next questions</button></p>' : ''}`;
     return;
   }
-  const head = `${steps()}<p class="mut">Question ${R.i + 1} of ${R.queue.length}. ${esc(origin(q))}</p><div class="q" id="qtext" tabindex="-1">${inline(q.q)}</div>`;
-  if (R.busy) box.innerHTML = `${head}<div class="think" role="status">Claude is checking your answer…</div><p><button class="line" type="button" id="halt">Stop</button></p>`;
-  else if (R.stage === 'ask') box.innerHTML = `${head}<p class="mut">From memory: no notes, no Concepts, no other help.</p>${field('Your answer', 'Check my answer', '<button class="link" type="button" id="dunno">I don’t know</button>')}`;
+  const head = `<p class="big" id="qtext" tabindex="-1">${inline(q.q)}</p>`;
+  if (R.busy) box.innerHTML = `${head}<div class="think" role="status">Claude is checking your answer…</div><p><button class="link" type="button" id="halt">Stop</button></p>`;
+  else if (R.stage === 'ask') box.innerHTML = `${head}${field('Answer from memory, without notes or Concepts.', 'Check my answer', '<button class="link" type="button" id="dunno">I don’t know</button>')}`;
   else if (R.stage === 'saved') box.innerHTML = `${head}<p>Your answer is saved. Claude checks it at the start of your next session.</p><p><button class="main" type="button" id="next">Next question</button></p>`;
   else {
     const a = R.stage === 'end' ? R.second : R.first, good = R.first.ok;
     const verdict = R.stage === 'hint' ? 'Not yet. Here is one hint, then try again.' : good ? 'Correct.' : a.skipped ? 'Here is the explanation.' : a.points >= 3 ? 'Correct with the hint.' : 'Still not complete.';
-    box.innerHTML = `${head}<div class="score">${a.skipped ? '' : `<b>${a.points} of 4</b>`}<span>${verdict}</span></div>
+    box.innerHTML = `${head}<p class="score">${a.skipped ? '' : `<b>${a.points} of 4.</b> `}${verdict}</p>
       ${nothing(a.right) || a.skipped ? '' : '<div class="txt"><b>What’s right</b><div id="t-right"></div></div>'}
-      ${R.stage === 'hint' ? '<div class="txt box"><b>Hint</b><div id="t-hint"></div></div>' : nothing(a.missing) ? '' : '<div class="txt"><b>What’s missing</b><div id="t-missing"></div></div>'}
-      ${a.explanation ? '<div class="txt box"><b>The full answer</b><div id="t-full"></div></div>' : ''}
-      ${R.stage === 'hint' ? `${field('Second try', 'Check again', '<button class="link" type="button" id="dunno">Show the explanation</button>')}<p class="mut">It counts as wrong either way and comes back on ${day(plus(key(), 3))}. The second try is for learning.</p>`
-        : `${good ? `<ol class="when" aria-label="Correct answers so far">${['30 days', '90 days', 'Done'].map((t, i) => `<li${i < progressOf(q).n ? ' class="on"' : ''}>${t}</li>`).join('')}</ol>` : ''}<p>${esc(backOn(q))}</p><p><button class="main" type="button" id="next">${R.i + 1 < R.queue.length ? 'Next question' : 'Finish'}</button></p>`}`;
+      ${R.stage === 'hint' ? '<div class="txt"><b>Hint</b><div id="t-hint"></div></div>' : nothing(a.missing) ? '' : '<div class="txt"><b>What’s missing</b><div id="t-missing"></div></div>'}
+      ${a.explanation ? '<div class="txt"><b>The full answer</b><div id="t-full"></div></div>' : ''}
+      ${R.stage === 'hint' ? `${field('Second try. It counts as wrong either way and comes back on ' + day(plus(key(), 3)) + '.', 'Check again', '<button class="link" type="button" id="dunno">Show the explanation</button>')}`
+        : `<p class="mut">${good && progressOf(q).due ? `Correct answer ${progressOf(q).n} of 3. ` : ''}${esc(backOn(q))}</p><p><button class="main" type="button" id="next">${R.i + 1 < R.queue.length ? 'Next question' : 'Finish'}</button></p>`}`;
     fill('#t-right', a.right); fill('#t-hint', a.hint); fill('#t-missing', a.missing); fill('#t-full', a.explanation);
   }
   thumbs();
@@ -551,7 +459,7 @@ function review() {
 }
 async function check(text, skipped) {
   const q = question(R.queue[R.i]), second = R.stage === 'hint', photos = skipped ? [] : pics.map(p => p.blob);
-  if (!text.trim() && !photos.length && !skipped) { $('#rerr').textContent = 'Write something or add a photo first. If you have no idea, tap the button on the right.'; return; }
+  if (!text.trim() && !photos.length && !skipped) { $('#rerr').textContent = 'Write something or add a photo first. If you have no idea, tap “I don’t know”.'; return; }
   if (!S.ready) { $('#rerr').textContent = 'Your saved data is still loading. Try again in a moment.'; return; }
   R.text = text; R.busy = true;
   review();
@@ -571,7 +479,7 @@ async function check(text, skipped) {
     put(`reviews/${a.id}`, () => body).catch(notSaved);
     R.stage = second ? 'end' : a.ok ? 'good' : 'hint';
     R.text = ''; pics = []; R.busy = false;
-    review(); lists(); clockwork();
+    review(); mistakes(); paint();
     $('#qtext')?.focus({ preventScroll: true });
   } catch (e) {
     R.busy = false;
@@ -593,7 +501,7 @@ function saveForLater() {
   const q = question(R.queue[R.i]), text = $('#answer').value.trim(), at = Date.now(), id = `${q.id}-${at}`;
   if (!text) { $('#rerr').textContent = 'Write your answer first. Photos can’t be saved here.'; return; }
   const body = { q: q.id, at, day: key(), points: null, ok: null, answer: text.slice(0, 3000) };
-  put(`reviews/${id}`, () => body).then(() => { S.reviews = [...S.reviews.filter(r => r.id !== id), { id, ...body }]; R.stage = 'saved'; R.text = ''; review(); clockwork(); }, notSaved);
+  put(`reviews/${id}`, () => body).then(() => { S.reviews = [...S.reviews.filter(r => r.id !== id), { id, ...body }]; R.stage = 'saved'; R.text = ''; review(); paint(); }, notSaved);
 }
 function nextQuestion() { R = { ...R, i: R.i + 1, stage: 'ask', text: '', first: null, second: null }; pics = []; review(); mistakes(); scrollTo({ top: 0, behavior: 'instant' }); $('#qtext')?.focus({ preventScroll: true }); }
 
@@ -614,42 +522,6 @@ async function addPhotos(files) {
 function thumbs() {
   if ($('#pics')) $('#pics').innerHTML = pics.map((p, i) => `<button type="button" data-pic="${i}" aria-label="Remove photo ${i + 1}"><img src="${p.url}" alt=""><span aria-hidden="true">×</span></button>`).join('');
 }
-
-/* ---------- Learning tab: hints and mistakes ---------- */
-const hintsFor = (p, m) => S.hints.filter(h => h.p === p && +h.m === +m).sort((a, b) => a.level - b.level).slice(0, 3);
-function stuck() {
-  const c = current(), open = D.projects.filter(p => p.ms.length && share(p) < 1 && (share(p) > 0 || p === c || p.id === S.id)).sort((a, b) => (b === c) - (a === c));
-  const options = open.flatMap(p => p.ms.map((m, i) => ({ v: `${p.id}/${i + 1}`, t: `${p.id}, milestone ${i + 1}: ${m.t}`, s: state(p, i + 1) })).filter(o => o.s !== 'done'));
-  H.shown = [H.pick, `${c.id}/${openMilestone(c)}`, options[0]?.v].find(v => options.some(o => o.v === v));
-  if (!H.shown) { $('#stuck').innerHTML = ''; return; }
-  const [p, m] = H.shown.split('/'), had = hintsFor(p, m), n = had.length;
-  $('#stuck').innerHTML = `<h3>Stuck on a milestone?</h3><p class="mut">Three steps: a question, a pointer, the structure. Never the solution.</p>
-    <label class="sr" for="pick">Milestone</label><select class="pick paper" id="pick"${H.busy ? ' disabled' : ''}>${options.map(o => `<option value="${o.v}"${o.v === H.shown ? ' selected' : ''}>${esc(o.t)}</option>`).join('')}</select>
-    ${had.map((h, i) => `<div class="txt box"><b>${LEVELS[h.level - 1]}</b><div id="h-${i}"></div></div>`).join('')}
-    ${H.busy ? '<div class="think" role="status">Claude is thinking…</div><p><button class="line" type="button" id="halt">Stop</button></p>'
-      : n < 3 ? `<label class="lab" for="tried">${n ? 'What did you try with this hint?' : 'What have you tried, and what do you expect?'}</label><textarea id="tried" class="paper">${esc(H.text)}</textarea><div class="row"><button class="line" type="button" id="hint">${['Give me a question', 'Give me a pointer', 'Show the structure'][n]}</button></div><p class="err" id="herr" role="alert"></p>`
-        : '<p class="mut">That was the last step. Try it with this structure, and bring your attempt to Claude Code if it still doesn’t work.</p>'}`;
-  had.forEach((h, i) => fill(`#h-${i}`, h.hint));
-}
-async function hint() {
-  const text = $('#tried').value, [id, m] = H.shown.split('/'), p = stop(id), had = hintsFor(id, m);
-  H.text = text;
-  if (text.trim().length < 25) { $('#herr').textContent = 'Describe your attempt in a sentence or two first. The hint gets better, and often you see it yourself.'; return; }
-  H.busy = true;
-  stuck();
-  try {
-    const reply = (await claudeSays(hintPrompt(p, +m, had, text), { modelTier: 'default' })).trim(), at = Date.now(), docId = `${id}-${m}-${at}`;
-    const body = { p: id, m: +m, level: had.length + 1, at, day: key(), tried: text.trim().slice(0, 2000), hint: reply.slice(0, 3000) };
-    S.hints = [...S.hints, { id: docId, ...body }];
-    put(`hints/${docId}`, () => body).catch(notSaved);
-    H = { text: '', pick: H.shown };
-    stuck();
-  } catch (e) {
-    H.busy = false;
-    stuck();
-    if (e?.code !== 'cancelled') $('#herr').textContent = GONE.includes(e?.code) ? 'Claude isn’t available in the app right now. Ask for a hint in Claude Code instead.' : SAY[e?.code] ?? 'Claude didn’t answer. Your text is still here, so try again in a moment.';
-  }
-}
 function mistakes() {
   const list = D.questions.map(q => {
     const x = progressOf(q), old = parseFloat(q.last), points = x.last?.points ?? (/^[\d.]+\/4/.test(q.last) ? old : null);
@@ -658,43 +530,82 @@ function mistakes() {
     return { q, ...x, points, when: x.last ? day(x.last.day) : '', missing: same ? newest.missing : '' };
   }).filter(x => x.points != null && x.points < 3 && x.due);
   const open = x => x.missing && x.due > key() && !(R?.stage === 'hint' && R.queue[R.i] === x.q.id);   // never before the next attempt
-  $('#mistakes').innerHTML = `<h3>Mistakes</h3>${list.length ? `<ul class="miss">${list.map(x => `<li><span>${inline(x.q.q)}</span><span class="mut">${x.points} of 4${x.when ? ` on ${esc(x.when)}` : `, ${esc(x.q.last.replace(/^[\d.]+\/4,?\s*/, ''))}`}. ${x.waiting ? 'A new answer waits for its check.' : x.due <= key() ? 'Due now.' : `Comes back on ${day(x.due)}.`}</span>${open(x) ? `<details><summary class="link">What was missing</summary><div class="txt" id="miss-${x.q.id}"></div></details>` : ''}</li>`).join('')}</ul>` : '<p class="mut">Wrong answers are collected here, with the day they come back.</p>'}`;
+  $('#mistakes').hidden = !list.length;
+  set('#mistakes summary span', `Mistakes, ${list.length}`);
+  $('#mistakes ul').innerHTML = list.map(x => `<li><span>${inline(x.q.q)}</span><span class="mut">${x.points} of 4${x.when ? ` on ${esc(x.when)}` : `, ${esc(x.q.last.replace(/^[\d.]+\/4,?\s*/, ''))}`}. ${x.waiting ? 'A new answer waits for its check.' : x.due <= key() ? 'Due now.' : `Comes back on ${day(x.due)}.`}</span>${open(x) ? `<details><summary class="link">What was missing</summary><div class="txt" id="miss-${x.q.id}"></div></details>` : ''}</li>`).join('');
   for (const x of list) if (open(x)) fill(`#miss-${x.q.id}`, x.missing);
 }
-function lists() { if (location.hash === '#learning') { if (!$('#stuck').contains(document.activeElement)) stuck(); mistakes(); } }
 
-/* ---------- Two screens ---------- */
+/* ---------- Hints: they belong to a milestone ---------- */
+const hintsFor = (p, m) => S.hints.filter(h => h.p === p && +h.m === +m).sort((a, b) => a.level - b.level).slice(0, 3);
+function help() {
+  for (const box of document.querySelectorAll('#steps .help')) {
+    const m = +box.dataset.m, had = hintsFor(S.id, m), n = had.length, on = H.p === S.id && H.m === m;
+    box.innerHTML = had.map((h, i) => `<div class="txt"><b>${LEVELS[h.level - 1]}</b><div id="h-${m}-${i}"></div></div>`).join('')
+      + (n > 2 ? '<p class="mut">That was the last step. Try it with this structure, and bring your attempt to Claude Code if it still doesn’t work.</p>'
+        : !on ? '' : H.busy ? '<div class="think" role="status">Claude is thinking…</div><p><button class="link" type="button" id="halt">Stop</button></p>'
+          : `<label class="mut" for="tried">${n ? 'What did you try with this hint?' : 'What have you tried, and what do you expect? You get a question first, then a pointer, then the structure. Never the solution.'}</label><textarea id="tried">${esc(H.text)}</textarea><div class="row"><button class="main" type="button" id="hint">${['Give me a question', 'Give me a pointer', 'Show the structure'][n]}</button></div><p class="err" id="herr" role="alert"></p>`);
+    had.forEach((h, i) => fill(`#h-${m}-${i}`, h.hint));
+    const b = $(`#stuck-${m}`);
+    b.hidden = n > 2 || on && H.busy;
+    b.textContent = on ? 'Close' : n ? 'Next hint' : 'I’m stuck';
+  }
+}
+async function hint() {
+  const text = $('#tried').value, { p: id, m } = H, p = stop(id), had = hintsFor(id, m);
+  H.text = text;
+  if (text.trim().length < 25) { $('#herr').textContent = 'Describe your attempt in a sentence or two first. The hint gets better, and often you see it yourself.'; return; }
+  H.busy = true;
+  help();
+  try {
+    const reply = (await claudeSays(hintPrompt(p, +m, had, text), { modelTier: 'default' })).trim(), at = Date.now(), docId = `${id}-${m}-${at}`;
+    const body = { p: id, m: +m, level: had.length + 1, at, day: key(), tried: text.trim().slice(0, 2000), hint: reply.slice(0, 3000) };
+    S.hints = [...S.hints, { id: docId, ...body }];
+    put(`hints/${docId}`, () => body).catch(notSaved);
+    H = { p: id, m, text: '' };
+    help();
+  } catch (e) {
+    H.busy = false;
+    help();
+    if (e?.code !== 'cancelled') $('#herr').textContent = GONE.includes(e?.code) ? 'Claude isn’t available in the app right now. Ask for a hint in Claude Code instead.' : SAY[e?.code] ?? 'Claude didn’t answer. Your text is still here, so try again in a moment.';
+  }
+}
+
+/* ---------- Coming back: within half an hour everything is as it was left, also the page and typed text ---------- */
+const left = () => ({
+  at: Date.now(), hash: location.hash.split('/').slice(0, 3).join('/'), id: S.id,   // without the section: claude.ai itself restores the scroll position
+  R: R && { ...R, busy: false, text: $('#answer')?.value ?? R.text }, H: { ...H, busy: false, text: $('#tried')?.value ?? H.text },
+});
+const keep = () => { try { localStorage.setItem('left', JSON.stringify(left())); } catch {} };
+
+/* ---------- Pages: #today/<project>, #path, #questions, #hours, #read/<project>/<document>/<section> ---------- */
+const PAGES = ['today', 'path', 'questions', 'hours', 'read'], seen = {};
 function route() {
-  const learn = location.hash === '#learning', page = $('#learning');
-  if (learn && lastRoute !== 'learn') {
-    const c = $('#learn b').getBoundingClientRect();
-    page.style.setProperty('--x', `${c.x + c.width / 2}px`); page.style.setProperty('--y', `${c.y + c.height / 2}px`);
-    page.classList.toggle('open', lastRoute === 'home');
-  }
-  $('#home').hidden = learn; page.hidden = !learn;
-  if (learn) {
-    H.text = $('#tried')?.value ?? H.text;
-    if (!R || !R.queue[R.i]) newRound();
-    review(); stuck(); mistakes();
-    reader().catch(() => {});
-    if (lastRoute === 'home') $('#lh').focus({ preventScroll: true });
-  } else {
-    if (R && !R.busy && $('#answer')) R.text = $('#answer').value;
-    centre(false); paint();
-    if (lastRoute === 'learn') $('#learn').focus({ preventScroll: true });
-  }
-  if (lastRoute) scrollTo({ top: 0, behavior: 'instant' });
-  lastRoute = learn ? 'learn' : 'home';
+  const [name, id, tab, section] = location.hash.slice(1).split('/'), first = !page, old = S.id;
+  if (page) seen[page] = scrollY;
+  if (page === 'questions' && !R.busy && $('#answer')) R.text = $('#answer').value;
+  if (page === 'today') H.text = $('#tried')?.value ?? H.text;
+  page = PAGES.includes(name) ? name : 'today';
+  if (id && stop(id)) S.id = id;
+  for (const m of document.querySelectorAll('main')) m.hidden = m.id !== `p-${page}`;
+  for (const a of document.querySelectorAll('header a:not(#now)')) a.getAttribute('href') === `#${page}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  if (page === 'questions') { if (!R || !R.queue[R.i]) newRound(); review(); mistakes(); reader().catch(() => {}); }
+  if (page === 'hours') form();
+  if (page === 'read') read(S.id, tab, section);
+  paint();
+  keep();
+  if (first) return;
+  scrollTo({ top: page === 'path' || page === 'today' && S.id === old ? seen[page] ?? 0 : 0, behavior: 'instant' });
+  $(`#p-${page}`).focus({ preventScroll: true });
 }
-
-/* ---------- Drawing ---------- */
-function clockwork() {
-  const n = dueNow().length;
-  $('#due').textContent = S.ready || S.off ? n : '…';
-  $('#learn').classList.toggle('due', n > 0);
-  $('#learn').setAttribute('aria-label', `Learning tab, ${many(n, 'question')} due`);
+function paint() {
+  set('#due', S.ready || S.off ? dueNow().length || '' : '');
+  clock();
+  if (page === 'today') { note(); project(); }
+  if (page === 'path') path();
+  if (page === 'hours') weeks();
+  move();
 }
-function paint() { clock(); clockwork(); card(); marks(); patch(); plot(); moveOrb(); }
 
 /* ---------- Saved data ---------- */
 const answered = new Set();
@@ -702,9 +613,10 @@ function arrived(name, sure) {
   if (sure) answered.add(name);
   if (!S.ready && answered.size === 5) { S.ready = true; S.off = ''; }
   paint();
-  if (name === 'weeks' && $('#entries').open && !$('#log').contains(document.activeElement)) entries();
-  if (name === 'reviews' && location.hash === '#learning' && !R.busy && R.stage === 'ask' && !R.i && !R.text && !$('#answer')?.value && !pics.length) { newRound(); review(); }
-  if (name === 'reviews' || name === 'hints' || name === 'progress') lists();
+  if (name === 'weeks' && page === 'hours' && !$('#log').contains(document.activeElement)) entries();
+  if (name === 'reviews' && page === 'questions' && !R.busy && R.stage === 'ask' && !R.i && !R.text && !$('#answer')?.value && !pics.length) { newRound(); review(); }
+  if (name === 'reviews' && page === 'questions') mistakes();
+  if (name === 'hints' && page === 'today' && $('#steps .help') && !$('#steps').contains(document.activeElement)) help();
 }
 async function connect() {
   const slow = setTimeout(() => { if (!S.ready) { S.off = 'Your saved hours haven’t loaded yet'; paint(); } }, 10000);
@@ -724,11 +636,8 @@ async function connect() {
 
 /* ---------- Events ---------- */
 function bind() {
-  $('#orb').onclick = toggle;
-  $('#clock').onclick = () => { S.open = !S.open; $('#hours').hidden = !S.open; $('#clock').setAttribute('aria-expanded', S.open); placed = false; clock(); plot(); };
-  $('#edit').onclick = openEntries;
-  $('#eclose').onclick = () => $('#entries').close();
-  $('#entries').addEventListener('close', () => document.body.append($('#toast')));
+  $('#play').onclick = toggle;
+  $('#all-weeks').onclick = () => { allWeeks = true; weeks(); };
   $('#a-go').onclick = () => {
     const min = Math.round(+$('#a-m').value), k = $('#a-d').value;
     if (!S.ready) return notSaved();
@@ -752,67 +661,39 @@ function bind() {
     hours(s, true).then(() => toast(`${span(s.sec)} for ${s.p} deleted.`, 'Undo', () => { setSessions([...S.sessions.filter(x => x.id !== id), s]); hours(s).catch(notSaved); }), e => { setSessions(before); notSaved(e); });
   };
 
-  $('#stops').onclick = e => { const b = e.target.closest('button'); if (b) select(b.dataset.id); };
-  $('#stops').onkeydown = e => {
-    const n = { ArrowLeft: -1, ArrowRight: 1, Home: -999, End: 999 }[e.key];
-    if (n) { e.preventDefault(); step(n, true); }
-  };
-  $('#earlier').onclick = () => step(-3);
-  $('#later').onclick = () => step(3);
-  let settle;
-  $('#stops').addEventListener('scroll', () => {
-    clearTimeout(settle);
-    settle = setTimeout(() => {
-      const box = $('#stops');
-      if ($('#home').hidden || !box.clientWidth) return;
-      const mid = box.scrollLeft + box.clientWidth / 2;
-      const near = [...box.children].reduce((a, b) => Math.abs(b.offsetLeft + b.offsetWidth / 2 - mid) < Math.abs(a.offsetLeft + a.offsetWidth / 2 - mid) ? b : a);
-      select(near.dataset.id, { scroll: false });
-    }, 140);
-  }, { passive: true });
-  let width = 0;
-  const watcher = new ResizeObserver(() => { const w = $('#stops').clientWidth; if (w && w !== width) { width = w; centre(false); trace(); plot(); } });
-  watcher.observe($('#stops'));
-
-  $('.tabs').onclick = e => { const b = e.target.closest('button'); if (b) { S.tab = b.id.slice(2); panel(); } };
-  $('.tabs').onkeydown = e => {
-    const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-    if (!n) return;
-    const all = [...document.querySelectorAll('.tabs button')], b = all[(all.indexOf(document.activeElement) + n + all.length) % all.length];
-    b.focus(); b.click();
-  };
-  $('#panel').onchange = e => {
-    const li = e.target.closest('li[data-m]');
-    if (li) setProgress(S.id, 'ms', li.dataset.m, e.target.value);
-    else if (e.target.dataset.fix) setProgress(S.id, 'fixes', fixKey(stop(S.id), e.target.dataset.fix), e.target.checked);
-  };
-
   document.addEventListener('click', e => {
-    const go = e.target.closest('[data-go]'), b = e.target.closest('button');
-    if (go) {
-      e.preventDefault();
-      const [id, tab] = go.dataset.go.split('/');
-      select(id, { tab });
-      $('.sheet').scrollIntoView({ behavior: calm.matches ? 'instant' : 'smooth' });
-    } else if (!b) return;
-    else if (b.dataset.section != null) { S.section = b.dataset.section; S.tab = 'concepts'; panel(); }
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.set) {
+      const id = S.id, m = b.closest('li').dataset.m, to = b.dataset.set;
+      setProgress(id, 'ms', m, to);
+      if (to === 'done') toast(`Milestone ${m} is done.`, 'Undo', () => setProgress(id, 'ms', m, 'todo'));
+    } else if (b.dataset.stuck) {
+      const m = +b.dataset.stuck, same = H.p === S.id && H.m === m;
+      H = { p: S.id, m: same ? 0 : m, text: same ? $('#tried')?.value ?? H.text : H.p === S.id && H.last === m ? H.text : '', last: m };
+      help(); $('#tried')?.focus();
+    }
     else if (b.dataset.pic) { pics.splice(+b.dataset.pic, 1); thumbs(); }
     else ({
-      more: () => { allMessages = true; card(); }, check: () => check($('#answer').value), dunno: () => check($('#answer').value, true),
+      more: () => { allMessages = true; note(); }, check: () => check($('#answer').value), dunno: () => check($('#answer').value, true),
       photo: () => $('#file').click(), next: nextQuestion, again: () => { newRound(); review(); }, 'later-check': saveForLater, halt: () => call?.abort(), hint,
     })[b.id]?.();
   });
   document.addEventListener('change', e => {
     if (e.target.id === 'file') { addPhotos([...e.target.files]); e.target.value = ''; }
-    if (e.target.id === 'pick') { H = { text: $('#tried')?.value ?? '', pick: e.target.value }; stuck(); $('#pick').focus(); }
+    if (e.target.dataset.fix) setProgress(S.id, 'fixes', fixKey(stop(S.id), e.target.dataset.fix), e.target.checked);
   });
+  const watcher = new ResizeObserver(() => { if (page === 'today') seat(); });
+  watcher.observe($('#week'));
+  history.scrollRestoration = 'manual';
   addEventListener('hashchange', route);
-  document.addEventListener('visibilitychange', () => { moveOrb(); if (!document.hidden) paint(); });
-  calm.addEventListener('change', moveOrb);
-  let today = key();
+  document.addEventListener('visibilitychange', () => { document.hidden ? (keep(), move()) : paint(); });
+  addEventListener('pagehide', keep);
+  calm.addEventListener('change', move);
+  let today = key(), ticks = 0;
   setInterval(() => {
     if (key() !== today) { today = key(); paint(); }
-    else if (S.timer) { clock(); if (Math.floor(Date.now() / 1000) % 30 === 0) { card(); patch(); plot(); } if (!frame) drawOrb(); }
+    else if (S.timer) ++ticks % 30 ? clock() : paint();
   }, 1000);
 }
 
@@ -822,15 +703,16 @@ async function start(old) {
     const answer = await fetch('data.json');
     if (!answer.ok) throw answer.status;
     D = await answer.json();
-  } catch { $('#panel').innerHTML = '<p>The learning plan couldn’t be loaded. Reload the page.</p>'; return; }
-  let remembered;
-  try { remembered = localStorage.getItem('stop'); } catch {}
-  S.id = [old.id, remembered].find(id => id && stop(id)) ?? current().id;
-  S.tab = old.tab ?? 'progress';
+  } catch { $('#steps').innerHTML = '<p>The learning plan couldn’t be loaded. Reload the page.</p>'; return; }
+  let last = {};
+  try { last = JSON.parse(localStorage.getItem('left')) ?? {}; } catch {}
+  if (!old.at && Date.now() - last.at < 18e5) old = last;
+  S.id = [old.id, last.id].find(id => id && stop(id)) ?? current().id;
   if (old.R?.queue?.every(question)) R = old.R;
   if (old.H) H = old.H;
-  window.claude?.hot?.snapshot?.(() => ({ id: S.id, tab: S.tab, R: R && { ...R, busy: false, text: $('#answer')?.value ?? R.text }, H: { pick: H.pick, text: $('#tried')?.value ?? H.text } }));
-  strip(); drawDial(); bind(); marks(); panel(); route();
+  if (old.hash && !location.hash) try { history.replaceState(null, '', old.hash); } catch {}
+  window.claude?.hot?.snapshot?.(left);
+  bind(); route();
   connect();
 }
 const hot = window.claude?.hot;
