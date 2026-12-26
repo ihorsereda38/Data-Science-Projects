@@ -10,6 +10,7 @@ This curriculum is being adapted into a path towards **BCI (brain–computer int
 - **BCI modules** (B01–B10) are inserted between projects. Phase 1 order: 06 → **B01** → **B02** → 07 → 08 → 09 → 10 → 11 → 12 → 13. Phase 2 order: 14 → **B03** → **B04** → **B05** → 15 → 16 → 17 → 18 → **B06**.
 - Markers in the tables below: **[BCI]** rewritten as a BCI project · *to be rewritten* (later phase) · *shortened* · ~~dropped~~.
 - Kept projects get a "BCI bridge" section (≤ 2 h).
+- **Review:** at the start of a session, Claude asks the questions that are due in [QUESTIONS.md](QUESTIONS.md). Every project ends with a [test without help](EVALUATION_TEMPLATE.md#37-test-without-help) that counts in the grade.
 
 | Module | Topic | After |
 |---|---|---|

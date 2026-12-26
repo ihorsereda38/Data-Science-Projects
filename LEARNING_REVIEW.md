@@ -1,6 +1,6 @@
 # Learning review: what research says, and how our projects compare
 
-*Written 2026-12-26. Nothing in the briefs, the roadmap or the rules has been changed yet. Section 4 lists what I suggest; you choose.*
+*Written 2026-12-26. Section 4 lists what I suggest; you choose. Items 1 and 2 were set up on the same day; nothing else has been changed. The ratings in section 3 show the state before that.*
 
 ## 1. Short answer
 
@@ -78,13 +78,13 @@ Neurofeedback, clinical neurology and VR are missing too. For your software focu
 
 **Start now**
 
-1. **A question list with dates.** Each finished section adds 2–4 questions to one file, `REVIEW.md`. Every session starts with 3–4 due questions from different projects, answered without notes. They come back after about a week, a month and three months, and a question is done after three correct answers in separate sessions. The due questions appear automatically when a session starts, so nobody has to remember. *Cost: about 5 % of your time.*
+1. ✅ *Set up: [QUESTIONS.md](QUESTIONS.md).* **A question list with dates.** Each finished section adds 2–4 questions to one file. Every session starts with 3–4 due questions from different projects, answered without notes. They come back after about a week, a month and three months, and a question is done after three correct answers in separate sessions. The due questions appear automatically when a session starts, so nobody has to remember. *Cost: about 5 % of your time.*
 
    | Due | Question | From | Correct |
    |---|---|---|---|
    | next session | Why is exp(coefficient) an odds ratio? | 06 | 0 of 3 |
 
-2. **A test without help at the end of each project.** 30–45 minutes on new data, without notes, `CONCEPTS.md` or AI. It replaces the knowledge check and counts toward "Understanding". *Cost: about 35 hours over the whole plan; I'd take them from the stretch goals.*
+2. ✅ *Set up: [evaluation rules, 3.7](EVALUATION_TEMPLATE.md#37-test-without-help).* **A test without help at the end of each project.** 30–45 minutes on new data, without notes, `CONCEPTS.md` or AI. It replaces the knowledge check and counts toward "Understanding". *Cost: about 35 hours over the whole plan; I'd take them from the stretch goals.*
 
 3. **Finish fixes before the next project starts, or drop them.** For the old ones: 06 now (about 75 minutes) and 02 before 09 (about 1.5 hours), because 09 and 13 need exactly those statistics.
 

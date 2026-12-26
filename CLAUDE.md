@@ -60,13 +60,25 @@ After giving an H1–H4 hint on a learning-goal part, append one line to `NN_<pr
 
 Also log when he solves a milestone without hints (`H0 · solved alone`) if he mentions it.
 
-## 7. Session start
+## 7. Session start: review questions
 
-When he starts working on a project, ask **1–2 knowledge-check questions** from the most recent `evaluation.md` files (spaced repetition) before continuing. Keep it short; skip if he says so.
+[QUESTIONS.md](QUESTIONS.md) holds short questions about finished work, each with a due date. A hook ([due-questions.sh](.claude/hooks/due-questions.sh)) shows you the due ones when a session starts, or says that none are due. If you see no message from it at all, it didn't run: check the due dates in the file yourself.
+
+- **Ask** up to 4 due questions in your first reply, all in one message, from different projects if possible. If the session starts with a request, do that first and put the questions at the end. "Skip" → leave the dates as they are.
+- **No help before an attempt.** After a wrong answer, give one hint and a second try, then explain the answer. It counts as wrong either way.
+- **Grade** each answer honestly with 0–4 points; 3 or more without help counts as correct. Update the row right away: due date (rules in `QUESTIONS.md`), count, last result. Hints given here don't go into `process.md`.
+- **Add** 2–4 questions when a section or a test is finished, due 7 days later, at most 8 per project. Ask for a reason, a derivation or a small calculation with new numbers that takes 2–3 minutes. Never write answers into the file.
+- **Keep the row format**, because the hook reads it: `| Q12 | YYYY-MM-DD | 0/3 | 07 | question | last result |`. Write a `|` inside a question as `\|`.
 
 ## 8. Evaluation requests
 
-"Evaluate project NN" → follow section 5 of [EVALUATION_TEMPLATE.md](EVALUATION_TEMPLATE.md) exactly: read brief, notebook, notes, `process.md`, and search session transcripts for the project; check gates; write `NN_.../evaluation.md`; update `PROGRESS.md`. No grade inflation.
+"Evaluate project NN" → follow section 5 of [EVALUATION_TEMPLATE.md](EVALUATION_TEMPLATE.md) exactly: read brief, notebook, notes, `process.md`, and search session transcripts for the project; write the test without help and wait for the answers; then check gates, write `NN_.../evaluation.md`, and update `PROGRESS.md` and `QUESTIONS.md`. No grade inflation.
+
+For the test (section 3.7 there):
+- Write it only when the evaluation is requested, and never announce its tasks before.
+- Solve it yourself first, outside the repository, to check that it works and fits into the time. Your solution and the settings behind simulated data stay out of the repository until the test is graded.
+- Problems you find while reading the project wait until the test is done, because they could give answers away. This is the only exception to rule 4.
+- No hints during the test; rule 2 doesn't apply. An `override:` ends the test, and the open parts count as not shown.
 
 ## 9. Writing briefs
 

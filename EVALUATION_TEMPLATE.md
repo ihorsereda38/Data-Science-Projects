@@ -80,13 +80,14 @@ These will be tracked in the evaluation as **"BCI bridge" tasks** — small add-
 
 ## 2. What is rated — sources of evidence
 
-An evaluation uses three sources:
+An evaluation uses four sources:
 
 | Source | What it shows | How it is used |
 |---|---|---|
 | **The final result** — notebook(s), `notes.md`, plots, memo, deliverables | *What* was achieved | Correctness, completeness, quality of the deliverables |
 | **The project brief** (`NN_*.md`) — milestones, deliverables, evaluation checklist, pitfalls | The *standard* to measure against | Completion score, pitfalls check |
 | **Chat history** with Claude while working on the project | *How* it was achieved and how deep the understanding is | Independence, reasoning quality, what was misunderstood, how mistakes were fixed |
+| **Test without help** ([3.7](#37-test-without-help)) | What I can do *alone*, on new data | Half of U |
 
 **About chat history:** Claude searches the Claude Code session transcripts of this repository for the project (by project number / folder name). In addition, under the rules in [CLAUDE.md](CLAUDE.md), Claude appends every hint it gives to `NN_.../process.md` (hint level, topic), so the process is documented even if transcripts are missing. Chats on claude.ai are not visible — paste or summarize them into `process.md`. If no evidence exists at all, *Process* is marked **"not assessable"** and its weight is redistributed proportionally.
 
@@ -100,7 +101,7 @@ An evaluation uses three sources:
 | H3 | Pseudocode or the structure of a solution | medium |
 | H4 | Working code for a learning-goal part (only via explicit override) | large — that part counts as *not* demonstrated for U |
 
-The principle: **the result shows what I can do with help; the chat history shows what I can do alone.** For a career, the second one counts.
+The principle: **the result shows what I can do with help; the chat history and the test show what I can do alone.** For a career, the second part counts.
 
 ---
 
@@ -117,7 +118,7 @@ The principle: **the result shows what I can do with help; the chat history show
 | Dim | Name | Weight | Question it answers |
 |---|---|---|---|
 | **R** | Methodological rigor | 25 % | Are the results *valid*? Splits, leakage, baselines, correct metrics, test set used once, statistical honesty. |
-| **U** | Understanding & reasoning | 20 % | Do the written answers show *why*, not only *what*? Are interpretations correct? Can I defend the decisions? |
+| **U** | Understanding & reasoning | 20 % | Do the written answers show *why*, not only *what*? Are interpretations correct? Can I defend the decisions? Half written answers, half test without help ([3.7](#37-test-without-help)). |
 | **C** | Brief completion | 15 % | Milestones, deliverables and evaluation checklist from the brief — how much is done, done properly? |
 | **P** | Process & independence | 10 % | From chat history: how much was solved alone, quality of questions asked, how errors were debugged. |
 | **E** | Engineering & reproducibility | 10 % | Runs top-to-bottom, random seeds, pipeline structure, readable code, no dead cells, clear folder. |
@@ -187,8 +188,30 @@ If a gate fails, the listed cap applies regardless of other scores. Gates exist 
   - BCI modules early on (neuroscience is new): **≥ 75 % (2.3)** in the first three modules, then the High target.
 - **For U, math is expected to be used:** e.g. explaining a metric or a loss from its definition, deriving why an estimator behaves as it does. Correct but purely API-level answers cap U at 3.
 - **Always: zero failed gates.** Rigor (R) is the non-negotiable skill for BCI research and industry.
-- **The real test of mastery** (used for the verdict): *Could I redo the core of this project on a new dataset without help, and explain every decision in an interview?* The knowledge-check questions in every evaluation test exactly that.
+- **The real test of mastery** (used for the verdict): *Could I redo the core of this project on a new dataset without help, and explain every decision in an interview?* The test without help ([3.7](#37-test-without-help)) checks exactly that.
 - **Trend matters more than a single score**: P (independence) should rise over the projects; R should stay ≥ 3 from project 06 on.
+
+### 3.7 Test without help
+
+Every project ends with a short test. It shows what is left when the notes, the concept document and Claude are gone. It replaces the old knowledge check. Projects graded before it existed (01–03, 06) keep their scores.
+
+| | |
+|---|---|
+| **When** | After I say "evaluate project NN". Claude writes the test only then, so I can't prepare for the exact tasks. The evaluation comes after the test, because it would give answers away. |
+| **Length** | 30–45 minutes in one sitting. The time comes out of the stretch goals. |
+| **Part 1: task** (20–30 min) | One small task that needs the core method of the project, on **new data**: another small dataset or a simulated signal, never the project's own. Parts that needed H3 or H4 help are tested first. |
+| **Part 2: questions** (10–15 min) | Three questions: one *why* or derivation, one mistake to find in a short analysis, one new situation. |
+| **Allowed** | Paper, calculator, official documentation of the libraries |
+| **Not allowed** | Notes, `CONCEPTS.md`, old notebooks, web search, AI (also AI completion in the editor) |
+| **Help** | None on the content. Claude only fixes unclear wording or a file that doesn't load. |
+
+**Scoring.** The task and each question get 0–4 points (levels in 3.3). Test score = (task + average of the three questions) / 2. Then **U = (written answers + test score) / 2**, rounded down to a half point. So the test is 10 % of the total score. The cap from G5 applies after that.
+
+> Example: written answers 3, task 2, questions 3 on average → test score 2.5 → U = 2.75 → **2.5**.
+
+**No test, no final grade.** Until the test is done, the evaluation is marked *provisional*.
+
+**After the test**, everything below 3 points becomes a short question in [QUESTIONS.md](QUESTIONS.md), so it comes back later.
 
 ---
 
@@ -202,7 +225,7 @@ Each evaluation is saved as **`evaluation.md` inside the project folder** and ha
 4. **Issues, ranked by severity** — 🔴 critical (gate) → 🟠 important → 🟡 minor. Each with *why it matters* and *how to fix*.
 5. **What I should have learned** — the 3–5 key concepts of the project, marked ✅ demonstrated / ⚠️ partially / ❌ not shown.
 6. **BCI bridge** — how this project maps to BCI + one small optional task.
-7. **Knowledge check** — 3–5 questions to answer *without notes* (later re-used for spaced repetition).
+7. **Test without help** — points per part, what was missing, and which questions went into `QUESTIONS.md`.
 8. **Next actions** — max 3, concrete, ordered.
 
 Additionally a running **`PROGRESS.md`** at repo root tracks all projects in one table (score, verdict, R/U/P trend, open issues, bridge tasks done), so progress across the curriculum is visible.
@@ -216,10 +239,12 @@ Tone: **maximally honest**, in English. Criticism always with a concrete fix. No
 1. Read the brief `NN_*.md` (milestones, deliverables, checklist, pitfalls).
 2. Read the notebook(s) and `notes.md`; check whether it runs and whether the numbers match.
 3. Read chat history / `process.md` if available.
-4. Check gates G1–G5.
-5. Score dimensions with project-specific anchors.
-6. Fill in the template below → `NN_.../evaluation.md`.
-7. Update `PROGRESS.md`.
+4. **Write the test without help (3.7)** → `NN_.../test/test.md`, plus its data. Then stop and wait for the answers. Problems found in steps 1–3 are not mentioned yet, because they could give answers away.
+5. Grade the test.
+6. Check gates G1–G5.
+7. Score dimensions with project-specific anchors. U = half written answers, half test.
+8. Fill in the template below → `NN_.../evaluation.md`.
+9. Update `PROGRESS.md`, and add the weak test answers to `QUESTIONS.md` as new questions.
 
 ---
 
@@ -229,7 +254,7 @@ Tone: **maximally honest**, in English. Criticism always with a concrete fix. No
 # Evaluation — Project NN: <title>
 
 **Date:** YYYY-MM-DD   **Tier:** <Beginner/Novice/…>   **BCI relevance:** <High/Medium/Low>
-**Evidence used:** notebook ☐ · notes.md ☐ · deliverables ☐ · chat history ☐ · process.md ☐
+**Evidence used:** notebook ☐ · notes.md ☐ · deliverables ☐ · chat history ☐ · process.md ☐ · test ☐
 
 ## Verdict
 **<Mastered / Solid / Pass with gaps / Revise>** — **<score> % · grade <x.x>** (target for this project: <NN> % / <x.x>)
@@ -241,7 +266,7 @@ One-sentence summary: <…>
 | Dim | Score (0–4) | Weight | Reason |
 |---|---|---|---|
 | R – Methodological rigor | | 25 % | |
-| U – Understanding & reasoning | | 20 % | |
+| U – Understanding & reasoning | | 20 % | written _ · test _ · |
 | C – Brief completion | | 15 % | |
 | P – Process & independence | | 10 % | |
 | E – Engineering & reproducibility | | 10 % | |
@@ -273,10 +298,17 @@ One-sentence summary: <…>
 - **How this maps to BCI:** <e.g. threshold tuning ↔ trading false activations vs. missed commands in a BCI speller>
 - **Optional bridge task (≤ 2 h):** <e.g. repeat the pipeline on a MOABB motor-imagery dataset with LDA>
 
-## Knowledge check (answer without notes)
-1. 
-2. 
-3. 
+## Test without help
+**Date:** YYYY-MM-DD   **Time used:** __ min   **Test score:** _ / 4   (tasks and answers: `test/`)
+
+| Part | Points (0–4) | What was right, what was missing |
+|---|---|---|
+| Task | | |
+| Question 1 | | |
+| Question 2 | | |
+| Question 3 | | |
+
+New in `QUESTIONS.md`: Q__, Q__
 
 ## Next actions
 1. 
@@ -284,12 +316,33 @@ One-sentence summary: <…>
 3. 
 ```
 
+### test.md format
+
+```markdown
+# Test without help — Project NN: <title>
+
+**Time:** 45 minutes, in one sitting. When the time is up, save and stop, even if something is missing.
+**Allowed:** paper, calculator, official library documentation
+**Not allowed:** notes, `CONCEPTS.md`, old notebooks, web search, AI (also AI completion in the editor)
+**Hand in:** `test.ipynb` in this folder, with both parts. Write your start and end time at the top.
+
+## Part 1: Task (about 30 min)
+**Data:** `test_data.csv` — <what it is, columns, units>
+<one task that needs the core method of the project, with a clear result to hand in>
+
+## Part 2: Questions (about 15 min)
+2–5 sentences or a short derivation each.
+1. <why does it work, or derive it>
+2. <a short analysis with a mistake: what is wrong, and why does it matter?>
+3. <a new situation: what changes, and what would you do?>
+```
+
 ### PROGRESS.md format
 
 ```markdown
-| # | Project | Relevance | Score % | Grade | Verdict | R | U | P | Hours | Gates failed | Open issues | Bridge done |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 06 | Logistic Regression — Churn | Medium | | | | | | | | | | |
+| # | Project | Relevance | Score % | Grade | Verdict | R | U | Test | P | Hours | Gates failed | Open issues | Bridge done |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 06 | Logistic Regression — Churn | Medium | | | | | | | | | | | |
 ```
 
 ---
@@ -303,6 +356,7 @@ One-sentence summary: <…>
 | Time | 14 h/week, ~1.5 years → schedule in [BCI_ROADMAP.md](BCI_ROADMAP.md) |
 | Chat history | Claude searches session transcripts + `process.md` hint log ([CLAUDE.md](CLAUDE.md)) |
 | Guardrails | Claude follows tutor rules in [CLAUDE.md](CLAUDE.md) and decides whether a request helps learning |
+| Recall and test | Since 2026-12-26: question list with due dates ([QUESTIONS.md](QUESTIONS.md), shown at session start) and a test without help that counts half of U ([3.7](#37-test-without-help)) |
 | Feedback | Maximally honest, English, 0–100 % + German grade 1.0–5.0 |
 | BCI integration | Every brief gets a BCI bridge; selected projects are rewritten into BCI projects; new BCI modules added ([BCI_ROADMAP.md](BCI_ROADMAP.md)) |
 | Projects 01–05 | Not on this computer → `PROGRESS.md` starts at project 06 |

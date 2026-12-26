@@ -2,14 +2,14 @@
 
 Grading rules: [EVALUATION_TEMPLATE.md](EVALUATION_TEMPLATE.md) · Plan: [BCI_ROADMAP.md](BCI_ROADMAP.md)
 
-| # | Project | Relevance | Score % | Grade | Verdict | R | U | P | Hours | Gates failed | Open issues | Bridge done |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 01 | Titanic EDA | Medium | 52 | 4.0 | Revise (retro) | 2 | 2 | n/a | ? | — (G5 borderline) | Overstated summary claims; fare/class confounding | n/a |
-| 02 | Descriptive stats — Happiness | Medium | 47 | 5.0 | Revise (retro) | 1.5 | 1.5 | n/a | ? | G5 | Skew direction; t-test w/o p-value; pseudo-replication; methodology change | n/a |
-| 03 | Data cleaning — Retail | Medium | 50 | 4.0 | Revise (retro) | 2 | 2.5 | n/a | ? | G4 | Vacuous validation; wrong log numbers; not reproducible | n/a |
-| 04 | Linear regression — Houses | Medium | | | not started | | | | | | | |
-| 05 | SQL — E-commerce | Low | | | not started | | | | | | | |
-| 06 | Logistic regression — Churn | Medium | 70 | 2.7 | Solid | 3 | 2.5 | 1.5 | ? | — | Milestone 8 error analysis; odds-ratio understanding in own words; stretch hygiene; `.venv` in git | n/a |
+| # | Project | Relevance | Score % | Grade | Verdict | R | U | Test | P | Hours | Gates failed | Open issues | Bridge done |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 01 | Titanic EDA | Medium | 52 | 4.0 | Revise (retro) | 2 | 2 | n/a | n/a | ? | — (G5 borderline) | Overstated summary claims; fare/class confounding | n/a |
+| 02 | Descriptive stats — Happiness | Medium | 47 | 5.0 | Revise (retro) | 1.5 | 1.5 | n/a | n/a | ? | G5 | Skew direction; t-test w/o p-value; pseudo-replication; methodology change | n/a |
+| 03 | Data cleaning — Retail | Medium | 50 | 4.0 | Revise (retro) | 2 | 2.5 | n/a | n/a | ? | G4 | Vacuous validation; wrong log numbers; not reproducible | n/a |
+| 04 | Linear regression — Houses | Medium | | | not started | | | | | | | | |
+| 05 | SQL — E-commerce | Low | | | not started | | | | | | | | |
+| 06 | Logistic regression — Churn | Medium | 70 | 2.7 | Solid | 3 | 2.5 | n/a | 1.5 | ? | — | Milestone 8 error analysis; odds-ratio understanding in own words; stretch hygiene; `.venv` in git | n/a |
 
 ## Recurring patterns (update after every evaluation)
 Based on 01–03 and 06:
