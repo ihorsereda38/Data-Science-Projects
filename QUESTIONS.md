@@ -23,7 +23,7 @@ There are no answers in this file on purpose. If you get stuck, say so and Claud
 
 | ID | Due | Correct | From | Question | Last result |
 |---|---|---|---|---|---|
-| Q01 | 2026-12-26 | 0/3 | 06 | Why may you choose the threshold with `cross_val_predict` on the training set, but not from `precision_recall_curve(y_test, …)`? What exactly goes wrong in the second case? | 2/4 with hints, 16 Dec |
+| Q01 | 2026-12-29 | 0/3 | 06 | Why may you choose the threshold with `cross_val_predict` on the training set, but not from `precision_recall_curve(y_test, …)`? What exactly goes wrong in the second case? | 1/4, 26 Dec |
 | Q02 | 2026-12-26 | 0/3 | 06 | A feature has an odds ratio of 2.5. A customer without it has a churn probability of 30 %. What is the probability with it, all else equal? Why isn't it 75 %? | similar question: 4/4 with a hint, 16 Dec |
 | Q03 | 2026-12-26 | 0/3 | 06 | Derive from the sigmoid why exp(coefficient) is an odds ratio. | 2.5/4 with hints, 16 Dec |
 | Q04 | 2026-12-26 | 0/3 | 06 | Why does `class_weight="balanced"` leave ROC-AUC almost unchanged, but make the probabilities badly calibrated? | 2.5/4 with hints, 16 Dec |

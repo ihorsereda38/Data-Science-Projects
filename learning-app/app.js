@@ -95,7 +95,7 @@ async function toggle() {
 function clock() {
   const week = since(monday(key())), h = Math.floor(week / 3600);
   const text = `${h}:${pad(Math.floor(week / 60) % 60)}:${pad(week % 60)}`;
-  const cells = [...text].map(c => `<i${c === ':' ? ' class="c"' : ''}>${c}</i>`).join('');
+  const cells = [...text].map((c, i) => `<i${c === ':' ? ' class="c"' : i > text.length - 3 ? ' class="s"' : ''}>${c}</i>`).join('');
   if ($('#time').innerHTML !== cells) $('#time').innerHTML = cells;
   const note = S.off || (S.ready ? `of ${D.goal} h this week` : 'Loading your hours…');
   if ($('#cap').dataset.t !== note + S.open) {
@@ -107,9 +107,10 @@ function clock() {
   const orb = S.timer ? `Pause<small>${esc(S.timer.p)}, ${running() < 60 ? 'just started' : span(running())}</small>` : `Start<small>${esc(S.id)}</small>`;
   if ($('#orbtext').dataset.t !== orb) { $('#orbtext').dataset.t = orb; $('#orbtext').innerHTML = orb; }
   $('#orb').disabled = !S.ready;
+  $('#orb').classList.toggle('run', Boolean(S.timer));
 }
 
-/* The black circle is the weekly goal. Areas: middle blob = this week, dark = today, smallest = this session. */
+/* The black circle is the weekly goal, one mark per hour. Areas: middle blob = this week, dark = today, smallest = this session. */
 const blob = (cx, cy, r, seed, t, soft) => {
   const n = 10, f = v => v.toFixed(1);
   const P = Array.from({ length: n }, (_, i) => {
@@ -125,14 +126,23 @@ let drift = 2, energy = 0, frame = 0, lastFrame = 0;
 function drawOrb() {
   const goal = D.goal * 3600, size = (sec, min, max) => Math.min(max, Math.max(min, 100 * Math.sqrt(sec / goal)));
   const sway = (a, b) => 1 + energy * (a * Math.sin(drift * .5 + b));
-  const [outer, week, today, session] = document.querySelectorAll('#orb path');
-  const w = size(since(monday(key())), 52, 99), d = size(since(key()), 34, 92), x = (99 - w) * .12, y = (99 - w) * -.1;   // today always lies inside the week
+  const [outer, week, today, session] = document.querySelectorAll('#orb .w'), sum = since(monday(key()));
+  const w = size(sum, 52, 99), d = size(since(key()), 34, 92), x = (99 - w) * .12, y = (99 - w) * -.1;   // today always lies inside the week
   outer.setAttribute('d', blob(-3 * sway(1.2, 0), 4, 104 + 3 * energy, .6, drift, .022 + .02 * energy));
   week.setAttribute('d', blob(x * sway(1.4, 1), y * sway(1.4, 2), w, 2.4, drift, .03 + .04 * energy));
   today.setAttribute('d', blob(x + (w - d) * -.62 * sway(.8, 3), y + (w - d) * .5 * sway(.8, 4), d, 4.1, drift, .03 + .04 * energy));
   session.setAttribute('d', energy > .02 ? blob(Math.sin(drift * .37) * 26, -20 + Math.cos(drift * .29) * 16, size(running(), 24, 80) * energy, 5.3, drift, .06) : '');
+  $('#orb .arc').style.display = sum ? '' : 'none';
+  $('#orb .arc').setAttribute('stroke-dasharray', `${(Math.min(1, sum / goal) * 200 * Math.PI).toFixed(1)} 999`);
+}
+function drawDial() {
+  $('#orb .marks').setAttribute('d', Array.from({ length: D.goal }, (_, i) => {
+    const a = i / D.goal * 2 * Math.PI, at = r => `${(Math.sin(a) * r).toFixed(1)} ${(-Math.cos(a) * r).toFixed(1)}`;
+    return `M${at(i ? 102 : 101)}L${at(i ? 107 : 112)}`;
+  }).join(''));
 }
 function animate(now) {
+  if (now - lastFrame < 30) { frame = requestAnimationFrame(animate); return; }   // 30 pictures a second are enough for slow water
   const dt = Math.min(.05, (now - lastFrame) / 1000 || 0), goal = S.timer ? 1 : 0;
   lastFrame = now;
   drift += dt * (.5 + energy);
@@ -152,12 +162,13 @@ let placed = false;
 function plot() {
   const box = $('#plotbox'), room = box.clientWidth;
   if (!S.open || !room) return;
-  const today = key(), now = monday(today), bar = 15, wide = bar * 7 + 21, base = 148, top = 20;
+  const today = key(), now = monday(today), base = 148, top = 20;
   const days = {};
   for (const s of past()) days[s.day] = (days[s.day] ?? 0) + s.sec / 3600;
   if (S.timer) { const k = key(new Date(S.timer.start)); days[k] = (days[k] ?? 0) + running() / 3600; }
   const oldest = plus(now, -7 * 40), first = Object.keys(days).filter(k => days[k] > 0 && k <= today).sort()[0] ?? today;
   const start = monday(first < oldest ? oldest : first), index = gap(start, now) / 7;
+  const fit = room / Math.max(index + 1, room > 600 ? 4 : 2), bar = Math.min(34, Math.max(15, Math.floor((fit - 21) / 7))), wide = bar * 7 + 21;   // wide bars while there are few weeks
   const count = Math.max(index + 1, Math.floor(room / wide));
   const sums = Array.from({ length: count }, (_, w) => total(Array.from({ length: 7 }, (_, d) => days[plus(start, w * 7 + d)] ?? 0)));
   const high = Math.max(D.goal + 2, ...sums) * 1.06, y = h => base - h / high * (base - top), n = v => v.toFixed(1);
@@ -169,17 +180,17 @@ function plot() {
       const k = plus(start, w * 7 + d), h = days[k] ?? 0, before = run, x = x0 + d * bar;
       if (k > today) break;
       run += h;
-      if (before > 0) out += `<rect x="${x}" y="${n(y(run))}" width="${bar}" height="${n(y(h) - y(run))}" fill="none" stroke="var(--pen)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
-      if (h > 0) out += `<rect x="${x}" y="${n(y(h))}" width="${bar}" height="${n(base - y(h))}" fill="${k === today ? 'var(--pen)' : 'var(--blob)'}" stroke="var(--pen)" stroke-width="1.5"><title>${esc(day(k))}: ${esc(span(h * 3600))}</title></rect>`;
+      if (before > 0) out += `<rect x="${x + 1}" y="${n(y(run))}" width="${bar - 2}" height="${n(y(h) - y(run))}" rx="3" fill="none" stroke="var(--pen)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+      if (h > 0) out += `<rect x="${x + 1}" y="${n(y(h))}" width="${bar - 2}" height="${n(base - y(h))}" rx="3" fill="${k === today ? 'var(--pen)' : 'url(#bar)'}"><title>${esc(day(k))}: ${esc(span(h * 3600))}</title></rect>`;
     }
     if (sum > 0) { out += `<text class="sum" x="${x0 + bar * (Math.min(6, gap(plus(start, w * 7), today)) + .5)}" y="${n(Math.max(12, y(sum) - 6))}" text-anchor="middle">${n(sum)} h</text>`; spoken.push(`week of ${day(plus(start, w * 7))}: ${n(sum)} hours`); }
-    out += `<path d="M${(w + 1) * wide - 3} ${base - 4}v8" stroke="var(--ink)" stroke-width="2"/><text x="${x0 + bar * 3.5}" y="168" text-anchor="middle"${w === index ? ' style="font-weight:700;fill:var(--ink)"' : ''}>${esc(day(plus(start, w * 7)))}</text>`;
+    out += `<path d="M${(w + 1) * wide - 3} ${base - 4}v8" stroke="var(--ink)" stroke-width="1.2"/><text x="${x0 + bar * 3.5}" y="168" text-anchor="middle"${w === index ? ' style="font-weight:700;fill:var(--ink)"' : ''}>${esc(day(plus(start, w * 7)))}</text>`;
   });
   const width = Math.max(room, count * wide);
   $('#plot').setAttribute('width', width);
   $('#plot').setAttribute('aria-label', `Hours per week, goal ${D.goal}. ${spoken.join(', ') || 'No hours logged yet.'}`);
-  $('#plot').innerHTML = `<path d="M0 ${n(y(D.goal))}H${width}" stroke="var(--pen)" stroke-width="1.4" stroke-dasharray="7 6"/>${out}<path d="M0 ${base}H${width}" stroke="var(--ink)" stroke-width="1.5"/>`;
-  $('#yaxis').innerHTML = `<g fill="none" stroke="var(--ink)" stroke-width="1.5"><path d="M33 ${base}V4"/><path d="M28.500 9.500L33 4"/></g><text x="26" y="${n(y(D.goal) + 4.500)}" text-anchor="end">${D.goal}</text>`;
+  $('#plot').innerHTML = `<path d="M0 ${n(y(D.goal))}H${width}" stroke="var(--pen)" stroke-width="1.4" stroke-dasharray="7 6"/>${out}<path d="M0 ${base}H${width}" stroke="var(--ink)" stroke-width="1.2"/>`;
+  $('#yaxis').innerHTML = `<g fill="none" stroke="var(--ink)" stroke-width="1.2"><path d="M33 ${base}V4"/><path d="M28.500 9.500L33 4"/></g><text x="26" y="${n(y(D.goal) + 4.500)}" text-anchor="end">${D.goal}</text>`;
   if (!placed) { box.scrollLeft = (index + 2) * wide - room; placed = true; }
 }
 
@@ -248,14 +259,21 @@ function marks() {
   for (const b of $('#stops').children) {
     const p = stop(b.dataset.id), on = p.id === S.id;
     b.classList.toggle('fin', finished(p));
+    b.classList.toggle('part', !finished(p) && share(p) > 0);
     b.setAttribute('aria-pressed', on);
     b.tabIndex = on ? 0 : -1;
     b.setAttribute('aria-label', `${p.id}: ${p.t}, ${finished(p) ? 'finished' : share(p) > 0 ? `${Math.round(share(p) * 100)} % done` : 'not started'}`);
   }
   const all = total(D.projects.map(p => finished(p) ? 1 : share(p))) / D.projects.length * 100;
   $('#done').style.width = `max(${all.toFixed(2)}%, 14px)`;
+  trace();
   $('#pct').textContent = `${Math.round(all)} %`;
   $('#pct').title = `${Math.round(all)} % of the whole path is done`;
+}
+/* The finished part of the path is a made-up brain signal that grows with every milestone. */
+function trace() {
+  const w = $('#done').clientWidth, at = x => 9.6 + Math.min(1, x / 9, (w - x) / 9) * (3.4 * Math.sin(x * .52) + 2.6 * Math.sin(x * .21 + 1) + 1.7 * Math.sin(x * 1.07 + 2));
+  $('#done path').setAttribute('d', `M${Array.from({ length: Math.floor(w / 1.5) + 1 }, (_, i) => `${i * 1.5} ${at(i * 1.5).toFixed(1)}`).join('L')}`);
 }
 function centre(smooth) {
   const box = $('#stops'), b = box.querySelector(`[data-id="${S.id}"]`);
@@ -275,6 +293,7 @@ const step = (n, focus) => select(D.projects[Math.min(D.projects.length - 1, Mat
 
 /* ---------- Details below the path ---------- */
 let shown = 0;
+const GLASS = '<svg viewBox="-74 -74 148 148" aria-hidden="true"><clipPath id="glass"><circle r="72"/></clipPath><g clip-path="url(#glass)"><g id="water"><path d="M-148 0C-124-9-98-9-74 0S-24 9 0 0 50-9 74 0 124 9 148 0V170H-148Z"/><path d="M-148 4C-124 13-98 13-74 4S-24-5 0 4 50 13 74 4 124-5 148 4V170H-148Z"/></g></g><circle r="72.500"/></svg>';
 function panel() {
   shown++;
   for (const t of document.querySelectorAll('.tabs button')) {
@@ -287,13 +306,13 @@ function panel() {
 }
 function progressPanel(p) {
   const e = p.eval, off = S.ready ? '' : ' disabled';
-  const steps = p.ms.map((m, i) => `<li data-m="${i + 1}"><i></i><details><summary><span>${i + 1}</span>${esc(m.t)}</summary><p>${inline(m.d.charAt(0).toUpperCase() + m.d.slice(1))}</p></details><select id="st-${p.id}-${i + 1}" aria-label="Status of milestone ${i + 1}"${off}>${Object.entries(STATES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></li>`).join('');
+  const steps = p.ms.map((m, i) => `<li data-m="${i + 1}"><i aria-hidden="true">${i + 1}</i><details><summary>${esc(m.t)}</summary><p>${inline(m.d.charAt(0).toUpperCase() + m.d.slice(1))}</p></details><select id="st-${p.id}-${i + 1}" aria-label="Status of milestone ${i + 1}"${off}>${Object.entries(STATES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></li>`).join('');
   const low = e ? e.crit.map(c => c[1]).sort((a, b) => a - b)[1] : 0;
   const weak = e
     ? `<div class="two"><div class="bars-box"><p class="mut">Points out of 4, weakest first</p><ul class="bars">${[...e.crit].sort((a, b) => a[1] - b[1]).map(([name, v]) => `<li${v <= low ? ' class="low"' : ''}>${esc(name)}<span><i style="width:${v / 4 * 100}%"></i></span><b>${v}</b></li>`).join('')}</ul></div>
        <div class="fix"><p class="mut" id="fixhead"></p>${e.fixes.map((f, i) => `<label><input type="checkbox" id="fix-${p.id}-${i}" data-fix="${i}"${off}><span>${inline(f.t)}${f.d ? `<small>${inline(f.d.charAt(0).toUpperCase() + f.d.slice(1))}</small>` : ''}</span><span class="mut">${f.min} min</span></label>`).join('')}</div></div>`
-    : `<p class="mut">${p.id} hasn’t been evaluated. These points repeat across your evaluated projects, so watch out for them here:</p><ul class="two watch">${D.watch.map(w => `<li><b>${esc(w.t)}</b>${esc(w.d)}</li>`).join('')}</ul>`;
-  $('#panel').innerHTML = `<div class="head"><div><h2><span>${p.id}</span> ${esc(p.t)}</h2>${p.sub ? `<p class="mut">${esc(p.sub)}</p>` : ''}<p class="mut" id="hoursline"></p></div>${p.ms.length ? '<div class="big"><span>Done</span><b id="share"></b></div>' : ''}</div>
+    : `<p class="mut">${p.id} hasn’t been evaluated. These points repeat across your evaluated projects, so watch out for them here:</p><ul class="two watch">${D.watch.map(w => `<li><b>${esc(w.t)}</b><span>${esc(w.d)}</span></li>`).join('')}</ul>`;
+  $('#panel').innerHTML = `<div class="head"><div><h2><span>${p.id}</span> ${esc(p.t)}</h2>${p.sub ? `<p class="mut">${esc(p.sub)}</p>` : ''}<p class="mut" id="hoursline"></p></div>${p.ms.length ? `<div class="big">${GLASS}<span>Done</span><b id="share"></b></div>` : ''}</div>
     <section aria-labelledby="mh"><h3 id="mh">Milestones</h3>${p.ms.length ? `<ol class="ms">${steps}</ol>` : `<p class="mut">The brief for ${p.id} isn’t written yet. Briefs come one phase ahead, so they fit what you know by then.</p>`}</section>
     <section class="weak" aria-labelledby="wh"><div class="row"><h3 id="wh">Weak points</h3>${e ? `<span class="mut">${e.score} %, grade ${esc(e.grade)}, “${esc(e.verdict)}”</span>` : ''}</div>${weak}</section>`;
   patch();
@@ -315,7 +334,11 @@ function patch() {
       li.insertAdjacentHTML('beforeend', `<p class="prep mut">Before you start: ${esc(text)}. <button class="link" type="button" data-section="${esc(prep.read.match(/\d+/)?.[0] ?? '')}">Open Concepts</button></p>`);
     }
   }
-  if ($('#share')) $('#share').textContent = `${Math.round(share(p) * 100)} %`;
+  if ($('#share')) {
+    const s = share(p);
+    $('#share').textContent = `${Math.round(s * 100)} %`;
+    $('#water').style.transform = `translateY(${s ? s < 1 ? 72 - 144 * s : -90 : 90}px)`;
+  }
   if (p.eval) {
     const open = openFixes(p);
     $('#fixhead').textContent = open.length ? `To repair, about ${total(open.map(f => f.min))} minutes` : `All repaired. Say “evaluate project ${p.id}” in Claude Code for a new grade.`;
@@ -497,7 +520,7 @@ Write short, simple English, at most 80 words. Put formulas in LaTeX between $ s
 /* ---------- Learning tab: review ---------- */
 const fill = async (sel, text) => { const el = $(sel); if (!el) return; el.innerHTML = `<p>${inline(text)}</p>`; try { const page = await rich(text); if (el.isConnected) el.replaceChildren(page); } catch {} };
 function newRound() { R = { queue: dueNow().slice(0, 4).map(x => x.q.id), i: 0, stage: 'ask', text: '' }; pics = []; }
-const field = (label, button, extra) => `<label class="lab" for="answer">${label}</label><textarea id="answer" placeholder="Type your answer, or add a photo of your handwritten solution">${esc(R.text)}</textarea><div class="pics" id="pics"></div><input id="file" type="file" accept="image/*" multiple hidden>
+const field = (label, button, extra) => `<label class="lab" for="answer">${label}</label><textarea id="answer" class="paper" placeholder="Type your answer, or add a photo of your handwritten solution">${esc(R.text)}</textarea><div class="pics" id="pics"></div><input id="file" type="file" accept="image/*" multiple hidden>
   <div class="row"><button class="main" type="button" id="check">${button}</button><button class="line" type="button" id="photo" hidden>Add a photo</button>${extra}</div><p class="err" id="rerr" role="alert"></p>`;
 const steps = () => `<div class="steps" aria-hidden="true">${R.queue.map((_, i) => `<i${i <= R.i ? ' class="on"' : ''}></i>`).join('')}</div>`;
 const backOn = q => { const x = progressOf(q); return x.due ? `Comes back on ${day(x.due)}.` : 'That was the third correct answer, so this question is done.'; };
@@ -601,10 +624,10 @@ function stuck() {
   if (!H.shown) { $('#stuck').innerHTML = ''; return; }
   const [p, m] = H.shown.split('/'), had = hintsFor(p, m), n = had.length;
   $('#stuck').innerHTML = `<h3>Stuck on a milestone?</h3><p class="mut">Three steps: a question, a pointer, the structure. Never the solution.</p>
-    <label class="sr" for="pick">Milestone</label><select class="pick" id="pick"${H.busy ? ' disabled' : ''}>${options.map(o => `<option value="${o.v}"${o.v === H.shown ? ' selected' : ''}>${esc(o.t)}</option>`).join('')}</select>
+    <label class="sr" for="pick">Milestone</label><select class="pick paper" id="pick"${H.busy ? ' disabled' : ''}>${options.map(o => `<option value="${o.v}"${o.v === H.shown ? ' selected' : ''}>${esc(o.t)}</option>`).join('')}</select>
     ${had.map((h, i) => `<div class="txt box"><b>${LEVELS[h.level - 1]}</b><div id="h-${i}"></div></div>`).join('')}
     ${H.busy ? '<div class="think" role="status">Claude is thinking…</div><p><button class="line" type="button" id="halt">Stop</button></p>'
-      : n < 3 ? `<label class="lab" for="tried">${n ? 'What did you try with this hint?' : 'What have you tried, and what do you expect?'}</label><textarea id="tried" style="min-height:104px">${esc(H.text)}</textarea><div class="row"><button class="line" type="button" id="hint">${['Give me a question', 'Give me a pointer', 'Show the structure'][n]}</button></div><p class="err" id="herr" role="alert"></p>`
+      : n < 3 ? `<label class="lab" for="tried">${n ? 'What did you try with this hint?' : 'What have you tried, and what do you expect?'}</label><textarea id="tried" class="paper">${esc(H.text)}</textarea><div class="row"><button class="line" type="button" id="hint">${['Give me a question', 'Give me a pointer', 'Show the structure'][n]}</button></div><p class="err" id="herr" role="alert"></p>`
         : '<p class="mut">That was the last step. Try it with this structure, and bring your attempt to Claude Code if it still doesn’t work.</p>'}`;
   had.forEach((h, i) => fill(`#h-${i}`, h.hint));
 }
@@ -630,11 +653,13 @@ async function hint() {
 function mistakes() {
   const list = D.questions.map(q => {
     const x = progressOf(q), old = parseFloat(q.last), points = x.last?.points ?? (/^[\d.]+\/4/.test(q.last) ? old : null);
-    return { q, ...x, points, when: x.last ? day(x.last.day) : '' };
+    const newest = S.reviews.filter(r => r.q === q.id && r.points != null).sort((a, b) => b.at - a.at)[0];
+    const same = newest && (newest === x.last || !x.last && q.last.endsWith(noon(newest.day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })));   // QUESTIONS.md may hold a later answer from a session
+    return { q, ...x, points, when: x.last ? day(x.last.day) : '', missing: same ? newest.missing : '' };
   }).filter(x => x.points != null && x.points < 3 && x.due);
-  const open = x => x.last?.missing && x.due > key() && !(R?.stage === 'hint' && R.queue[R.i] === x.q.id);   // never before the next attempt
+  const open = x => x.missing && x.due > key() && !(R?.stage === 'hint' && R.queue[R.i] === x.q.id);   // never before the next attempt
   $('#mistakes').innerHTML = `<h3>Mistakes</h3>${list.length ? `<ul class="miss">${list.map(x => `<li><span>${inline(x.q.q)}</span><span class="mut">${x.points} of 4${x.when ? ` on ${esc(x.when)}` : `, ${esc(x.q.last.replace(/^[\d.]+\/4,?\s*/, ''))}`}. ${x.waiting ? 'A new answer waits for its check.' : x.due <= key() ? 'Due now.' : `Comes back on ${day(x.due)}.`}</span>${open(x) ? `<details><summary class="link">What was missing</summary><div class="txt" id="miss-${x.q.id}"></div></details>` : ''}</li>`).join('')}</ul>` : '<p class="mut">Wrong answers are collected here, with the day they come back.</p>'}`;
-  for (const x of list) if (open(x)) fill(`#miss-${x.q.id}`, x.last.missing);
+  for (const x of list) if (open(x)) fill(`#miss-${x.q.id}`, x.missing);
 }
 function lists() { if (location.hash === '#learning') { if (!$('#stuck').contains(document.activeElement)) stuck(); mistakes(); } }
 
@@ -666,6 +691,7 @@ function route() {
 function clockwork() {
   const n = dueNow().length;
   $('#due').textContent = S.ready || S.off ? n : '…';
+  $('#learn').classList.toggle('due', n > 0);
   $('#learn').setAttribute('aria-label', `Learning tab, ${many(n, 'question')} due`);
 }
 function paint() { clock(); clockwork(); card(); marks(); patch(); plot(); moveOrb(); }
@@ -690,7 +716,7 @@ async function connect() {
   if (!db) return lost();
   const listen = (name, take, only = q => q) => only(db.collection(name)).onSnapshot(snap => { take(snap.docs.map(d => ({ id: d.id, ...d.data() }))); arrived(name, !snap.metadata.fromCache); }, lost);
   listen('weeks', l => S.sessions = l.flatMap(({ id, ...week }) => Object.entries(week).filter(([, s]) => s?.sec).map(([id, s]) => ({ id, ...s }))));
-  listen('reviews', l => S.reviews = l, q => q.where('at', '>', Date.parse(D.synced)));
+  listen('reviews', l => S.reviews = l, q => q.where('at', '>', Date.parse(D.synced) - 60 * 864e5));   // older ones only for “What was missing”
   listen('hints', l => S.hints = l);
   listen('progress', l => S.progress = Object.fromEntries(l.map(({ id, ...rest }) => [id, rest])));
   db.doc('timer/now').onSnapshot(snap => { if (!busy) S.timer = snap.exists && snap.data().start ? { ...snap.data() } : null; arrived('timer', !snap.metadata.fromCache); }, lost);
@@ -745,7 +771,7 @@ function bind() {
     }, 140);
   }, { passive: true });
   let width = 0;
-  const watcher = new ResizeObserver(() => { const w = $('#stops').clientWidth; if (w && w !== width) { width = w; centre(false); plot(); } });
+  const watcher = new ResizeObserver(() => { const w = $('#stops').clientWidth; if (w && w !== width) { width = w; centre(false); trace(); plot(); } });
   watcher.observe($('#stops'));
 
   $('.tabs').onclick = e => { const b = e.target.closest('button'); if (b) { S.tab = b.id.slice(2); panel(); } };
@@ -804,7 +830,7 @@ async function start(old) {
   if (old.R?.queue?.every(question)) R = old.R;
   if (old.H) H = old.H;
   window.claude?.hot?.snapshot?.(() => ({ id: S.id, tab: S.tab, R: R && { ...R, busy: false, text: $('#answer')?.value ?? R.text }, H: { pick: H.pick, text: $('#tried')?.value ?? H.text } }));
-  strip(); bind(); marks(); panel(); route();
+  strip(); drawDial(); bind(); marks(); panel(); route();
   connect();
 }
 const hot = window.claude?.hot;

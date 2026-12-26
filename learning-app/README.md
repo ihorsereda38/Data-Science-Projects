@@ -20,6 +20,7 @@ At the start of a session, before you ask review questions:
 3. **Answers**, `reviews/<question>-<at>` = `{q, at, day, points, ok, answer, right, missing, second}`:
    - `points: null` means that Claude wasn't available in the app. Grade the answer by [CLAUDE.md](../CLAUDE.md), section 7, write `points`, `ok`, `right` and `missing` into the document, and say the result in your first reply.
    - Take over every new answer into [QUESTIONS.md](../QUESTIONS.md), oldest first: due date (counted from `day`), count, last result. `second` is the second try after a hint and doesn't count.
+   - Leave the saved answers in the app: for 60 days it shows "What was missing" from them, but only while the question isn't due.
 4. **Hints**, `hints/…` = `{p, m, level, at, day, tried, hint}`: one line each in the `process.md` of project `p`, for example `- 2026-12-28 · H2 · Milestone 3 (windows) · in the app: pointed to the main lobe width`.
 5. **Milestones and fixes**, `progress/<project>` = `{ms, fixes}`: where the learner says they are. It is no evidence for an evaluation.
 6. **Hours**, `weeks/<Monday>` = one field per session `{p, day, start, sec, by}`, or `null` if it was deleted. When you evaluate a project, its sum goes into the Hours column of [PROGRESS.md](../PROGRESS.md).
