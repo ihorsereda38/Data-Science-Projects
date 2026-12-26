@@ -77,8 +77,8 @@ One-sentence summary: The cleanest and most methodologically correct project so 
 
 ## Next actions
 1. **Redo milestone 8 properly** (~30 min): show the key features (contract, tenure, internet service, payment method, monthly charges) for the 10 customers, and explain each wrong prediction from those values.
-2. **Close the understanding gap without the guide** (~30 min): answer knowledge-check questions 2 and 3 in a markdown cell, then rewrite the odds-ratio part of `notes.md` in your own words.
-3. **Hygiene** (~15 min): don't overwrite `X`/`X_train` in the stretch section; replace "not significant" with what you actually measured; update `notes.md`; let Claude remove `.venv` from git.
+2. **Close the understanding gap without the guide** (~30 min): answer knowledge-check questions 1, 3 and 4 in a markdown cell (2 is solved), then rewrite the odds-ratio part of `notes.md` in your own words.
+3. **Hygiene** (~15 min): don't overwrite `X`/`X_train` in the stretch section; replace "not significant" with what you actually measured; update `notes.md`.
 
 ## Knowledge check results (2026-12-16, first attempt)
 | Q | Result | Note |

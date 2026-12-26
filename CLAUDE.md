@@ -64,6 +64,7 @@ Also log when he solves a milestone without hints (`H0 · solved alone`) if he m
 
 [QUESTIONS.md](QUESTIONS.md) holds short questions about finished work, each with a due date. A hook ([due-questions.sh](.claude/hooks/due-questions.sh)) shows you the due ones when a session starts, or says that none are due. If you see no message from it at all, it didn't run: check the due dates in the file yourself.
 
+- **Look into the learning app first** (rule 11): some of the due questions may be answered there already.
 - **Ask** up to 4 due questions in your first reply, all in one message, from different projects if possible. If the session starts with a request, do that first and put the questions at the end. "Skip" → leave the dates as they are.
 - **No help before an attempt.** After a wrong answer, give one hint and a second try, then explain the answer. It counts as wrong either way.
 - **Grade** each answer honestly with 0–4 points; 3 or more without help counts as correct. Update the row right away: due date (rules in `QUESTIONS.md`), count, last result. Hints given here don't go into `process.md`.
@@ -97,3 +98,12 @@ Boundaries, so the document stays H0 and does not repeat the `Churn_concepts_gui
 - Anything that *is* a milestone deliverable (a derivation, a trade-off paragraph, an implementation) is a 🔒 item: guided steps or guiding questions only, no answer in either file.
 - No code for learning-goal parts. Incidental how-tos (loading, units, channel names) may be given directly.
 - Using `CONCEPTS.md` does not lower *P* in the evaluation.
+
+## 11. Learning app
+
+A private app on claude.ai ("BCI learning app") shows this repository on one page and saves hours, answers, hints and milestone status. Neither side sees the other by itself: you carry the data. Steps and data format: [learning-app/README.md](learning-app/README.md).
+
+- **Session start:** take over saved answers into `QUESTIONS.md` and hints into `process.md` before you ask review questions. Answers with `points: null` still wait for your grade: say the result in your first reply.
+- **After a change** to anything the app shows (questions, evaluations, progress, briefs, concept documents, roadmap): rebuild and update the app in the same turn, then commit.
+- **Hints from the app** follow rule 2 and count in the evaluation like yours. Milestone status set in the app is no evidence.
+- The app's link and personal data never go into this repository, because it is public.

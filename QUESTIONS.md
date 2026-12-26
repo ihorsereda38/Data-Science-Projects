@@ -4,7 +4,7 @@ Short questions about work you have finished. Answer them **without notes, witho
 
 ## How it works
 
-1. At the start of a session, Claude asks up to 4 questions that are due. That takes about 10 minutes. Say "skip" if it's a bad moment; they stay due.
+1. At the start of a session, Claude asks up to 4 questions that are due. That takes about 10 minutes. Say "skip" if it's a bad moment; they stay due. You can also answer them in the learning app at any time, and Claude takes over the results.
 2. Each answer gets 0–4 points. **3 or 4 points without help counts as correct.**
 3. After three correct answers on different days, the question is done.
 

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BCI learning app</title>
+<meta name="claude:search" content="A personal study cockpit for a self-taught brain-computer interface curriculum. A large timer sits above a blue orb that starts and pauses it; tapping the timer shows the hours per week. Below, a path of numbered projects opens their milestones, documents, evaluation and weak points. A Learning tab asks spaced review questions, checks answers and gives hints. White page, thin black lines, translucent blue shapes. Study tracker, habit timer, flashcards.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1218);--ink:light-dark(#11151c,#eef2f8);--mut:light-dark(#59616e,#a3aebd);--line:light-dark(#d6dbe3,#2b3442);
+--pen:light-dark(#2c52a0,#93b8ff);--on:light-dark(#ffffff,#0e1218);--tint:light-dark(#e9f3ff,#14233c);--red:light-dark(#a8261c,#ffa198);
+--down:conic-gradient(from -45deg at 50% 100%,var(--mut) 90deg,transparent 0);
+--blob:light-dark(rgb(43 140 251/.28),rgb(63 151 255/.29))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.12;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:20px;line-height:1.3;font-weight:600}
+ol,ul{padding:0;list-style:none}
+button,select,input,textarea{font:inherit;color:inherit}
+button,summary,a,select{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:var(--pen)}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:max(16px,3vw)}
+.mut{color:var(--mut)}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--pen);font-weight:600;text-align:start}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+.main{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:var(--pen);color:var(--on);font-weight:600;text-decoration:none}
+.line{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:1.5px solid var(--ink);border-radius:24px;background:none;font-weight:500}
+.main:hover{filter:brightness(1.12)}.line:hover{background:var(--tint)}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+
+/* Cockpit */
+.cockpit{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px clamp(12px,3vw,32px);align-items:center;justify-items:center;padding-block:clamp(16px,3vw,32px) 20px}
+#hours,#clock{grid-column:1/-1}
+#hours{width:100%}
+.plot{display:grid;grid-template-columns:34px minmax(0,1fr)}
+.plot>div{overflow-x:auto;scrollbar-width:thin}
+.plot svg{display:block}
+.plot text{font-size:13px;fill:var(--mut)}
+.plot .sum{fill:var(--pen);font-weight:600;font-size:14px}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;color:var(--mut);font-size:14px}
+#clock{background:none;border:0;border-radius:24px;padding:4px 20px 8px;display:grid;justify-items:center;gap:2px}
+#time{display:flex;font-size:clamp(58px,12vw,96px);line-height:1;font-weight:300;letter-spacing:-.02em}
+#time i{font-style:normal;width:.6em;text-align:center}
+#time i.c{width:.42em;position:relative;top:-.06em}
+#cap{display:flex;align-items:center;gap:8px;color:var(--mut)}
+#cap svg{color:var(--pen)}
+#clock:hover #cap{color:var(--ink)}
+.note{grid-column:1;justify-self:start;width:100%;max-width:270px;border:1.5px solid var(--pen);border-radius:10px;padding:14px 16px;display:grid;gap:10px;line-height:1.45}
+.note h2{font-size:15px;letter-spacing:0;color:var(--pen)}
+.note div+div{border-top:1px solid var(--line);padding-top:10px}
+.note .link{margin-block:-8px;min-width:44px}
+#orb{grid-column:2;position:relative;width:clamp(184px,30vw,272px);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none}
+#orb svg{position:absolute;inset:-10%;width:120%;height:120%;overflow:visible}
+#orb path{fill:var(--blob)}
+#orb circle{fill:none;stroke:var(--ink);stroke-width:1.4}
+#orb span{position:relative;display:grid;font-size:22px;font-weight:600;line-height:1.25}
+#orb small{font-size:14px;font-weight:500}
+#orb:hover circle{stroke-width:2.6}
+#learn{grid-column:3;display:grid;justify-items:center;gap:6px;color:var(--pen);font-weight:600;text-decoration:none}
+#learn b{display:grid;place-items:center;width:clamp(68px,11vw,104px);aspect-ratio:1;border:1.6px solid var(--pen);border-radius:50%;font-size:clamp(26px,4vw,36px);font-weight:400}
+#learn:hover b{background:var(--tint)}
+
+/* Path */
+.strip{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}
+.strip>button{height:44px;border:0;background:none;color:var(--mut);font-size:20px;letter-spacing:.08em}
+.strip>button:hover{color:var(--ink)}
+#stops{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(50% - 32px)}
+#stops::-webkit-scrollbar{display:none}
+#stops button{flex:0 0 64px;height:48px;border:0;background:none;scroll-snap-align:center;font-size:18px;color:var(--mut);border-radius:8px;font-variant-numeric:tabular-nums}
+#stops .fin{color:var(--pen)}
+#stops [aria-pressed=true]{color:var(--ink);font-weight:700;font-size:22px}
+.axis{position:relative;height:40px;margin-top:2px}
+.axis::before{content:"";position:absolute;inset:5px 0 auto;border-top:1.5px solid var(--ink)}
+.axis::after{content:"";position:absolute;right:1px;top:1px;width:9px;height:9px;border:solid var(--ink);border-width:1.5px 1.5px 0 0;rotate:45deg}
+#done{position:absolute;left:0;top:0;height:12px;border:solid var(--pen);border-width:0 2px;background:linear-gradient(var(--pen),var(--pen)) center/100% 4px no-repeat}
+#pct{position:absolute;top:14px;left:0;color:var(--pen);font-weight:600;font-size:15px}
+.axis svg{position:absolute;left:50%;top:5px;translate:-50% 0}
+
+/* Details */
+.sheet{border-top:1.5px solid var(--ink)}
+.tabs{display:flex;gap:10px}
+.tabs button{min-height:46px;padding:0 20px;border:1.5px solid var(--ink);border-top:0;border-radius:0 0 10px 10px;background:none;font-weight:500}
+.tabs button:not([aria-selected=true]):hover{background:var(--tint)}
+.tabs [aria-selected=true]{background:var(--pen);border-color:var(--pen);color:var(--on);font-weight:600}
+#panel{padding-block:28px 64px;display:grid;gap:36px;outline:0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:start}
+.head h2 span{color:var(--pen)}
+.big{display:grid;justify-items:end;line-height:1.35;text-align:end}
+.big b{font-size:clamp(44px,7vw,64px);line-height:1;font-weight:300;letter-spacing:-.02em;color:var(--pen)}
+.ms{margin-top:10px}
+.ms li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:0 12px;align-items:center;border-bottom:1px solid var(--line);padding-block:4px}
+.ms i{width:16px;height:16px;border:1.5px solid var(--ink);border-radius:50%}
+.ms [data-s=now] i{border-color:var(--pen);background:radial-gradient(circle,var(--pen) 38%,transparent 42%)}
+.ms [data-s=done] i{border-color:var(--pen);background:var(--pen)}
+.ms summary{display:flex;gap:10px;align-items:center;min-height:44px;list-style:none}
+.ms summary::-webkit-details-marker{display:none}
+.ms summary span{color:var(--mut);width:1.3em;flex:none;font-variant-numeric:tabular-nums}
+.ms summary:hover{color:var(--pen)}
+.ms [data-s=now] summary{font-weight:600}
+.ms details p{color:var(--mut);padding-block:0 12px;padding-inline-start:calc(1.3em + 10px);max-width:66ch}
+.ms select{appearance:none;border:0;background:var(--down) right 0 center/10px 5px no-repeat;min-height:44px;padding:0 18px 0 4px;text-align:end;text-align-last:end;color:var(--mut)}
+.ms [data-s=done] select,.ms [data-s=now] select{color:var(--pen);font-weight:600}
+.ms select:hover{text-decoration:underline;text-underline-offset:4px}
+.ms option{color:#11151c;background:#fff}
+.prep{grid-column:2/-1;padding:0 0 10px calc(1.3em + 10px)}
+.weak{display:grid;gap:14px}
+.bars-box{display:grid;gap:10px;align-content:start}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px}
+.bars{display:grid;gap:10px;align-content:start}
+.bars li{display:grid;grid-template-columns:8.2em minmax(0,1fr) 2.2em;gap:10px;align-items:center}
+.bars span{height:12px;border:1.5px solid var(--ink);border-radius:7px;overflow:hidden}
+.bars span i{display:block;height:100%;background:var(--blob)}
+.bars .low{font-weight:600;color:var(--pen)}.bars .low span{border-color:var(--pen)}.bars .low span i{background:var(--pen)}
+.bars b{font-weight:inherit;text-align:end;font-variant-numeric:tabular-nums}
+.fix{display:grid;gap:4px;align-content:start}
+.fix label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;padding-block:8px;cursor:pointer}
+.fix input{appearance:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid var(--ink);border-radius:6px;background:none;display:grid;place-items:center}
+.fix input:checked{background:var(--pen);border-color:var(--pen)}
+.fix input:checked::after{content:"";width:6px;height:11px;border:solid var(--on);border-width:0 2px 2px 0;rotate:45deg;translate:0 -1px}
+.fix input:checked+span{color:var(--mut);text-decoration:line-through}
+.fix small{display:block;font-size:15px;color:var(--mut)}
+.watch{display:grid;gap:12px}
+.watch b{font-weight:600;display:block}
+
+/* Documents */
+.toc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:6px}
+.toc button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:none;font-size:15px;white-space:nowrap}
+.toc button:hover{border-color:var(--pen);color:var(--pen)}
+.doc{max-width:74ch;font-size:17px;line-height:1.62;overflow-wrap:break-word}
+.doc>*{margin-block:0 16px}
+.doc h1{font-size:clamp(28px,4.4vw,38px);line-height:1.12;font-weight:600;letter-spacing:-.015em}
+.doc h2{margin-top:44px;font-size:26px}.doc h3{margin-top:30px}.doc h4{margin:22px 0 8px;font-size:17px}
+.doc ul,.doc ol{padding-inline-start:1.4em}.doc ul{list-style:disc}.doc ol{list-style:decimal}
+.doc li{margin-block:4px}
+.doc blockquote{margin-inline:0;padding:12px 18px;background:var(--tint);border-radius:10px}
+.doc blockquote>:last-child{margin-bottom:0}
+.doc code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--tint);border-radius:4px;padding:.1em .3em;overflow-wrap:anywhere}
+.doc pre{overflow-x:auto;background:var(--tint);border-radius:10px;padding:14px 16px}.doc pre code{background:none;padding:0}
+.doc hr{border:0;border-top:1px solid var(--line);margin-block:32px}
+.scroll{overflow-x:auto}
+.doc table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}
+.doc th{text-align:start;font-weight:600}
+.doc td,.doc th{border-bottom:1px solid var(--line);padding:8px 14px 8px 0;vertical-align:top}
+.math{display:block;overflow-x:auto;overflow-y:hidden;padding-block:4px}
+.katex{font-size:1.08em}
+.tick{display:inline-block;width:14px;height:14px;border:1.5px solid var(--mut);border-radius:4px;margin-inline-end:6px;vertical-align:-1px}
+.tick.on{background:var(--pen);border-color:var(--pen)}
+
+/* Learning tab */
+#learning{min-height:100dvh;background:var(--bg)}
+#learning.open{animation:open .5s cubic-bezier(.3,.7,.2,1)}
+@keyframes open{from{clip-path:circle(40px at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
+.lhead{display:flex;align-items:center;gap:18px;padding-block:24px 8px}
+#back{display:grid;place-items:center;width:56px;height:56px;border:1.6px solid var(--pen);border-radius:50%;flex:none}
+#back:hover{background:var(--tint)}
+.lgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:44px clamp(28px,5vw,64px);padding-block:20px 64px;align-items:start}
+.lgrid section{display:grid;gap:16px;align-content:start}
+.q{font-size:clamp(21px,2.6vw,26px);line-height:1.35;font-weight:500;letter-spacing:-.005em;overflow-wrap:break-word}
+.q code,.txt code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--tint);border-radius:4px;padding:.1em .3em;overflow-wrap:anywhere}
+.steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.steps i{height:5px;border-radius:3px;background:var(--line)}.steps .on{background:var(--pen)}
+label.lab{font-weight:600}
+textarea{width:100%;min-height:150px;resize:vertical;border:1.5px solid var(--ink);border-radius:12px;background:none;padding:12px 14px;line-height:1.5}
+textarea::placeholder{color:var(--mut)}
+.pics{display:flex;flex-wrap:wrap;gap:10px}
+.pics button{position:relative;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:none}
+.pics img{display:block;height:84px;max-width:140px;object-fit:cover}
+.pics span{position:absolute;right:4px;top:4px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--bg);color:var(--ink);line-height:1}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.score b{font-size:52px;line-height:1;font-weight:300;letter-spacing:-.02em;color:var(--pen)}
+.txt b{display:block;font-weight:600}
+.txt{overflow-wrap:break-word}
+.box{background:var(--tint);border-radius:12px;padding:16px 18px;display:grid;gap:6px}
+.when{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;position:relative;font-size:15px}
+.when::before{content:"";position:absolute;inset:7px 8px auto;border-top:1.5px solid var(--line)}
+.when li{position:relative;display:grid;gap:6px;justify-items:center}
+.when li:first-child{justify-items:start}.when li:last-child{justify-items:end}
+.when li::before{content:"";width:16px;height:16px;border:1.5px solid var(--pen);border-radius:50%;background:var(--bg)}
+.when .on::before{background:var(--pen)}
+.miss{display:grid;gap:14px}
+.miss li{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:4px}
+.pick{appearance:none;width:100%;min-height:48px;border:1.5px solid var(--ink);border-radius:12px;padding:0 40px 0 14px;text-overflow:ellipsis;background:var(--down) right 16px center/12px 6px no-repeat}
+.pick option{color:#11151c;background:#fff}
+.err{color:var(--red)}.err:empty{display:none}
+.wait .ms i,.wait .ms select,.wait .big b,.wait .fix input{opacity:.35}
+.think{display:flex;align-items:center;gap:12px}
+.think::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--blob);border:1.5px solid var(--pen);animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(.6)}}
+
+/* Hours dialog, messages */
+dialog{border:1.5px solid var(--ink);border-radius:16px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:min(720px,calc(100dvh - 24px));padding:22px clamp(16px,4vw,26px);overflow-y:auto}
+dialog::backdrop{background:rgb(10 14 20/.45)}
+.dlg{display:grid;gap:14px}
+.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;align-items:end}
+.add label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.add input,.add select,.log input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px}
+.log li{display:grid;grid-template-columns:minmax(0,1fr) 76px auto 44px;gap:8px;align-items:center;border-top:1px solid var(--line);padding-block:6px}
+.log button{width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:22px;line-height:1}
+.log button:hover{color:var(--red)}
+#toast{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:5;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:16px;background:var(--ink);color:var(--bg);border-radius:24px;padding:6px 20px;min-height:48px}
+#toast:empty{display:none}
+#toast button{border:0;background:none;color:inherit;font-weight:700;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+
+@media(max-width:719px){
+.note{grid-column:1/-1;order:1;max-width:none;margin-top:14px}
+#orb{width:clamp(168px,50vw,210px)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tabs button{padding:0 2px;font-size:15px}
+.head{grid-template-columns:minmax(0,1fr)}
+.big{justify-items:start;text-align:start}
+#stops{padding-inline:calc(50% - 28px)}#stops button{flex-basis:56px}
+.lgrid{grid-template-columns:minmax(0,1fr)}
+.doc .stack thead{display:none}.doc .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.doc .stack td{border:0;padding:2px 0}.doc .stack td::before{content:attr(data-l);display:block;color:var(--mut);font-size:14px}
+.doc .stack td:empty{display:none}
+}
+@media(max-width:380px){.tabs button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<h1 class="sr">BCI learning app</h1>
+<main id="home">
+  <div class="wrap">
+    <div class="cockpit">
+      <div id="hours" hidden>
+        <div class="plot"><svg id="yaxis" width="34" height="176" aria-hidden="true"></svg><div id="plotbox"><svg id="plot" height="176" role="img"></svg></div></div>
+        <div class="under"><span>Bars are days. The dashed steps add up the week.</span><button class="link" id="edit" type="button">Edit hours</button></div>
+      </div>
+      <button id="clock" type="button" aria-expanded="false" aria-controls="hours"><span id="time" aria-hidden="true"></span><span id="cap"></span></button>
+      <aside class="note" aria-label="Important message and forecast"><div id="important"></div><div id="forecast"></div></aside>
+      <button id="orb" type="button"><svg viewBox="-120 -120 240 240" aria-hidden="true"><path/><path/><path/><path/><circle r="100"/></svg><span id="orbtext"></span></button>
+      <a id="learn" href="#learning"><b id="due">0</b><span>Learn</span></a>
+    </div>
+    <div class="strip">
+      <button id="earlier" type="button" aria-label="Earlier projects">…</button>
+      <div id="stops" role="group" aria-label="Projects on your path"></div>
+      <button id="later" type="button" aria-label="Later projects">…</button>
+    </div>
+    <div class="axis"><div id="done"></div><span id="pct"></span><svg width="20" height="34" viewBox="0 0 20 34" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 0V31M3.5 24.5L10 32l6.500-7.500"/></svg></div>
+  </div>
+  <div class="sheet">
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="About this project">
+        <button type="button" role="tab" id="t-concepts" aria-controls="panel">Concepts</button>
+        <button type="button" role="tab" id="t-task" aria-controls="panel">Task.md</button>
+        <button type="button" role="tab" id="t-evaluation" aria-controls="panel">Evaluation</button>
+        <button type="button" role="tab" id="t-progress" aria-controls="panel">Progress</button>
+      </div>
+      <div id="panel" role="tabpanel" tabindex="-1"><p class="mut">Loading your path…</p></div>
+    </div>
+  </div>
+</main>
+<main id="learning" hidden>
+  <div class="wrap">
+    <div class="lhead"><a id="back" href="#home" aria-label="Back to the main screen"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11H3M10 4L3 11l7 7"/></svg></a><h2 id="lh" tabindex="-1">Learning</h2></div>
+    <div class="lgrid">
+      <section id="review" aria-label="Review questions"></section>
+      <div style="display:grid;gap:44px"><section id="stuck" aria-label="Hints for a milestone"></section><section id="mistakes" aria-label="Mistakes"></section></div>
+    </div>
+  </div>
+</main>
+<dialog id="entries" aria-labelledby="eh"><div class="dlg">
+  <div class="row" style="justify-content:space-between"><h3 id="eh">Your hours</h3><button class="link" type="button" id="eclose">Close</button></div>
+  <p id="long" class="box" hidden></p>
+  <div class="add"><label>Project<select id="a-p"></select></label><label>Day<input id="a-d" type="date"></label><label>Minutes<input id="a-m" type="number" inputmode="numeric" min="1" max="1440"></label><button class="main" id="a-go" type="button">Add</button></div>
+  <ul class="log" id="log"></ul>
+</div></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+[
+  {"show": "2027-01-09", "until": "2027-01-17", "text": "You’ve had this app for two weeks. If you didn’t open it on your own, it isn’t worth keeping. Tell Claude what to change, or to delete it."},
+  {"fixes": "06", "before": "B02", "text": "Finish them before B02."},
+  {"fixes": "02", "before": "09", "text": "Finish them before 09, where the same statistics come back."},
+  {"show": "2027-01-18", "until": "2027-02-28", "text": "Neuromatch Academy (online course, 5 to 23 July 2027): applications open in February."},
+  {"before": "B03", "text": "Order the electronics kit for B03, about €20 to €40."},
+  {"show": "2027-05-15", "until": "2027-07-15", "text": "List 5 to 10 BCI labs and write to two of them."},
+  {"show": "2027-10-01", "until": "2027-12-31", "text": "PhD applications open around now. The portfolio should be ready by the end of December."},
+  {"show": "2028-01-01", "until": "2028-01-31", "text": "Decide whether a real EEG board is worth buying."}
+]

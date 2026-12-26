@@ -1,3 +1,6 @@
 # Python virtual environments (recreate from requirements.txt)
 .venv/
 venv/
+
+# Built learning app (python learning-app/build.py makes it again)
+learning-app/dist/

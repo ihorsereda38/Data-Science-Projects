@@ -8,6 +8,11 @@ file="${CLAUDE_PROJECT_DIR:-.}/QUESTIONS.md"
 [ -f "$file" ] || exit 0
 today=$(date +%F)
 
+# Answers given in the learning app must be taken over before anything is asked again.
+if [ -f "${CLAUDE_PROJECT_DIR:-.}/learning-app/sync.json" ]; then
+  echo "Learning app: before you ask review questions, take over the answers and hints saved there (CLAUDE.md, section 11)."
+fi
+
 # Active rows look like: | Q01 | 2026-12-26 | 0/3 | 06 | question | last result |
 # A | inside a question is written \| there. ISO dates sort and compare correctly as text.
 # A broken date becomes 0000-00-00, so that the question is due and can't disappear unnoticed.
