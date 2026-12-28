@@ -32,7 +32,7 @@ At the start of a session, before you ask review questions:
    - Leave the saved answers in the app: for 60 days it shows "What was missing" from them, but only while the question isn't due.
 4. **Hints**, `hints/…` = `{p, m, level, at, day, tried, hint}`: one line each in the `process.md` of project `p`, for example `- 2026-12-28 · H2 · Milestone 3 (windows) · in the app: pointed to the main lobe width`.
 5. **Milestones and fixes**, `progress/<project>` = `{ms, fixes}`: where the learner says they are. A milestone is `done` or `todo` (`now` in older entries means `todo`). It is no evidence for an evaluation.
-6. **Hours**, `weeks/<Monday>` = one field per session `{p, day, start, sec, by}`, or `null` if it was deleted. When you evaluate a project, its sum goes into the Hours column of [PROGRESS.md](../PROGRESS.md).
+6. **Hours**, `weeks/<Monday>` = one field per session `{p, day, start, sec, by}`, or `null` if it was deleted. `p: "free"` is time without a project: it counts in the week, but not in a project or in the forecast's pace. When you evaluate a project, its sum goes into the Hours column of [PROGRESS.md](../PROGRESS.md).
 
 The open page and typed text that isn't sent yet stay in the browser for half an hour, not in the saved data.
 

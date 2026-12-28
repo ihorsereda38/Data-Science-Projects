@@ -55,6 +55,11 @@ header #now{margin-inline-start:auto;color:var(--pen)}
 #time{font-size:clamp(96px,min(31vw,25dvh),190px);line-height:.92;font-weight:300;letter-spacing:-.045em;margin-inline-start:-.045em}
 #cap{color:var(--mut)}#clock:hover #cap{color:var(--pen)}
 #cap::after{content:"";display:inline-block;width:7px;height:7px;margin-inline-start:9px;border:solid var(--pen);border-width:1.5px 1.5px 0 0;rotate:45deg;translate:0 -2px}
+#top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:0 24px}
+#for{display:flex;gap:20px;margin-bottom:-9px}
+#for button{min-width:44px;min-height:44px;padding:0 6px;margin-inline:-6px;border:0;background:none;color:var(--mut);white-space:nowrap}
+#for button:hover{color:var(--ink)}#for button:disabled{opacity:1}
+#for [aria-pressed=true]{color:var(--pen);font-weight:600}
 #week{position:relative;height:clamp(88px,15dvh,140px);margin-block:clamp(4px,1.5dvh,20px) clamp(8px,2.5dvh,32px);overflow:hidden}
 #week>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:2;stroke-linejoin:round}
 #week .rest{stroke:var(--line)}#week .rec{stroke:var(--pen);stroke-width:2.5}
@@ -170,8 +175,9 @@ textarea::placeholder{color:var(--mut)}
 @media(max-width:799px){
 .two{grid-template-columns:minmax(0,1fr)}
 #p-today{display:flex;flex-direction:column}.first{display:contents}
-#clock,#note{margin-inline:var(--gut)}#clock{padding-top:clamp(4px,3dvh,32px)}
+#top,#note{margin-inline:var(--gut)}#clock{padding-top:clamp(4px,3dvh,32px)}
 #note{order:2;padding-bottom:28px}#note:empty{display:none}#work{order:3}
+#week{height:clamp(80px,12dvh,110px)}
 #play{width:68px;height:68px;top:calc(50% - 34px)}
 .steps summary,.steps .now>details>summary{grid-template-columns:32px minmax(0,1fr) 20px}
 .steps .now>details>summary{grid-template-columns:32px minmax(0,1fr)}
@@ -198,7 +204,7 @@ textarea::placeholder{color:var(--mut)}
 <main id="p-today" tabindex="-1">
   <div class="wrap two first">
     <div id="note"></div>
-    <a id="clock" href="#hours"><span id="time">0:00</span><span id="cap"></span></a>
+    <div id="top"><a id="clock" href="#hours"><span id="time">0:00</span><span id="cap"></span></a><div id="for" role="group" aria-label="What the timer counts for"><button id="for-p" type="button" disabled>B01</button><button id="for-free" type="button" disabled>No project</button></div></div>
   </div>
   <div id="week"><svg aria-hidden="true"><path class="rest"/><path class="rec"/></svg><button id="play" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button></div>
   <div class="wrap two" id="work"><div id="project"></div><div id="steps" class="steps"><p class="mut">Loading your path…</p></div></div>

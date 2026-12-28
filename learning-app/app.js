@@ -23,9 +23,11 @@ const upper = t => t.charAt(0).toUpperCase() + t.slice(1);
 
 /* ---------- State ---------- */
 let D, db = null, ask;                                          // data.json, saved data, Claude
-const S = { id: null, timer: null, sessions: [], progress: {}, reviews: [], hints: [], ready: false, off: '' };
+const S = { id: null, timer: null, sessions: [], progress: {}, reviews: [], hints: [], ready: false, off: '', free: false };
 let R = null, H = { text: '' }, pics = [], page = '';           // review in progress, hint form, photos, open page
 
+const FREE = 'free', name = id => id === FREE ? 'No project' : id;   // time that belongs to no project
+const target = () => S.timer?.p ?? (S.free ? FREE : S.id);
 const stop = id => D.projects.find(p => p.id === id);
 const place = id => D.projects.findIndex(p => p.id === id);
 const state = (p, n) => S.progress[p.id]?.ms?.[n] ?? p.ms[n - 1].s;
@@ -39,7 +41,7 @@ const openFixes = p => (p.eval?.fixes ?? []).filter((f, i) => !S.progress[p.id]?
 const past = () => S.timer ? S.sessions.filter(s => s.id !== `s${S.timer.start}`) : S.sessions;   // without the running one
 const logged = id => total(past().filter(s => s.p === id).map(s => s.sec)) + (S.timer?.p === id ? running() : 0);
 const running = () => S.timer ? Math.max(0, Math.floor((Date.now() - S.timer.start) / 1000)) : 0;
-const since = from => total(past().filter(s => s.day >= from).map(s => s.sec)) + (S.timer && key(new Date(S.timer.start)) >= from ? running() : 0);
+const since = (from, p) => total(past().filter(s => s.day >= from && (!p || s.p === p)).map(s => s.sec)) + (S.timer && (!p || S.timer.p === p) && key(new Date(S.timer.start)) >= from ? running() : 0);
 
 /* ---------- Saving: one write at a time per document ---------- */
 const lines = new Map();
@@ -77,21 +79,35 @@ async function toggle() {
   const t = S.timer;
   try {
     if (!t) {
-      S.timer = { p: S.id, start: Date.now() };
+      S.timer = { p: target(), start: Date.now() };
       paint();
       await put('timer/now', () => ({ p: S.timer.p, start: S.timer.start }));
     } else {
       const sec = running(), s = { id: `s${t.start}`, p: t.p, day: key(new Date(t.start)), start: t.start, sec, by: 'timer' };
       if (sec >= 60) await hours(s);
       await drop('timer/now');
-      S.timer = null;
+      S.timer = null; S.free = t.p === FREE;
       if (sec >= 60) S.sessions = [...S.sessions.filter(x => x.id !== s.id), s];
       if (sec < 60) toast('Under a minute, so it isn’t saved.');
-      else if (sec > 4 * 3600) toast(`${span(sec)} saved for ${t.p}. Is that right?`, 'Change it', openHours);
-      else toast(`${span(sec)} saved for ${t.p}.`);
+      else if (sec > 4 * 3600) toast(`${span(sec)} saved ${t.p === FREE ? 'without a project' : `for ${t.p}`}. Is that right?`, 'Change it', openHours);
+      else toast(`${span(sec)} saved ${t.p === FREE ? 'without a project' : `for ${t.p}`}.`);
     }
   } catch (e) { S.timer = t; notSaved(e); }
   busy = false;
+  paint();
+}
+/* The choice next to the time. While the timer runs, it moves the running session. */
+async function choose(p) {
+  if (!S.ready || busy || p === target()) return;
+  const t = S.timer, free = S.free;
+  S.free = p === FREE;
+  if (t) {
+    busy = true;
+    S.timer = { p, start: t.start };
+    paint();
+    try { await put('timer/now', () => ({ p, start: t.start })); } catch (e) { S.timer = t; S.free = free; notSaved(e); }
+    busy = false;
+  }
   paint();
 }
 function clock() {
@@ -100,9 +116,12 @@ function clock() {
   set('#cap', S.off || (S.ready ? `of ${D.goal} h this week` : 'Loading your hours…'));
   $('#clock').setAttribute('aria-label', `${S.off ? `${S.off}. ` : ''}${span(week)} of ${D.goal} hours this week. Open your hours`);
   $('#now').hidden = !t;
-  if (t) { $('#now').href = `#today/${t.p}`; set('#now-p', t.p); set('#now-t', now); }
+  if (t) { $('#now').href = t.p === FREE ? '#today' : `#today/${t.p}`; set('#now-p', name(t.p)); set('#now-t', now); }
   $('#play').disabled = !S.ready;
-  $('#play').setAttribute('aria-label', t ? `Pause, ${t.p}, ${now}` : `Start the timer for ${S.id}`);
+  $('#play').setAttribute('aria-label', t ? `Pause, ${name(t.p)}, ${now}` : S.free ? 'Start the timer without a project' : `Start the timer for ${S.id}`);
+  const own = t && t.p !== FREE ? t.p : S.id;
+  set('#for-p', own);
+  for (const [sel, p] of [['#for-p', own], ['#for-free', FREE]]) { $(sel).disabled = !S.ready; $(sel).setAttribute('aria-pressed', target() === p); }
   $('#play path').setAttribute('d', t ? 'M6 4h4.200v16H6zM13.800 4H18v16h-4.200z' : 'M7.500 3.800v16.400L21 12z');
   seat();
 }
@@ -162,7 +181,7 @@ function weeks() {
 }
 function openHours() { $('#edit').open = true; location.hash = '#hours'; }
 function form() {
-  $('#a-p').innerHTML = D.projects.map(p => `<option${p.id === S.id ? ' selected' : ''}>${esc(p.id)}</option>`).join('');
+  $('#a-p').innerHTML = `<option value="${FREE}"${S.free ? ' selected' : ''}>${name(FREE)}</option>` + D.projects.map(p => `<option${p.id === S.id && !S.free ? ' selected' : ''}>${esc(p.id)}</option>`).join('');
   $('#a-d').value = $('#a-d').max = key();
   $('#a-m').value = '';
   entries();
@@ -170,8 +189,8 @@ function form() {
 function entries() {
   const list = [...S.sessions].sort((a, b) => b.day.localeCompare(a.day) || b.start - a.start).slice(0, 40), long = list.find(s => s.sec > 4 * 3600);
   $('#long').hidden = !long;
-  if (long) $('#long').textContent = `${long.p} on ${day(long.day)} has ${span(long.sec)} in one go. If the timer kept running, correct the minutes.`;
-  $('#log').innerHTML = list.map(s => `<li data-id="${esc(s.id)}"><span>${esc(s.p)}, ${esc(day(s.day))}</span><input id="m-${esc(s.id)}" type="number" inputmode="numeric" min="1" max="1440" value="${Math.max(1, Math.round(s.sec / 60))}" aria-label="Minutes for ${esc(s.p)} on ${esc(day(s.day))}"><span class="mut">min</span><button type="button" aria-label="Delete ${esc(s.p)} on ${esc(day(s.day))}">×</button></li>`).join('')
+  if (long) $('#long').textContent = `${name(long.p)} on ${day(long.day)} has ${span(long.sec)} in one go. If the timer kept running, correct the minutes.`;
+  $('#log').innerHTML = list.map(s => `<li data-id="${esc(s.id)}"><span>${esc(name(s.p))}, ${esc(day(s.day))}</span><input id="m-${esc(s.id)}" type="number" inputmode="numeric" min="1" max="1440" value="${Math.max(1, Math.round(s.sec / 60))}" aria-label="Minutes for ${esc(name(s.p))} on ${esc(day(s.day))}"><span class="mut">min</span><button type="button" aria-label="Delete ${esc(name(s.p))} on ${esc(day(s.day))}">×</button></li>`).join('')
     || '<li class="mut">No hours yet. Start the timer or add time above.</li>';
 }
 function setSessions(list) { S.sessions = list; paint(); entries(); }
@@ -195,10 +214,11 @@ function forecast() {
   if (!S.ready) return 'It needs your saved hours.';
   if (known.length < 2) return `No forecast yet. It needs the logged hours of two finished projects${known.length ? '. One is done' : ', so B01 and B02 will do'}.`;
   const factor = total(known.map(p => logged(p.id) / 3600)) / total(known.map(p => p.h)), today = key();
-  const first = S.sessions.map(s => s.day).sort()[0], from = plus(today, -41) > first ? plus(today, -41) : first;
-  const pace = since(from) / 3600 / Math.max(1, (gap(from, today) + 1) / 7);
+  const mine = S.sessions.filter(s => s.p !== FREE);   // time without a project doesn't bring the portfolio closer
+  const first = mine.map(s => s.day).sort()[0], from = plus(today, -41) > first ? plus(today, -41) : first;
+  const pace = (since(from) - since(from, FREE)) / 3600 / Math.max(1, (gap(from, today) + 1) / 7);
   const left = to => total(D.projects.filter(p => p.ph > 0 && p.ph <= to && !finished(p)).map(p => p.h * factor * (1 - share(p))));
-  if (pace < .5) return 'No forecast: you logged almost no hours in the last six weeks.';
+  if (pace < .5) return 'No forecast: you logged almost no project hours in the last six weeks.';
   const ready = plus(today, Math.ceil(left(3) / pace * 7)), goal = '2027-12-31', month = k => noon(k).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
   const late = ready > goal, need = left(3) / Math.max(1, gap(today, goal) / 7);
   return `At ${pace.toFixed(1)} h a week, the portfolio is ready in ${month(ready)}. ${late ? `The goal is December 2027, which needs ${need.toFixed(1)} h a week.` : 'That is in time for December 2027.'} You need ${factor.toFixed(1)} times the planned hours.`;
@@ -573,7 +593,7 @@ async function hint() {
 
 /* ---------- Coming back: within half an hour everything is as it was left, also the page and typed text ---------- */
 const left = () => ({
-  at: Date.now(), hash: location.hash.split('/').slice(0, 3).join('/'), id: S.id,   // without the section: claude.ai itself restores the scroll position
+  at: Date.now(), hash: location.hash.split('/').slice(0, 3).join('/'), id: S.id, free: S.free,   // without the section: claude.ai itself restores the scroll position
   R: R && { ...R, busy: false, text: $('#answer')?.value ?? R.text }, H: { ...H, busy: false, text: $('#tried')?.value ?? H.text },
 });
 const keep = () => { try { localStorage.setItem('left', JSON.stringify(left())); } catch {} };
@@ -586,7 +606,7 @@ function route() {
   if (page === 'questions' && !R.busy && $('#answer')) R.text = $('#answer').value;
   if (page === 'today') H.text = $('#tried')?.value ?? H.text;
   page = PAGES.includes(name) ? name : 'today';
-  if (id && stop(id)) S.id = id;
+  if (id && stop(id)) { if (id !== S.id) S.free = false; S.id = id; }
   for (const m of document.querySelectorAll('main')) m.hidden = m.id !== `p-${page}`;
   for (const a of document.querySelectorAll('header a:not(#now)')) a.getAttribute('href') === `#${page}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   if (page === 'questions') { if (!R || !R.queue[R.i]) newRound(); review(); mistakes(); reader().catch(() => {}); }
@@ -637,6 +657,8 @@ async function connect() {
 /* ---------- Events ---------- */
 function bind() {
   $('#play').onclick = toggle;
+  $('#for-p').onclick = () => choose($('#for-p').textContent);
+  $('#for-free').onclick = () => choose(FREE);
   $('#all-weeks').onclick = () => { allWeeks = true; weeks(); };
   $('#a-go').onclick = () => {
     const min = Math.round(+$('#a-m').value), k = $('#a-d').value;
@@ -658,7 +680,7 @@ function bind() {
     if (!b) return;
     const id = b.closest('li').dataset.id, before = S.sessions, s = before.find(x => x.id === id);
     setSessions(before.filter(x => x.id !== id));
-    hours(s, true).then(() => toast(`${span(s.sec)} for ${s.p} deleted.`, 'Undo', () => { setSessions([...S.sessions.filter(x => x.id !== id), s]); hours(s).catch(notSaved); }), e => { setSessions(before); notSaved(e); });
+    hours(s, true).then(() => toast(`${span(s.sec)} ${s.p === FREE ? 'without a project' : `for ${s.p}`} deleted.`, 'Undo', () => { setSessions([...S.sessions.filter(x => x.id !== id), s]); hours(s).catch(notSaved); }), e => { setSessions(before); notSaved(e); });
   };
 
   document.addEventListener('click', e => {
@@ -708,6 +730,7 @@ async function start(old) {
   try { last = JSON.parse(localStorage.getItem('left')) ?? {}; } catch {}
   if (!old.at && Date.now() - last.at < 18e5) old = last;
   S.id = [old.id, last.id].find(id => id && stop(id)) ?? current().id;
+  S.free = Boolean(old.free);
   if (old.R?.queue?.every(question)) R = old.R;
   if (old.H) H = old.H;
   if (old.hash && !location.hash) try { history.replaceState(null, '', old.hash); } catch {}
