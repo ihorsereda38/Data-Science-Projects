@@ -1,5 +1,7 @@
 # 42. Retrieval-Augmented Generation (RAG) — LLM-Powered Question Answering over Documents
 
+> **Don't start this version.** It is the old text and will be replaced by a BCI project: a literature assistant for BCI papers ([BCI_ROADMAP.md](../BCI_ROADMAP.md)). Some links and datasets below are out of date.
+
 **Tier:** Expert (42/50) | **Estimated time:** 11 hours | **Prerequisites:** [32. Transformer NLP](../32_transformer-nlp-bert-fine-tuning/32_transformer-nlp-bert-fine-tuning.md), [11. Spatial Decomposition of EEG](../11_eeg-spatial-decomposition-pca-ica-tsne/11_eeg-spatial-decomposition-pca-ica-tsne.md)
 
 ## Objective
@@ -13,6 +15,8 @@ A moderately sized, coherent document corpus you can reason about — good optio
 
 ## Suggested tools
 An LLM API (or a locally-run open model), an embedding model (e.g., `sentence-transformers` or an API embedding endpoint), a vector store (`FAISS`, `Chroma`, or `Qdrant`), `LangChain` or `LlamaIndex` (optional, or build the pipeline manually for deeper understanding), `pandas`.
+
+**Cost:** an LLM API needs a key and usually costs money per request. A model on your own computer is free, but slow without a graphics card.
 
 ## Milestones
 1. **Naive baseline — no retrieval**: ask the LLM your target questions directly with no retrieved context, and document its answers, including any confident-sounding but wrong or fabricated answers (hallucinations) — this is your motivating floor.

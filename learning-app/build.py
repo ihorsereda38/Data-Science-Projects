@@ -143,9 +143,10 @@ def build():
         ready = bool(brief) and (kind != "R" or "BCI rewrite" in brief)
         if ready:
             head = re.search(r"^# \S+ (.+)$", brief, re.M).group(1).split(" — ", 1)
-            estimate = hours(re.search(r"\*\*Estimated time:\*\*\s*([^|\n]+)", brief).group(1))
+            time = re.search(r"\*\*Estimated time:\*\*\s*([^|\n]+)", brief).group(1)
+            full = kind == "S" and "shortened" not in time  # a brief whose header still shows the full version
             project.update(t=head[0], sub=head[1] if len(head) > 1 else "", ms=milestones(brief),
-                           h=round(estimate * (0.55 if kind == "S" else 1), 1))
+                           h=round(hours(time) * (0.55 if full else 1), 1))
             sources = {"task": folder / f"{folder.name}.md", "concepts": folder / "CONCEPTS.md",
                        "evaluation": folder / "evaluation.md"}
             for name, source in sources.items():

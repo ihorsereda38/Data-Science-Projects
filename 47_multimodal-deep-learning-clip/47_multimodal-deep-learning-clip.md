@@ -1,5 +1,7 @@
 # 47. Multi-Modal Deep Learning — Joint Text-Image Model (CLIP-Style Contrastive Learning)
 
+> **Don't start this version.** It is the old text and will be replaced by a BCI project: contrastive EEG–image alignment ([BCI_ROADMAP.md](../BCI_ROADMAP.md)). Some links and datasets below are out of date.
+
 **Tier:** Expert (47/50) | **Estimated time:** 12 hours | **Prerequisites:** [32. Transformer NLP](../32_transformer-nlp-bert-fine-tuning/32_transformer-nlp-bert-fine-tuning.md), [29. Transfer Learning for CV](../29_transfer-learning-cnn-fine-tuning/29_transfer-learning-cnn-fine-tuning.md), [41. Two-Tower Recommender](../41_large-scale-deep-recommender-two-tower/41_large-scale-deep-recommender-two-tower.md)
 
 ## Objective
@@ -13,6 +15,8 @@ The Flickr8k or Flickr30k dataset (images paired with human-written captions) is
 
 ## Suggested tools
 `PyTorch`, a pretrained image encoder (e.g., a ResNet or small ViT) and text encoder (e.g., a small pretrained transformer or trained-from-scratch embedding + transformer), `matplotlib`.
+
+**Graphics card (GPU):** you practically need one here. On a normal processor, training can take many hours or even days. If your computer has no NVIDIA card, use a free online notebook such as Google Colab.
 
 ## Milestones
 1. **Understand the contrastive objective**: before coding, write out in your own words what the CLIP contrastive loss (InfoNCE-style) optimizes — pulling matching image-text pairs together and pushing mismatched pairs apart in a shared embedding space — and why this differs from a standard supervised classification loss.

@@ -1,6 +1,6 @@
 # 48. Federated Learning — Privacy-Preserving Distributed Model Training
 
-**Tier:** Expert (48/50) | **Estimated time:** 11 hours | **Prerequisites:** [20. Neural Networks From Scratch](../20_neural-networks-mnist-digit-classification/20_neural-networks-mnist-digit-classification.md), [27. Big Data Processing](../27_big-data-spark-distributed-processing/27_big-data-spark-distributed-processing.md)
+**Tier:** Expert (48/50) | **Estimated time:** 11 hours | **Prerequisites:** [20. Neural Networks From Scratch](../20_neural-networks-mnist-digit-classification/20_neural-networks-mnist-digit-classification.md)
 
 ## Objective
 Simulate a federated learning system where a model is trained across multiple "clients" holding non-shareable local data (e.g., data on separate simulated hospitals or devices), using the FedAvg algorithm, and confront the specific challenges that don't exist in centralized training: non-IID data across clients, communication cost, and privacy-utility trade-offs from differential privacy.

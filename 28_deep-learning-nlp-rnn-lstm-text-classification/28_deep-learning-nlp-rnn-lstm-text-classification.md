@@ -1,5 +1,7 @@
 # 28. Deep Learning for NLP — Text Classification with RNN/LSTM & Word Embeddings
 
+> **Don't start this version.** It is the old text and will be replaced by a BCI project: sequence models for neural decoding ([BCI_ROADMAP.md](../BCI_ROADMAP.md)). Some links and datasets below are out of date.
+
 **Tier:** Advanced (28/50) | **Estimated time:** 9 hours | **Prerequisites:** [19. NLP Fundamentals](../19_nlp-sentiment-analysis-movie-reviews/19_nlp-sentiment-analysis-movie-reviews.md), [20. Neural Networks From Scratch](../20_neural-networks-mnist-digit-classification/20_neural-networks-mnist-digit-classification.md)
 
 ## Objective
@@ -13,6 +15,8 @@ The same IMDB Movie Reviews dataset from [Project 19](../19_nlp-sentiment-analys
 
 ## Suggested tools
 `PyTorch` or `TensorFlow/Keras`, `torchtext` or Keras `Tokenizer`/`TextVectorization`, pretrained embeddings (GloVe or Word2Vec, downloadable), `matplotlib`.
+
+**Graphics card (GPU):** not required, but training is much faster with one. If your computer has no NVIDIA card, use a free online notebook such as Google Colab.
 
 ## Milestones
 1. **Tokenize and build a vocabulary**: build a word-level vocabulary with a fixed size (e.g., top 20,000 words), convert reviews to padded integer sequences, and decide (with justification) a max sequence length based on the review-length distribution.

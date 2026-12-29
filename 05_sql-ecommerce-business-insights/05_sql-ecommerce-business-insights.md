@@ -58,6 +58,8 @@ SQLite or PostgreSQL, `sqlite3`/`psycopg2` or a GUI client (DBeaver/pgAdmin), op
 ## Common pitfalls
 - Using `SELECT *` and pulling everything into pandas to "finish the analysis in Python" — the whole point of this project is doing the analytical logic in SQL.
 - Getting join multiplication wrong (e.g., joining orders to order_items and then summing at the order level, double-counting revenue).
+- Counting customers without checking the keys first. The Olist data has more than one customer number: find out what each one stands for before you use it.
+- Taking an almost empty cohort table for a bug. In the Olist data only about 3 % of customers buy twice, so most retention values are close to zero. Check your query, then explain what this means for the business.
 - Confusing `WHERE` and `HAVING` when filtering on aggregated values.
 - Building a cohort table that silently excludes customers with only one order (they are the most important part of the retention story).
 

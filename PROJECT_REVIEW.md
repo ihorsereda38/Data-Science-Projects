@@ -1,6 +1,10 @@
 # Project review: problems in the projects and the plan
 
-*Written 2026-12-28. This is only the list. Nothing has been fixed yet.*
+*Written 2026-12-28. The text below describes the state on that day.*
+
+> **Update 2026-12-29:** points 1, 3, 4, 8, 9 and 10 and the briefs in section 3 are fixed. In point 2, the B01 document is fixed.
+>
+> **Still open:** the concept documents for B02 and 07–13 (point 2), your decisions about the plan (points 5–7), the grading rules, README and roadmap (section 4), your notebooks (section 5) and the repository (section 6). The eight old briefs that I still have to rewrite now say so at the top.
 
 ## 1. Short answer
 
@@ -117,7 +121,8 @@ Each of these briefs needs one line about it, with a free alternative such as Go
 | 05 | The brief doesn't warn you to check which customer number really stands for a person. Only about 3 % of the customers buy twice, so the cohort table comes out almost empty. |
 | 08 | The test set is used in milestones 1 and 5 and for every row of the final table, so it's no longer untouched at the end. |
 | 10 | No word about rows without a customer number or about cancelled orders, although both change the result. |
-| B01, B02 | They only speak of 50 Hz mains noise. The EEG data was recorded in the USA, so look up the mains frequency there before you filter. |
+| B01, B02 | B01 only speaks of 50 Hz mains noise, and B02 doesn't mention the topic. The EEG data was recorded in the USA, so look up the mains frequency there before you filter. |
+| 09 | Milestone 8 asks for a learning curve, but EEGMMIDB has too few trials for it. *(Found on 29 December.)* |
 | B02, 15 | At least one subject was recorded with a different sampling rate. I'm not saying which one, because finding it is part of 15. |
 | B05 | Two numbers don't match the MOABB library: `Nakanishi2015` has 9 subjects there (brief: 10) and `Wang2016` has 34 (brief: 35). |
 | B06 | Milestone 1 mixes up interpolation and extrapolation. |

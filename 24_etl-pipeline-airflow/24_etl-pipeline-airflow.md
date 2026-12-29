@@ -9,14 +9,14 @@ Turn a manual, notebook-based data workflow into a scheduled, monitored, automat
 Data science value is worthless if the underlying data pipeline breaks silently. Data engineering fundamentals — orchestration, idempotency, monitoring, and failure handling — are frequently what separates a data scientist who ships one-off analyses from one who builds systems the business can actually depend on. This project is your first taste of the "MLOps-adjacent" engineering discipline that becomes central later in this curriculum.
 
 ## The dataset
-Reuse the retail/e-commerce data sources from earlier projects (e.g., the Online Retail or Olist datasets), simulating them as if they arrived in daily batches (split your static dataset into date-partitioned chunks to emulate incremental daily loads), or combine a static "dimension" dataset with your web scraper from [Project 15](../15_neural-dataset-construction-bids/15_neural-dataset-construction-bids.md) as a simulated daily "fact" feed.
+Reuse the retail/e-commerce data sources from earlier projects (e.g., the Online Retail or Olist datasets), simulating them as if they arrived in daily batches (split your static dataset into date-partitioned chunks to emulate incremental daily loads), or combine a static "dimension" dataset with the metadata API you used in [Project 15](../15_neural-dataset-construction-bids/15_neural-dataset-construction-bids.md) as a daily "fact" feed.
 
 ## Suggested tools
 `Apache Airflow` (running locally via Docker or `pip install apache-airflow`), `pandas`, `SQLite`/`PostgreSQL` as the destination store, `great_expectations` or simple custom assertions for data quality checks.
 
 ## Milestones
 1. **Design the pipeline on paper first**: sketch the DAG (directed acyclic graph) of tasks — extract, validate, transform, load, notify — before writing any Airflow code, and identify each task's inputs/outputs.
-2. **Extract task**: implement an extraction task that pulls the day's data partition (from a file drop, API, or your scraper) into a raw/staging location.
+2. **Extract task**: implement an extraction task that pulls the day's data partition (from a file drop or an API) into a raw/staging location.
 3. **Data quality gate**: implement a validation task that checks schema, null rates, and row-count sanity bounds on the extracted data, and fails the pipeline (rather than silently continuing) if checks don't pass.
 4. **Transform task**: implement the cleaning/transformation logic (reusing your Project 03 cleaning discipline) as a distinct task, separate from extraction and loading.
 5. **Load task**: load the transformed data into a destination table, using an idempotent upsert pattern (running the pipeline twice for the same day should not duplicate data).

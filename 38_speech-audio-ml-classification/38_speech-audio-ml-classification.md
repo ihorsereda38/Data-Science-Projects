@@ -9,10 +9,12 @@ Work with audio as a data modality for the first time: convert raw waveforms int
 Audio combines the sequential nature of time series with the pattern-recognition demands of images, once converted into a spectrogram representation, and voice interfaces, audio monitoring, and podcast/call transcription are all growing application areas. This project covers the signal processing groundwork (sampling rate, Fourier transforms, spectrograms) that most data scientists have never touched but that is essential for working with audio credibly.
 
 ## The dataset
-The "Speech Commands" dataset (Google, ~65,000 one-second spoken keyword clips across 35 words) for the classification portion, and a small subset of `LibriSpeech` or `Common Voice` for the speech recognition fine-tuning portion.
+The "Speech Commands" dataset (Google, version 2: ~106,000 one-second spoken keyword clips across 35 words; the older version 1 has ~65,000 clips and 30 words) for the classification portion, and a small subset of `LibriSpeech` or `Common Voice` for the speech recognition fine-tuning portion.
 
 ## Suggested tools
 `librosa` (audio loading and feature extraction), `torchaudio` or `tensorflow_io`, `Hugging Face transformers` (for a pretrained Wav2Vec2/Whisper model), `matplotlib`.
+
+**Graphics card (GPU):** you practically need one here. On a normal processor, training can take many hours or even days. If your computer has no NVIDIA card, use a free online notebook such as Google Colab.
 
 ## Milestones
 1. **Understand the raw waveform**: load a few audio clips, plot their raw waveforms, and inspect basic properties (sampling rate, duration, amplitude range) — listen to a few clips if possible to connect the numbers to what you're hearing.

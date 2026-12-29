@@ -14,6 +14,8 @@ For classification: reuse the IMDB dataset (for direct comparison against Projec
 ## Suggested tools
 `Hugging Face transformers`, `datasets`, `tokenizers`, `PyTorch`, `evaluate` (Hugging Face's metrics library), `matplotlib`.
 
+**Graphics card (GPU):** you practically need one here. On a normal processor, training can take many hours or even days. If your computer has no NVIDIA card, use a free online notebook such as Google Colab.
+
 ## Milestones
 1. **Understand subword tokenization**: tokenize several sentences (including rare/misspelled words) with BERT's WordPiece tokenizer, and observe how out-of-vocabulary words get split into subword pieces — contrast this with the whole-word vocabulary approach from Project 28.
 2. **Attention intuition**: read about (and optionally visualize with a tool like BertViz) self-attention weights for a sample sentence, connecting the abstract "attention" concept to a concrete pattern (e.g., a pronoun attending to its antecedent).
@@ -57,7 +59,7 @@ For classification: reuse the IMDB dataset (for direct comparison against Projec
 - [ ] Full fine-tuning is compared against frozen-base feature extraction on accuracy, speed, and memory
 
 ## Common pitfalls
-- Misaligning NER labels with subword tokens (e.g., assigning a word-level label to only the first subword and leaving the rest unlabeled/mislabeled), silently corrupting training data.
+- Misaligning NER labels with subword tokens, silently corrupting training data. Two rules are valid: label only the first subword and let the loss ignore the rest, or label every subword. The mistake is to shift the labels, or to use one rule in training and another in the evaluation.
 - Evaluating NER with plain token accuracy, which looks deceptively high because the vast majority of tokens are the non-entity "O" label.
 - Using a learning rate suited for training from scratch (e.g., 1e-3) on a pretrained transformer, which will destroy the pretrained weights almost immediately — transformer fine-tuning typically needs learning rates in the 1e-5 to 5e-5 range.
 - Fine-tuning for too many epochs on a small dataset, causing the model to memorize training data and its validation performance to visibly degrade after an early peak.

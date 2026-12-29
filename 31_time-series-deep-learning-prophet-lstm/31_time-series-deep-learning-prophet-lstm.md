@@ -22,7 +22,7 @@ A dataset with multiple seasonalities and known events — energy/electricity de
 5. **LSTM forecaster**: build and train an LSTM-based sequence-to-sequence (or sequence-to-vector) forecaster on the windowed data, using proper scaling fit only on the training period.
 6. **Multi-horizon evaluation**: evaluate both Prophet and the LSTM at multiple forecast horizons (e.g., 1-step, 7-step, 30-step ahead) since error typically grows with horizon — report accuracy metrics per horizon, not just a single aggregate number.
 7. **Uncertainty quantification**: compare Prophet's native uncertainty intervals against a simple approach for the LSTM (e.g., Monte Carlo dropout or quantile loss for prediction intervals), and evaluate interval calibration (do ~90% of true values fall inside the 90% interval?).
-8. **Final model selection**: build a comparison table (Prophet vs. LSTM vs. your best SARIMA model from Project 14) across all evaluated horizons, and recommend a model with justification tied to accuracy, interpretability, and implementation complexity trade-offs.
+8. **Final model selection**: build a comparison table (Prophet vs. LSTM vs. a SARIMA model that you fit on this dataset, with the workflow from Project 14) across all evaluated horizons, and recommend a model with justification tied to accuracy, interpretability, and implementation complexity trade-offs.
 
 ## Deliverables
 - A multi-granularity seasonality diagnosis (plots at hourly/daily/weekly/yearly views).

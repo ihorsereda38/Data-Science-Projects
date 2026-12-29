@@ -1,5 +1,7 @@
 # 22. Recommender Systems — Collaborative Filtering Movie Recommender
 
+> **Dropped.** This project is no longer part of the plan ([BCI_ROADMAP.md](../BCI_ROADMAP.md)). You don't need to do it.
+
 **Tier:** Intermediate (22/50) | **Estimated time:** 8 hours | **Prerequisites:** [10. K-Means Clustering](../10_kmeans-clustering-customer-segmentation/10_kmeans-clustering-customer-segmentation.md), [11. Spatial Decomposition of EEG](../11_eeg-spatial-decomposition-pca-ica-tsne/11_eeg-spatial-decomposition-pca-ica-tsne.md)
 
 ## Objective

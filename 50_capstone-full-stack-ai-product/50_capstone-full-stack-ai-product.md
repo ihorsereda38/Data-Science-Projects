@@ -1,5 +1,7 @@
 # 50. Capstone — Full-Stack AI Product: From Raw Data to Deployed, Monitored, A/B-Tested Product
 
+> **Don't start this version.** It is the old text and will be replaced by a BCI project: the BCI capstone ([BCI_ROADMAP.md](../BCI_ROADMAP.md)). Some links and datasets below are out of date.
+
 **Tier:** Expert / Capstone (50/50) | **Estimated time:** 20+ hours (multi-week) | **Prerequisites:** This project deliberately draws on nearly everything in the curriculum — most directly [16](../16_eeg-bci-monitoring-dashboard/16_eeg-bci-monitoring-dashboard.md), [24](../24_etl-pipeline-airflow/24_etl-pipeline-airflow.md), [39](../39_mlops-foundations-cicd-deployment/39_mlops-foundations-cicd-deployment.md), [13](../13_hypothesis-testing-ab-and-neural-data/13_hypothesis-testing-ab-and-neural-data.md), [26](../26_causal-inference-propensity-score-matching/26_causal-inference-propensity-score-matching.md), [49](../49_end-to-end-mlops-platform/49_end-to-end-mlops-platform.md).
 
 ## Objective

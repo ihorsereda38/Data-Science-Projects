@@ -14,6 +14,8 @@ MNIST or Fashion-MNIST for the simple fully-connected GAN (fast to train, easy t
 ## Suggested tools
 `PyTorch` or `TensorFlow/Keras`, `matplotlib`, `torchvision.utils.make_grid` (for visualizing generated image grids over training).
 
+**Graphics card (GPU):** you practically need one here. On a normal processor, training can take many hours or even days. If your computer has no NVIDIA card, use a free online notebook such as Google Colab.
+
 ## Milestones
 1. **Understand the adversarial game**: before coding, write out in your own words what the generator and discriminator are each trying to optimize, and why their losses moving in "opposite directions" doesn't mean one loss going down is progress (unlike supervised learning).
 2. **Build a simple GAN**: implement a fully-connected generator (noise vector → flattened image) and discriminator (flattened image → real/fake probability) on MNIST, and train them in the standard alternating fashion.

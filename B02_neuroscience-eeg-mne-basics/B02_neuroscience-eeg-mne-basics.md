@@ -9,7 +9,7 @@ Learn the neuroscience a BCI engineer needs, starting from zero: where brain sig
 Without neuroscience you can build a decoder that scores well and is completely wrong: one that decodes eye movements, muscle tension or the rhythm of the experiment instead of brain activity. A PhD interviewer will also ask *why* a feature should work, not only *that* it works. The goal here is not to become a neuroscientist. It is to know enough to (a) choose features that are physiologically plausible, (b) recognize artifacts, and (c) read BCI papers without getting lost. MNE-Python is the standard open-source tool for EEG/MEG in research, so fluency in it pays off in every later BCI project.
 
 ## The dataset
-1. **PhysioNet EEG Motor Movement/Imagery Dataset (EEGMMIDB)**: 109 subjects, 64 channels, 160 Hz, via `mne.datasets.eegbci`. Run types: 1 = rest eyes open, 2 = rest eyes closed, **4, 8, 12 = motor imagery left vs. right fist**, 3, 7, 11 = actual movement left vs. right fist (other runs: both fists vs. feet). Annotations `T0` = rest, `T1`/`T2` = the two task classes (their meaning depends on the run). Read the dataset description on PhysioNet before starting.
+1. **PhysioNet EEG Motor Movement/Imagery Dataset (EEGMMIDB)**: 109 subjects, 64 channels, 160 Hz, via `mne.datasets.eegbci`. Run types: 1 = rest eyes open, 2 = rest eyes closed, **4, 8, 12 = motor imagery left vs. right fist**, 3, 7, 11 = actual movement left vs. right fist (other runs: both fists vs. feet). Annotations `T0` = rest, `T1`/`T2` = the two task classes (their meaning depends on the run). Read the dataset description on PhysioNet before starting. The data was recorded in the USA: look up the mains frequency there before you choose filters. And check the sampling rate of every subject you use, because not all files are the same.
 2. **MNE "sample" dataset** (`mne.datasets.sample`): one subject, simultaneous MEG + 60-channel EEG, auditory and visual stimuli. Used here for event-related potentials.
 
 ## Suggested tools
@@ -29,7 +29,7 @@ Without neuroscience you can build a decoder that scores well and is completely 
 7. **Epochs with a rejection log**: epoch around each cue (e.g. −1 s to 4 s), apply a baseline only where it makes sense, and reject bad epochs with a peak-to-peak threshold. Report a table: epochs per class before and after rejection, and which channels caused rejections. This is the project 03 lesson applied to EEG.
 8. **ERD/ERS in time–frequency**: compute time–frequency representations (Morlet wavelets) at C3, Cz and C4, expressed as percent change from a pre-cue baseline. For left- vs. right-hand imagery, show the mu (8–12 Hz) and beta (13–30 Hz) desynchronization and whether it is stronger over the **contralateral** hemisphere. Add topographic maps of mu-band power change. Then repeat for 5 subjects. How many show the textbook pattern? Read about "BCI inefficiency" and relate it to what you see.
 9. **Event-related potentials**: with the MNE sample dataset, compute auditory and visual evoked responses from the EEG channels, plot them with `plot_joint`, identify the N1/P2 (auditory) and P1/N1 (visual) peaks with latencies, and compare them with the literature. Show how averaging over more trials improves the signal-to-noise ratio (plot SNR vs. number of trials and relate it to the √N law).
-10. **Feature table for later projects**: for every clean motor-imagery epoch of **10 subjects**, compute log band power (mu and beta) in a task window (e.g. 0.5–2.5 s after the cue) at C3, Cz, C4 and at least 6 more sensorimotor channels. Save a tidy table: `subject, run, epoch_id, label, <features...>`. Keep the `run` column: project 09 needs it.
+10. **Feature table for later projects**: for every clean motor-imagery epoch of **10 subjects**, compute log band power (mu and beta) in a task window (e.g. 0.5–2.5 s after the cue) at C3, Cz, C4 and at least 6 more sensorimotor channels. Save a tidy table: `subject, run, epoch_id, label, <features...>`. Keep the `run` column: project 09 needs it. Also save the clean epochs of each subject with all channels (`Epochs.save`, one `-epo.fif` file per subject), filtered no narrower than 4–40 Hz. The bridges in projects 07, 08 and 12 need the signals. These files are large, so keep them out of git.
 
 ## Deliverables
 - **Neuro primer** (markdown or PDF, 3–5 pages, your own words and diagrams): milestones 1–3, including the recording-landscape table.
@@ -38,7 +38,7 @@ Without neuroscience you can build a decoder that scores well and is completely 
 - An epoch rejection table per subject and class.
 - ERD/ERS time–frequency figures and topomaps for subject 1, plus a 5-subject summary figure.
 - ERP figures with labeled peaks and an SNR-vs.-trials plot.
-- `features_mi.csv`: the tidy feature table for 10 subjects.
+- `features_mi.csv`: the tidy feature table for 10 subjects, plus their saved clean epochs (on your computer, not in git).
 
 ## Skills & concepts covered
 - Physiological origin of EEG; volume conduction; artifacts

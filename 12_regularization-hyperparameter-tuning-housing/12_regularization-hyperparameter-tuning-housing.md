@@ -1,6 +1,6 @@
 # 12. Regularization & Hyperparameter Tuning — Ridge/Lasso Regression on Housing Data
 
-**Tier:** Novice (12/50) | **Estimated time:** 6–7 hours | **Prerequisites:** [04. Linear Regression](../04_linear-regression-house-prices/04_linear-regression-house-prices.md), [07. Feature Engineering](../07_feature-engineering-loan-approval/07_feature-engineering-loan-approval.md)
+**Tier:** Novice (12/50) | **Estimated time:** 8–9 hours (6–7 h project + 2 h BCI bridge) | **Prerequisites:** [04. Linear Regression](../04_linear-regression-house-prices/04_linear-regression-house-prices.md), [07. Feature Engineering](../07_feature-engineering-loan-approval/07_feature-engineering-loan-approval.md)
 
 ## Objective
 Return to the house price prediction problem from Project 04, but this time deliberately create a high-dimensional, overfitting-prone feature set (via polynomial features and many categoricals), and use Ridge, Lasso, and Elastic Net regression to control it — building deep intuition for what regularization actually does, geometrically and practically.
@@ -45,6 +45,7 @@ Reuse the Ames Housing dataset from [Project 04](../04_linear-regression-house-p
 - Elastic Net and hyperparameter selection: 1.5 hr
 - Feature selection interpretation and final comparison: 1.5 hr
 - Write-up: 0.5 hr
+- BCI bridge: 2 hr
 
 ## Evaluation checklist
 - [ ] Overfitting is explicitly demonstrated with a clear train/test performance gap before any regularization is applied
@@ -60,10 +61,10 @@ Reuse the Ames Housing dataset from [Project 04](../04_linear-regression-house-p
 - Interpreting Ridge/Lasso coefficients the same way as unregularized OLS coefficients (their scale and interpretation shift because they're intentionally biased estimators).
 
 ## BCI bridge (≈ 2 h, after the main project): shrinkage in the n ≪ p regime
-EEG decoders usually have more features than trials: e.g. 64 channels × 9 frequency bands = 576 features, but only ~45 trials per class.
+EEG decoders usually have more features than trials: e.g. 64 channels × 9 frequency bands = 576 features, but only 45 trials for one EEGMMIDB subject (about 22 per class).
 1. Build such a feature matrix for one EEGMMIDB subject (log band power, 64 channels, 9 bands of 4 Hz between 4 and 40 Hz).
 2. Compare under run-grouped CV: plain LDA, **shrinkage LDA** (`LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto")`, which uses the Ledoit-Wolf estimator), L2 logistic regression and L1 logistic regression.
-3. Plot accuracy vs. number of training trials per class (10 → all) for each. Where does regularization matter most?
+3. For this step, switch to one session of one BNCI2014_001 subject (as in project 09), because EEGMMIDB has too few trials for a curve: left vs. right hand, 72 trials per class in 6 runs, 22 EEG channels × 9 bands = 198 features. Plot accuracy vs. number of training trials per class (10 → 60, still run-grouped) for each. Where does regularization matter most?
 4. **The math behind it**: plot the eigenvalue spectrum of the sample covariance vs. the Ledoit-Wolf covariance of the training features. Explain why the smallest sample eigenvalues are underestimated (and the largest overestimated) when n is close to p, and why that hurts LDA, which inverts the covariance.
 5. Which channels/bands survive in the L1 model? Compare with the sensorimotor theory from B02.
 

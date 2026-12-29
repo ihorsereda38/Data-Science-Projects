@@ -1,5 +1,7 @@
 # 29. Transfer Learning for Computer Vision — Fine-Tuning a Pretrained CNN
 
+> **Don't start this version.** It is the old text and will be replaced by a BCI project: cross-subject transfer ([BCI_ROADMAP.md](../BCI_ROADMAP.md)). Some links and datasets below are out of date.
+
 **Tier:** Advanced (29/50) | **Estimated time:** 9 hours | **Prerequisites:** [21. Convolutional Neural Networks](../21_cnn-image-classification-cifar10/21_cnn-image-classification-cifar10.md)
 
 ## Objective
@@ -13,6 +15,8 @@ A small, real-world image classification dataset with limited samples per class 
 
 ## Suggested tools
 `PyTorch` (`torchvision.models`) or `TensorFlow/Keras` (`tf.keras.applications`), pretrained ImageNet weights, `matplotlib`.
+
+**Graphics card (GPU):** not required, but training is much faster with one. If your computer has no NVIDIA card, use a free online notebook such as Google Colab.
 
 ## Milestones
 1. **From-scratch baseline (deliberately weak)**: train a CNN of similar depth to Project 21 from random initialization on your limited dataset, and observe how poorly it performs given the small data size — this is your motivating floor.

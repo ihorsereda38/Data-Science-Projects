@@ -1,6 +1,6 @@
 # 49. End-to-End MLOps Platform — Feature Store, Model Registry, Drift Detection & Auto-Retraining
 
-**Tier:** Expert (49/50) | **Estimated time:** 13 hours | **Prerequisites:** [24. ETL Pipeline Engineering](../24_etl-pipeline-airflow/24_etl-pipeline-airflow.md), [39. MLOps Foundations](../39_mlops-foundations-cicd-deployment/39_mlops-foundations-cicd-deployment.md), [45. Real-Time Streaming ML](../45_real-time-streaming-ml-kafka-spark/45_real-time-streaming-ml-kafka-spark.md)
+**Tier:** Expert (49/50) | **Estimated time:** 14 hours | **Prerequisites:** [24. ETL Pipeline Engineering](../24_etl-pipeline-airflow/24_etl-pipeline-airflow.md), [39. MLOps Foundations](../39_mlops-foundations-cicd-deployment/39_mlops-foundations-cicd-deployment.md), [45. Real-Time Streaming ML](../45_real-time-streaming-ml-kafka-spark/45_real-time-streaming-ml-kafka-spark.md)
 
 ## Objective
 Integrate everything from Projects 24, 39, and 45 into a single, cohesive, closed-loop ML platform: a feature store serving consistent features to both training and serving, automated drift detection monitoring a live model, and an automated retraining trigger — the full lifecycle a production ML system needs to stay accurate without constant manual intervention.
@@ -9,7 +9,7 @@ Integrate everything from Projects 24, 39, and 45 into a single, cohesive, close
 Individual MLOps components (a pipeline, a model registry, a monitoring dashboard) are necessary but not sufficient — the real engineering challenge is wiring them into a coherent, self-sustaining loop where degrading performance automatically triggers investigation and remediation. This is the capstone of the MLOps thread running through this curriculum, and it's the difference between a company having "some ML infrastructure" and having an actual ML platform.
 
 ## The dataset
-Reuse the churn or fraud detection model and data from earlier projects (e.g., [Project 06](../06_logistic-regression-customer-churn/06_logistic-regression-customer-churn.md) or [Project 18](../18_rare-event-detection-p300-speller/18_rare-event-detection-p300-speller.md)), simulating a live production environment by replaying held-out data over "time" with a deliberately engineered distribution shift partway through, similar to Project 45's drift simulation but now embedded in a full platform.
+Reuse a model and its data from earlier projects (e.g., [Project 06](../06_logistic-regression-customer-churn/06_logistic-regression-customer-churn.md), the churn model, or [Project 18](../18_rare-event-detection-p300-speller/18_rare-event-detection-p300-speller.md), the P300 decoder), simulating a live production environment by replaying held-out data over "time" with a deliberately engineered distribution shift partway through, similar to Project 45's drift simulation but now embedded in a full platform.
 
 ## Suggested tools
 `Feast` (open-source feature store) or a simplified custom feature store built on a database, `MLflow` (registry, reused from Project 39), `Airflow` (orchestration, reused from Project 24), `Evidently AI` or a custom statistical drift detector, `FastAPI` (serving, reused from Project 39).

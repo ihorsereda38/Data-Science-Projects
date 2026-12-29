@@ -9,7 +9,7 @@ Build a steady-state visually evoked potential (SSVEP) BCI decoder. When a perso
 SSVEP BCIs are the fastest non-invasive BCIs in the literature, used for spellers with dozens of targets. They are also a perfect contrast to motor imagery: an *evoked*, stimulus-locked signal with high SNR, decodable with little or no training. CCA, the core method, is another generalized eigenvalue problem (like CSP), now between EEG and a set of reference signals. Knowing when a training-free method is enough, and when trained methods win, is a practical design skill.
 
 ## The dataset
-An SSVEP dataset from MOABB, e.g. `Nakanishi2015` (12 targets, 8 occipital channels, 10 subjects) or the 40-target Tsinghua benchmark (`Wang2016`, 35 subjects, 64 channels). Check the MOABB docs for current names and sizes. Start with the smaller one.
+An SSVEP dataset from MOABB, e.g. `Nakanishi2015` (12 targets, 8 occipital channels, 9 subjects in MOABB) or the 40-target Tsinghua benchmark (`Wang2016`, 34 subjects in MOABB, 64 channels). Check the MOABB docs for current names and sizes. Start with the smaller one.
 
 *Note: you only analyze recordings. Do not build or look at flickering stimuli yourself without reading about photosensitive epilepsy risks first.*
 

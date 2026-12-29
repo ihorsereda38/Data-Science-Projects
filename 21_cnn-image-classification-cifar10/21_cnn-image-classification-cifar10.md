@@ -14,6 +14,8 @@ CIFAR-10 (60,000 32×32 color images across 10 classes) — built into PyTorch/`
 ## Suggested tools
 `PyTorch` or `TensorFlow/Keras`, `torchvision.transforms` (or `tf.keras` image augmentation layers), `matplotlib`.
 
+**Graphics card (GPU):** not required, but training is much faster with one. If your computer has no NVIDIA card, use a free online notebook such as Google Colab.
+
 ## Milestones
 1. **Feedforward baseline**: flatten the images and fit a simple feedforward network (like Project 20's architecture) on CIFAR-10, and observe how much worse it performs than on MNIST — this motivates why spatial structure matters.
 2. **Build a basic CNN**: implement a small CNN (2–3 convolutional blocks with pooling, followed by fully connected layers) from the framework's layer primitives, and explain each layer's role (convolution = local feature detection, pooling = spatial downsampling/invariance).

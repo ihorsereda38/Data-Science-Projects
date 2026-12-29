@@ -1,5 +1,7 @@
 # 41. Large-Scale Deep Recommender Systems — Two-Tower Neural Recommender at Scale
 
+> **Dropped.** This project is no longer part of the plan ([BCI_ROADMAP.md](../BCI_ROADMAP.md)). You don't need to do it.
+
 **Tier:** Expert (41/50) | **Estimated time:** 11 hours | **Prerequisites:** [22. Recommender Systems](../22_recommender-systems-collaborative-filtering/22_recommender-systems-collaborative-filtering.md), [20. Neural Networks From Scratch](../20_neural-networks-mnist-digit-classification/20_neural-networks-mnist-digit-classification.md)
 
 ## Objective

@@ -1,5 +1,7 @@
 # 44. Multi-Agent LLM Systems — Autonomous Multi-Agent Pipeline for Complex Task Automation
 
+> **Dropped.** This project is no longer part of the plan ([BCI_ROADMAP.md](../BCI_ROADMAP.md)). You don't need to do it.
+
 **Tier:** Expert (44/50) | **Estimated time:** 12 hours | **Prerequisites:** [42. RAG](../42_retrieval-augmented-generation-llm-qa/42_retrieval-augmented-generation-llm-qa.md), [43. LLM Fine-Tuning](../43_llm-fine-tuning-lora-peft/43_llm-fine-tuning-lora-peft.md)
 
 ## Objective

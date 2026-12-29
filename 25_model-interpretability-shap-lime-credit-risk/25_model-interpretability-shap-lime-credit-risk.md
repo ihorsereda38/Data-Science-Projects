@@ -1,5 +1,7 @@
 # 25. Model Interpretability & Explainability — SHAP/LIME on a Black-Box Credit Model
 
+> **Don't start this version.** It is the old text and will be replaced by a BCI project: interpreting neural decoders ([BCI_ROADMAP.md](../BCI_ROADMAP.md)). Some links and datasets below are out of date.
+
 **Tier:** Intermediate (25/50) | **Estimated time:** 8 hours | **Prerequisites:** [17. Gradient Boosting](../17_gradient-boosting-tabular-competition/17_gradient-boosting-tabular-competition.md)
 
 ## Objective

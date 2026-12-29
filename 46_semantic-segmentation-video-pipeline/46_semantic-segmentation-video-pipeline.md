@@ -1,5 +1,7 @@
 # 46. Semantic Segmentation & Real-Time Video Pipeline — Autonomous-Driving-Style Perception System
 
+> **Dropped.** This project is no longer part of the plan ([BCI_ROADMAP.md](../BCI_ROADMAP.md)). You don't need to do it.
+
 **Tier:** Expert (46/50) | **Estimated time:** 12 hours | **Prerequisites:** [33. Object Detection](../33_object-detection-yolo/33_object-detection-yolo.md), [29. Transfer Learning for CV](../29_transfer-learning-cnn-fine-tuning/29_transfer-learning-cnn-fine-tuning.md)
 
 ## Objective

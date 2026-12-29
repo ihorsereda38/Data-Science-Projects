@@ -1,5 +1,7 @@
 # 45. Real-Time Streaming ML — Fraud Detection on Kafka + Spark Streaming with Online Learning
 
+> **Don't start this version.** It is the old text and will be replaced by a BCI project: an online BCI pipeline ([BCI_ROADMAP.md](../BCI_ROADMAP.md)). Some links and datasets below are out of date.
+
 **Tier:** Expert (45/50) | **Estimated time:** 11 hours | **Prerequisites:** [18. Rare-Event Detection — P300 Speller](../18_rare-event-detection-p300-speller/18_rare-event-detection-p300-speller.md), [27. Big Data Processing](../27_big-data-spark-distributed-processing/27_big-data-spark-distributed-processing.md), [39. MLOps Foundations](../39_mlops-foundations-cicd-deployment/39_mlops-foundations-cicd-deployment.md)
 
 ## Objective

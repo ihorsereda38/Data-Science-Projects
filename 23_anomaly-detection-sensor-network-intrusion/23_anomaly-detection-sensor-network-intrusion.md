@@ -1,5 +1,7 @@
 # 23. Anomaly Detection — Industrial Sensor & Network Intrusion Detection
 
+> **Don't start this version.** It is the old text and will be replaced by a BCI project: artifact and bad-channel detection ([BCI_ROADMAP.md](../BCI_ROADMAP.md)). Some links and datasets below are out of date.
+
 **Tier:** Intermediate (23/50) | **Estimated time:** 8 hours | **Prerequisites:** [10. K-Means Clustering](../10_kmeans-clustering-customer-segmentation/10_kmeans-clustering-customer-segmentation.md), [18. Rare-Event Detection — P300 Speller](../18_rare-event-detection-p300-speller/18_rare-event-detection-p300-speller.md)
 
 ## Objective

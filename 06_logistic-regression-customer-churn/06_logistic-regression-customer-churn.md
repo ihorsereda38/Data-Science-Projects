@@ -19,7 +19,7 @@ The "Telco Customer Churn" dataset (Kaggle / IBM sample dataset), ~7,000 custome
 2. **Preprocessing pipeline**: build a `ColumnTransformer` that scales numeric features and one-hot-encodes categoricals, wrapped in a `Pipeline` with the model — do this properly from the start rather than manually transforming columns.
 3. **Baseline model**: fit a logistic regression on all features with default settings, and establish a naive baseline (always predict "no churn") to compare against.
 4. **Metric selection**: compute accuracy, precision, recall, F1, and ROC-AUC on a held-out test set; explain in writing why accuracy alone is misleading here.
-5. **Threshold analysis**: plot the precision-recall curve and the ROC curve; pick a decision threshold different from the default 0.5 based on a stated business goal (e.g., "we'd rather over-flag churn risk than miss a churner") and justify it.
+5. **Threshold analysis**: first decide which data you may use to choose the threshold, and write down why. The test set is only for the final check. Then plot the precision-recall curve and the ROC curve; pick a decision threshold different from the default 0.5 based on a stated business goal (e.g., "we'd rather over-flag churn risk than miss a churner") and justify it.
 6. **Coefficient interpretation**: convert logistic regression coefficients to odds ratios and interpret at least 5 of them in plain business language.
 7. **Class imbalance handling**: try `class_weight='balanced'` and compare its effect on precision/recall trade-offs against the unweighted model.
 8. **Model comparison at the decision level**: for 10 real customers in the test set, show the predicted probability, chosen label, and actual outcome, and discuss where the model is wrong and why.
@@ -58,6 +58,7 @@ The "Telco Customer Churn" dataset (Kaggle / IBM sample dataset), ~7,000 custome
 - Reporting accuracy as the headline metric on an imbalanced target.
 - Fitting the scaler/encoder on the full dataset before splitting (a classic and serious form of data leakage).
 - Leaving the decision threshold at 0.5 without ever asking whether that matches the actual business cost of false positives vs. false negatives.
+- Choosing the threshold on the test set (gate G2 of the evaluation checks this).
 - Interpreting raw logistic regression coefficients as probabilities (they are log-odds; convert with `exp()` before talking about odds ratios).
 
 ## Stretch goals

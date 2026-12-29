@@ -1,5 +1,7 @@
 # 40. Uplift Modeling & Heterogeneous Treatment Effects — Marketing Campaign Optimization
 
+> **Dropped.** This project is no longer part of the plan ([BCI_ROADMAP.md](../BCI_ROADMAP.md)). You don't need to do it.
+
 **Tier:** Expert (40/50) | **Estimated time:** 11 hours | **Prerequisites:** [26. Causal Inference](../26_causal-inference-propensity-score-matching/26_causal-inference-propensity-score-matching.md), [17. Gradient Boosting](../17_gradient-boosting-tabular-competition/17_gradient-boosting-tabular-competition.md)
 
 ## Objective

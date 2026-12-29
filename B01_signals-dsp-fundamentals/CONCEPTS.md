@@ -33,7 +33,7 @@ What this document is not: it never uses the project's EEG data, and it contains
 | Milestone | Concepts you need | Sections |
 |---|---|---|
 | 1 Sampling & aliasing | Complex exponentials, sampling as $t = n/f_s$, periodicity in frequency, Nyquist | 1, 2 |
-| 2 DFT by hand | DFT definition, orthogonality, matrix form, frequency axis, DTFT, resolution vs. zero-padding | 3 |
+| 2 DFT by hand | DFT definition, orthogonality, matrix form, frequency axis, DTFT, main lobe, resolution vs. zero-padding | 3 |
 | 3 Leakage & windows | Convolution theorem, Dirichlet kernel, main lobe / side lobe, Hann & Hamming | 4, 5 |
 | 4 PSD | Power vs. energy, Parseval, periodogram scaling, one-sided spectrum, dB, Welch, variance–resolution trade-off | 6 |
 | 5 FIR vs. IIR | LTI systems, difference equations, impulse response, frequency response, poles/zeros, stability, Butterworth, SOS | 7, 8 |
@@ -237,11 +237,15 @@ It is continuous in $f$ and periodic with period $f_s$.
 
 The DTFT is the "true" spectrum of your $N$ samples. The DFT just looks at it through $N$ evenly spaced points.
 
+**Zero-padding** means appending zeros to the signal before the DFT, so that the transform has more points. In NumPy, `np.fft.fft(x, n)` with `n` larger than `len(x)` does this.
+
+💡 **A sinusoid is a peak, not a line.** In the DTFT of $N$ samples, a sinusoid shows up as a peak that is $2 f_s/N$ wide, measured from zero to zero. This is called the **main lobe**. Take the width as given for now: you derive it in Section 5.2, for Milestone 3.
+
 **🔒 Milestone 2 — resolution vs. zero-padding.** Guided steps:
 1. Append $M$ zeros to $x$ and write down the DFT of the longer signal (length $N + M$). Which terms in the sum are zero?
 2. Compare it to the DTFT of the *original* $x$ from Section 3.6. What changed: the function being sampled, or only where it is sampled?
 3. So which property is fixed by the original $N$ samples, and which one changes with padding? Write the conclusion in terms of "information" vs. "interpolation".
-4. Use Section 5.2 (width of the main lobe) to predict when two sinusoids at $f_1$ and $f_2$ *cannot* be resolved, however much you pad. Then build the example.
+4. Use the width of the main lobe (💡 above) to predict when two sinusoids at $f_1$ and $f_2$ *cannot* be resolved, however much you pad. Then build the example.
 
 > ➡️ **Checkpoint: you now have everything for Milestone 2.** Do it before you read on.
 

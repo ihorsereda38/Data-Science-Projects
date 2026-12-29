@@ -1,4 +1,4 @@
-# 43. Fine-Tuning & Aligning Large Language Models — Domain-Specific LLM Fine-Tuning (LoRA/PEFT)
+# 43. Fine-Tuning Large Language Models — Domain-Specific LLM Fine-Tuning (LoRA/PEFT)
 
 **Tier:** Expert (43/50) | **Estimated time:** 12 hours | **Prerequisites:** [32. Transformer NLP](../32_transformer-nlp-bert-fine-tuning/32_transformer-nlp-bert-fine-tuning.md), [42. RAG](../42_retrieval-augmented-generation-llm-qa/42_retrieval-augmented-generation-llm-qa.md)
 
@@ -13,6 +13,8 @@ A task-specific instruction/response dataset — either an existing public datas
 
 ## Suggested tools
 `Hugging Face transformers`, `peft` (LoRA implementation), `bitsandbytes` (for quantization, to fit training on limited hardware), `trl` (for supervised fine-tuning utilities), a small open-weight base model (e.g., a 1B–8B parameter model sized to your available compute).
+
+**Graphics card (GPU):** you practically need one here. On a normal processor, training can take many hours or even days. If your computer has no NVIDIA card, use a free online notebook such as Google Colab.
 
 ## Milestones
 1. **Establish baselines**: evaluate the base (non-fine-tuned) model on your task via zero-shot and few-shot prompting, and score its outputs against your task's success criteria — this is your first comparison point.

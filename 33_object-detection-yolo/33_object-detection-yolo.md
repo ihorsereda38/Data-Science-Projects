@@ -1,5 +1,7 @@
 # 33. Object Detection — Custom Object Detector with YOLO
 
+> **Dropped.** This project is no longer part of the plan ([BCI_ROADMAP.md](../BCI_ROADMAP.md)). You don't need to do it.
+
 **Tier:** Advanced (33/50) | **Estimated time:** 10 hours | **Prerequisites:** [29. Transfer Learning for CV](../29_transfer-learning-cnn-fine-tuning/29_transfer-learning-cnn-fine-tuning.md)
 
 ## Objective

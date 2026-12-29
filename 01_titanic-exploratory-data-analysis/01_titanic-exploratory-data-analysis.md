@@ -8,8 +8,8 @@ Take the classic Titanic passenger dataset and answer a single question thorough
 ## Why this matters
 Every data science project — no matter how advanced — starts with exploratory data analysis (EDA). Before you can model anything, you need to be fluent in loading data, inspecting its shape and types, spotting missing values and outliers, and forming hypotheses from simple summaries and charts. This project builds those reflexes on a dataset small enough to hold entirely in your head, so you can focus on habits, not complexity.
 
-## The d ataset
-The Titanic dataset (passenger manifest with age, sex, class, fare, family size, and survival outcome for ~891 passengers). It is one of the most widely mirrored datasets in data science — search "Titanic dataset" on Kaggle or in the `seaborn` built-in datasets. Roughly 900 rows × 12 columns, mixed numeric/categorical, with real missing data (notably `Age` and `Cabin`).
+## The dataset
+The Titanic dataset (passenger manifest with age, sex, class, fare, family size, and survival outcome for ~891 passengers). It is one of the most widely mirrored datasets in data science — search "Titanic dataset" on Kaggle. Don't use the version built into `seaborn`: it has no names, tickets or cabins, which you need here. Roughly 900 rows × 12 columns, mixed numeric/categorical, with real missing data (notably `Age` and `Cabin`).
 
 ## Suggested tools
 `pandas`, `numpy`, `matplotlib`, `seaborn`, Jupyter Notebook.
