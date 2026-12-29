@@ -293,7 +293,7 @@ Both bold numbers are wrong, in opposite directions, and it's worth understandin
 
 $$\text{value} = \frac{n_c \cdot r_c + m \cdot r}{n_c + m}$$
 
-Here $n_c$ is the number of rows with this value, $r_c$ their approval rate, $r$ the overall rate, and $m$ a number you choose. Read it like this: *pretend that you've already seen $m$ additional applications with this value, and that they were average.* With an overall rate of 70 % and $m = 10$:
+Here $n_c$ is the number of rows with this value, $r_c$ their approval rate, $r$ the overall rate, and $m$ a number you choose. Read it like this: pretend that you've already seen $m$ additional applications with this value, and that they were average. With an overall rate of 70 % and $m = 10$:
 
 | Rows | Their rate | Smoothed |
 |---|---|---|
