@@ -2,9 +2,9 @@
 
 *Written 2026-12-28. The text below describes the state on that day.*
 
-> **Update 2026-12-29:** points 1, 3, 4, 8, 9 and 10 and the briefs in section 3 are fixed. In point 2, the B01 document is fixed.
+> **Update 2026-12-29:** points 1, 3, 4, 8, 9 and 10 and the briefs in section 3 are fixed. In point 2, the B01 document is fixed, and 01–10 now have concept documents.
 >
-> **Still open:** the concept documents for B02 and 07–13 (point 2), your decisions about the plan (points 5–7), the grading rules, README and roadmap (section 4), your notebooks (section 5) and the repository (section 6). The eight old briefs that I still have to rewrite now say so at the top.
+> **Still open:** the concept documents for B02 and 11–13 (point 2), your decisions about the plan (points 5–7), the grading rules, README and roadmap (section 4), your notebooks (section 5) and the repository (section 6). The eight old briefs that I still have to rewrite now say so at the top.
 
 ## 1. Short answer
 

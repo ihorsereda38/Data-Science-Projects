@@ -119,9 +119,11 @@ Long-time members cancel less. Does staying make people loyal? Not necessarily. 
 
 ### 2.1 What scaling does
 
+Which is more, a fee of 60 € or 24 months of membership? The question makes no sense, because the units are different. But you can ask how *unusual* each value is in its own column. Subtract the mean of the column, then divide by its standard deviation:
+
 $$z = \frac{x - \text{mean}}{\text{standard deviation}}$$
 
-After that, every number says "so many standard deviations above or below the average". A monthly fee of 60 € and 24 months of membership become comparable numbers.
+After that, every number says "so many standard deviations above or below the average". Now you can compare the fee and the months.
 
 Does logistic regression need this? The curve itself doesn't: it could simply use other coefficients. But two things in the background do. The solver finds the minimum faster (Section 3.6), and the penalty for large coefficients treats all features equally (Section 3.7).
 

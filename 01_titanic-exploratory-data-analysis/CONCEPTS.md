@@ -86,6 +86,8 @@ The dangerous kind is the ordinal column that is stored as a number. A "mean dec
 
 ### The mean of a 0/1 column is a rate
 
+You want one number per group: the share of survivors. You don't need a special command for this. The ordinary mean of the column does it:
+
 $$\bar y = \frac{1}{n}\sum_{i=1}^{n} y_i$$
 
 Here $n$ is the number of passengers, and $y_i$ is 1 if passenger $i$ survived and 0 if not. Adding up ones and zeros simply **counts the survivors**. Dividing by $n$ turns the count into a share. On the ferry: $90 / 200 = 0.45$.
@@ -431,6 +433,8 @@ $V$ goes from 0 (no connection) to 1 (one column determines the other). It has n
 **The question.** One passenger has 96 kg of luggage, another one paid 260 €. Are these mistakes?
 
 ### 7.1 The IQR rule, and where the 1.5 comes from
+
+"Far away" needs a reference. The mean isn't a good one, because a single extreme value already moves it (Section 2). The middle half of the values is steadier: it lies between $Q_1$ and $Q_3$, and its width is the IQR. The rule builds a fence on each side of it:
 
 $$\text{lower fence} = Q_1 - 1.5\cdot\text{IQR}$$
 

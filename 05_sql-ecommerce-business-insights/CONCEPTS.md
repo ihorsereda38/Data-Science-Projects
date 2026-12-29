@@ -397,6 +397,8 @@ Look at the last row. Did they use twice as much water in May? No. April is miss
 
 ### 4.3 Growth in percent
 
+The shop had 50 orders more than last month. Is that a lot? With 100 orders before, it's huge. With 10,000 before, nobody notices. So compare the change with the value it started from:
+
 $$\text{growth} = \frac{\text{now} - \text{before}}{\text{before}}$$
 
 The base is always the *earlier* value. That has two consequences. First, percentages can't be added: +50 % and then −50 % is $1.5 \cdot 0.5 = 0.75$, so a loss of 25 %. If you want the total growth, multiply the factors. Second, a small base makes huge percentages: from 2 orders to 10 is +400 %, but it's only 8 orders. So always show the absolute number next to the percentage.

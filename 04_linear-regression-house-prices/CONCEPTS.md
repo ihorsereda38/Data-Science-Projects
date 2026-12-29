@@ -469,6 +469,8 @@ Then $\text{SE} = \sqrt{700/4200} = 0.41$ thousand € per m². (The $n-1$ of th
 
 ### 7.2 t, p and the interval
 
+The slope is 3.0, and its typical wobble is 0.41. Could the true slope just as well be zero? Compare the two numbers by dividing them:
+
 $$t = \frac{b_1}{\text{SE}} = \frac{3.0}{0.41} = 7.3$$
 
 Read it as: the slope is 7.3 times as large as its typical wobble. The p-value answers: *if the area had no influence at all (given the other features), how often would chance alone produce such a large value?* Here in 0.2 % of cases.

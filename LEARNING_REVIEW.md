@@ -46,7 +46,7 @@ I checked all 45 written briefs that are in the plan, your logs and your noteboo
 | Realistic whole tasks | Real datasets everywhere, real EEG from B01 on | good |
 | Hints instead of answers | B01 log: 8 entries without a hint, 22 with the smallest hint, 2 with bigger ones, no solutions given | good |
 | Skills return in new contexts | In Phases 1–2, leakage-safe testing comes up in 11 of 18 projects. At the planned pace, no core skill pauses longer than about 6 weeks | good |
-| Theory at hand while working | `CONCEPTS.md`, so far only for B01 | started |
+| Theory at hand while working | `CONCEPTS.md` for B01 and, since 29 December, for 01–10 | started |
 | Feedback that gets used | Evaluations explain what, why and how to fix. But none of the 12 fixes for 01, 02, 03 and 06 is finished | half |
 | Help that shrinks | Named functions drop from about 5 per brief to under 1. But every phase still has 8–9 given steps, about as detailed | half |
 | Your own choices | Almost only in B10 and 50 | weak |
