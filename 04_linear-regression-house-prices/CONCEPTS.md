@@ -471,7 +471,7 @@ Then $\text{SE} = \sqrt{700/4200} = 0.41$ thousand € per m². (The $n-1$ of th
 
 $$t = \frac{b_1}{\text{SE}} = \frac{3.0}{0.41} = 7.3$$
 
-Read it as: the slope is 7.3 times as large as its typical wobble. The p-value answers: *if the area had no influence at all (given the other features), how often would chance produce a $t$ of this size?* Here in 0.2 % of cases.
+Read it as: the slope is 7.3 times as large as its typical wobble. The p-value answers: *if the area had no influence at all (given the other features), how often would chance alone produce such a large value?* Here in 0.2 % of cases.
 
 The **95 % interval** is more useful: $3.0 \pm 2.78 \cdot 0.41$, so from 1.9 to 4.1 thousand € per m². (The factor 2.78 belongs to 4 degrees of freedom. With more than 30 flats it's about 2.)
 
