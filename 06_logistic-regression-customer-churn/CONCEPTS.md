@@ -159,7 +159,7 @@ So a clean pipeline isn't a certificate. The second kind can only be found by th
 
 ## 3. How the coefficients are calculated
 
-*prepares **Milestone 3***
+*prepares **Milestone 3*** · 🔁 *Answer review questions Q02 and Q03 before you read Section 3.2.*
 
 **The question.** You call `fit`, and a moment later there are coefficients. Where do they come from? Let's do it by hand for six members:
 

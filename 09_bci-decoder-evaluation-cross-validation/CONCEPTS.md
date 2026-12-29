@@ -14,6 +14,7 @@ You need [project 06](../06_logistic-regression-customer-churn/CONCEPTS.md) (AUC
 |---|---|
 | ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes |
 | 🔒 | Part of a milestone. Only guiding steps, no answer anywhere: your notebook is the answer |
+| 🔁 | A review question asks about this. Answer it first |
 | 💡 | Side note |
 | ➡️ | You have everything for this milestone. Go to your notebook |
 
@@ -351,7 +352,7 @@ Same folds for everybody, as in [project 07, Section 1.2](../07_feature-engineer
 
 ## 5. Is A better than B, or only for these people?
 
-*prepares **Milestone 5***
+*prepares **Milestone 5*** · 🔁 *Answer review question Q06 first, if it's still open.*
 
 ### 5.1 Every sign is a coin toss
 
@@ -403,7 +404,7 @@ A small $p$ says "probably not zero". It doesn't say "large". And a large $p$ do
 
 ## 6. The winner is too good
 
-*prepares **Milestone 6***
+*prepares **Milestone 6*** · 🔁 *Answer review question Q01 first, if it's still open.*
 
 ### 6.1 How much too good?
 
