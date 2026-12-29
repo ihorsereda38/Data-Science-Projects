@@ -377,7 +377,7 @@ of the variance. For the commute, $r^2 = 0.80$: 80 % of the variance of the scor
 
 In the original units, the slope is $r \cdot s_y / s_x$. With $s_y = 0.61$ points and $s_x = 17.1$ minutes: $-0.89 \cdot 0.61/17.1 = -0.032$ points per minute. Ten more minutes go along with 0.32 points less.
 
-💡 Statisticians say "$x$ *explains* 80 % of the variance". That is a technical term for the calculation above. It doesn't mean that $x$ is the reason.
+💡 Statisticians say that the commute "explains 80 % of the variance". That is a technical term for the calculation above. It doesn't mean that the commute is the reason.
 
 ### 6.2 Three traps
 
