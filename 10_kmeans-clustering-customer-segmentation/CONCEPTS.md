@@ -57,7 +57,7 @@ In projects 06 to 09, every row had a right answer. Here, nobody can tell you "w
 
 | Topic | Source | Where |
 |---|---|---|
-| K-means, step by step in the browser | Naftali Harris, *Visualizing K-Means Clustering* (free: naftaliharris.com) | try "smiley face", too |
+| K-means, step by step in the browser | Naftali Harris, *Visualizing K-Means Clustering* (free: naftaliharris.com) | choose the start centres yourself |
 | Clustering and PCA | James et al., *An Introduction to Statistical Learning* (free: statlearning.com) | Ch. 12.2 and 12.4 |
 | Silhouette plots | scikit-learn examples, "Selecting the number of clusters with silhouette analysis" | whole page |
 | Microstates (for the bridge) | Michel & Koenig 2018, *NeuroImage* 180 | the first sections |

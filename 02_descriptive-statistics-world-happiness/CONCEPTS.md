@@ -61,8 +61,8 @@ If the z-score or the correlation $r$ is new to you, read [Section 6 of project 
 | Topic | Source | Where |
 |---|---|---|
 | Spread, tests, intervals | Diez et al., *OpenIntro Statistics* (free: openintro.org/book/os) | chapters 2 and 7 |
-| Dependent values, p-values | Reinhart, *Statistics Done Wrong* (free: statisticsdonewrong.com) | "Pseudoreplication", "The p value and the base rate fallacy" |
-| Dependence in brain research | Lazic 2010, *BMC Neuroscience* 11:5 (free) | the whole paper, 17 pages |
+| Dependent values, p-values | Reinhart, *Statistics Done Wrong* (free: statisticsdonewrong.com) | "Pseudoreplication: choose your data wisely", "The p value and the base rate fallacy" |
+| Dependence in brain research | Lazic 2010, *BMC Neuroscience* 11:5 (free) | the whole paper |
 | Which chart for which question | Wilke, *Fundamentals of Data Visualization* (free: clauswilke.com/dataviz) | chapters 7 and 9 |
 
 ---

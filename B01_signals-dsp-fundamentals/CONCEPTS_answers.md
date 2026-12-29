@@ -44,8 +44,11 @@ because $kn$ is an integer (A2 question 5). The extra $k f_s$ adds a whole numbe
 - If $k = m$: every term is $e^0 = 1$, the sum is $N$.
 - If $k \ne m$: since $0 \le k, m \lt N$, $0 \lt |k - m| \lt N$, so $r \ne 1$. Geometric series: $\dfrac{1 - r^N}{1 - r}$, and $r^N = e^{i2\pi(k-m)} = 1$, so the sum is $0$.
 
-**3.2**
-$$\frac1N\sum_{k} X[k] e^{i2\pi kn/N} = \frac1N\sum_k\sum_m x[m] e^{-i2\pi km/N}e^{i2\pi kn/N} = \frac1N\sum_m x[m]\underbrace{\sum_k e^{i2\pi k(n-m)/N}}_{=N \delta_{nm}\text{ (3.1)}} = x[n].$$
+**3.2** Put the definition of $X[k]$ into the inverse DFT and swap the two sums:
+
+$$\frac{1}{N}\sum_{k} X[k] e^{i2\pi kn/N} = \frac{1}{N}\sum_m x[m] \sum_k e^{i2\pi k(n-m)/N}$$
+
+By Exercise 3.1, the inner sum is $N$ if $n = m$, and 0 otherwise. So only the term with $m = n$ is left, and the result is $x[n]$.
 
 **3.3** Since $x[n]$ is real, $\overline{x[n]} = x[n]$:
 $$X[N-k] = \sum_n x[n]e^{-i2\pi(N-k)n/N} = \sum_n x[n]\underbrace{e^{-i2\pi n}}_{=1}e^{+i2\pi kn/N} = \overline{\sum_n x[n]e^{-i2\pi kn/N}} = \overline{X[k]}.$$

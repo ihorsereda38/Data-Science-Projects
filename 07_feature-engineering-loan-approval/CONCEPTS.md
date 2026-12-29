@@ -59,7 +59,7 @@ You need project 06 for this: the log-odds, the log-loss and the AUC ([Sections 
 
 | Topic | Source | Where |
 |---|---|---|
-| The whole topic | Kuhn & Johnson, *Feature Engineering and Selection* (free: feat.engineering) | Ch. 5, 6 and 8 |
+| The whole topic | Kuhn & Johnson, *Feature Engineering and Selection* (free: feat.engineering) | Ch. 5 to 8 |
 | L1 and L2 | James et al., *An Introduction to Statistical Learning* (free: statlearning.com) | Ch. 6.2 |
 | Target encoding without a leak | scikit-learn user guide, "Target Encoder" | whole section |
 | Honest error bars for CV | Nadeau & Bengio 2003, *Machine Learning* 52 | the "corrected resampled t-test" |
