@@ -97,7 +97,7 @@ In words: the difference is 2.75 times as large as it typically wobbles by chanc
 
 (In reality, months that are far apart are less similar than neighbouring months, so $\rho$ isn't constant. But the direction is the same.)
 
-**7.3** By chance, 5 % of the tests give $p < 0.05$, so $45 \cdot 0.05 = 2.25$ pairs. Finding two is exactly what you'd expect if no region mattered.
+**7.3** By chance, 5 % of the tests give $p \lt 0.05$, so $45 \cdot 0.05 = 2.25$ pairs. Finding two is exactly what you'd expect if no region mattered.
 
 ## 8. Dashboard
 

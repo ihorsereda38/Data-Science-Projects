@@ -64,7 +64,7 @@ If you can't answer one of these quickly, read **Section 1** first. Answers are 
 3. ✏️ Sum $\sum_{n=0}^{N-1} r^n$ for $r \ne 1$.
 4. ✏️ For $z = a + ib$: what is $z \bar z$?
 5. ✏️ What is $e^{i 2\pi m}$ for an integer $m$?
-6. ✏️ Two vectors $u, v \in \mathbb{C}^N$. Define their inner product so that $\langle v, v\rangle = \|v\|^2$ is real and non-negative.
+6. ✏️ Two vectors $u, v \in \mathbb{C}^N$. Define their inner product so that $\langle v, v\rangle = \Vert v\Vert ^2$ is real and non-negative.
 
 ## A3. Reading list (only if you want a second explanation)
 
@@ -109,7 +109,7 @@ $e^{i\theta}$ is a point on the unit circle at angle $\theta$. As $\theta$ grows
 
 Multiplying two phasors multiplies lengths and **adds angles**:
 
-$$A e^{i\alpha} \cdot B e^{i\beta} = AB\, e^{i(\alpha+\beta)}$$
+$$A e^{i\alpha} \cdot B e^{i\beta} = AB e^{i(\alpha+\beta)}$$
 
 This is why complex exponentials make DSP easy: a filter that delays and scales a sinusoid just multiplies its phasor by one complex number.
 
@@ -187,9 +187,9 @@ $f_s / 2$ is the **Nyquist frequency**. Note the direction of the theorem: it is
 
 For $N$ samples $x[0], \dots, x[N-1]$:
 
-$$X[k] = \sum_{n=0}^{N-1} x[n]\, e^{-i 2\pi k n / N}, \qquad k = 0, \dots, N-1$$
+$$X[k] = \sum_{n=0}^{N-1} x[n] e^{-i 2\pi k n / N}, \qquad k = 0, \dots, N-1$$
 
-$$x[n] = \frac{1}{N}\sum_{k=0}^{N-1} X[k]\, e^{+i 2\pi k n / N} \qquad \text{(inverse DFT)}$$
+$$x[n] = \frac{1}{N}\sum_{k=0}^{N-1} X[k] e^{+i 2\pi k n / N} \qquad \text{(inverse DFT)}$$
 
 Read the forward formula as: $X[k]$ is the inner product of the signal with a phasor that completes exactly **$k$ cycles in $N$ samples**. $X[k]$ is complex: $|X[k]|$ is "how much", $\arg X[k]$ is the phase.
 
@@ -199,7 +199,9 @@ This is the convention used by NumPy (no $1/N$ in the forward transform, $1/N$ i
 
 **✏️ Exercise 3.1** · *Milestone 2 · core* — Prove:
 
-$$\sum_{n=0}^{N-1} e^{i 2\pi (k - m) n / N} = \begin{cases} N & k = m \\ 0 & k \ne m \end{cases} \qquad (0 \le k, m < N)$$
+$$\sum_{n=0}^{N-1} e^{i 2\pi (k - m) n / N} = N \text{ if } k = m, \text{ and } 0 \text{ if } k \ne m$$
+
+Here, $k$ and $m$ are whole numbers from $0$ to $N - 1$.
 
 (Hint: geometric series, A2 question 3. What is $r$, and why is $r^N = 1$?)
 
@@ -219,17 +221,17 @@ Bin $k$ is a phasor with $k$ cycles per $N$ samples. $N$ samples last $N / f_s$ 
 
 $$f_k = k \cdot \frac{f_s}{N}$$
 
-Because of Section 2.2 (frequency only matters modulo $f_s$), bins with $k > N/2$ are the same as the frequencies $f_k - f_s$, which are **negative** frequencies. `np.fft.fftfreq` returns exactly this mapping. The bin spacing $\Delta f = f_s / N$ is set by the **recording duration** $N/f_s$, not by the sampling rate alone.
+Because of Section 2.2 (frequency only matters modulo $f_s$), bins with $k \gt N/2$ are the same as the frequencies $f_k - f_s$, which are **negative** frequencies. `np.fft.fftfreq` returns exactly this mapping. The bin spacing $\Delta f = f_s / N$ is set by the **recording duration** $N/f_s$, not by the sampling rate alone.
 
 ### 3.5 Symmetry for real signals
 
-**✏️ Exercise 3.3** · *Milestones 2, 4 · quick* — Show that for real $x[n]$: $X[N - k] = \overline{X[k]}$. Conclude that the magnitude spectrum is symmetric and that bins $k > N/2$ carry no new information. (This is why `np.fft.rfft` exists.)
+**✏️ Exercise 3.3** · *Milestones 2, 4 · quick* — Show that for real $x[n]$: $X[N - k] = \overline{X[k]}$. Conclude that the magnitude spectrum is symmetric and that bins $k \gt N/2$ carry no new information. (This is why `np.fft.rfft` exists.)
 
 ### 3.6 The DTFT: what the DFT is a sample of
 
 The **discrete-time Fourier transform** of a finite signal is defined for *every* frequency, not just at the bins:
 
-$$X(f) = \sum_{n=0}^{N-1} x[n]\, e^{-i 2\pi f n / f_s}, \qquad f \in \mathbb{R}$$
+$$X(f) = \sum_{n=0}^{N-1} x[n] e^{-i 2\pi f n / f_s}, \qquad f \in \mathbb{R}$$
 
 It is continuous in $f$ and periodic with period $f_s$.
 
@@ -257,7 +259,7 @@ The DTFT is the "true" spectrum of your $N$ samples. The DFT just looks at it th
 
 ### 4.1 Convolution
 
-$$(x * h)[n] = \sum_{m} x[m]\, h[n - m]$$
+$$(x * h)[n] = \sum_{m} x[m] h[n - m]$$
 
 Read it as: flip $h$, slide it to position $n$, multiply point by point, sum. Every linear time-invariant filter computes a convolution (Section 7).
 
@@ -265,7 +267,7 @@ Read it as: flip $h$, slide it to position $n$, multiply point by point, sum. Ev
 
 Convolution in one domain is multiplication in the other:
 
-$$x * h \;\longleftrightarrow\; X \cdot H \qquad\qquad x \cdot w \;\longleftrightarrow\; \tfrac{1}{f_s}\,(X * W)$$
+$$x * h \longleftrightarrow X \cdot H \qquad\qquad x \cdot w \longleftrightarrow \tfrac{1}{f_s} (X * W)$$
 
 (For the DTFT the second convolution is over one period of frequency. For the DFT, both convolutions are **circular**: indices wrap around modulo $N$.)
 
@@ -289,11 +291,11 @@ A sine at exactly a bin frequency completes a whole number of cycles in $N$ samp
 
 A sine *between* two bins does not complete a whole number of cycles. The periodic repetition has a jump at the seam, and a jump needs many frequencies to describe it. The energy "leaks" into all bins.
 
-The cleaner way to see it: an observed signal is the infinite sine **multiplied** by a rectangular window that is 1 for $0 \le n < N$ and 0 elsewhere. By the convolution theorem, its spectrum is the sine's spike **convolved** with the window's spectrum $W(f)$. The DFT then samples that. If the sampling points hit the zeros of $W$, you see one spike. Otherwise you see the side lobes.
+The cleaner way to see it: an observed signal is the infinite sine **multiplied** by a rectangular window that is 1 for $0 \le n \lt N$ and 0 elsewhere. By the convolution theorem, its spectrum is the sine's spike **convolved** with the window's spectrum $W(f)$. The DFT then samples that. If the sampling points hit the zeros of $W$, you see one spike. Otherwise you see the side lobes.
 
 ### 5.2 The spectrum of the rectangular window
 
-**✏️ Exercise 5.1** · *Milestone 3 · core* — Compute the DTFT of the rectangle $w[n] = 1$ for $0 \le n < N$. Show that
+**✏️ Exercise 5.1** · *Milestone 3 · core* — Compute the DTFT of the rectangle $w[n] = 1$ for $0 \le n \lt N$. Show that
 
 $$|W(f)| = \left|\frac{\sin(\pi f N / f_s)}{\sin(\pi f / f_s)}\right|$$
 
@@ -307,7 +309,7 @@ Vocabulary, all visible in $|W(f)|$ on a dB scale:
 
 A window tapers the signal to zero at both ends, so the periodic seam is smooth:
 
-$$\text{Hann: } w[n] = 0.5 - 0.5\cos\!\left(\frac{2\pi n}{N-1}\right) \qquad \text{Hamming: } w[n] = 0.54 - 0.46\cos\!\left(\frac{2\pi n}{N-1}\right)$$
+$$\text{Hann: } w[n] = 0.5 - 0.5\cos \left(\frac{2\pi n}{N-1}\right) \qquad \text{Hamming: } w[n] = 0.54 - 0.46\cos \left(\frac{2\pi n}{N-1}\right)$$
 
 Reference values (for checking your plots, not for copying into conclusions):
 
@@ -336,7 +338,7 @@ Reference values (for checking your plots, not for copying into conclusions):
 
 EEG is an ongoing, noise-like signal, not a transient. So we describe it by **power**, and by how power is distributed over frequency: the **power spectral density** $S(f)$, unit µV²/Hz, with
 
-$$P = \int_{-f_s/2}^{f_s/2} S(f)\, df$$
+$$P = \int_{-f_s/2}^{f_s/2} S(f) df$$
 
 The "/Hz" matters: $S(f)$ is a *density*. Power is the area under it, never a single value of it. That is why band power is an integral (Section 6.5).
 
@@ -354,11 +356,11 @@ Verifying the PSD version numerically (time-domain power = integral of your PSD)
 
 The simplest PSD estimate is the **periodogram**:
 
-$$\hat S[k] = \frac{1}{f_s N}\,|X[k]|^2 \qquad \text{(two-sided, µV²/Hz)}$$
+$$\hat S[k] = \frac{1}{f_s N} |X[k]|^2 \qquad \text{(two-sided, µV²/Hz)}$$
 
-**✏️ Exercise 6.2** · *Milestone 4 · core* — Using Parseval, show that $\sum_k \hat S[k]\,\Delta f$ with $\Delta f = f_s/N$ equals the mean power $P$. This is what fixes the factor $\frac{1}{f_s N}$.
+**✏️ Exercise 6.2** · *Milestone 4 · core* — Using Parseval, show that $\sum_k \hat S[k] \Delta f$ with $\Delta f = f_s/N$ equals the mean power $P$. This is what fixes the factor $\frac{1}{f_s N}$.
 
-**One-sided spectrum.** For real signals, bins $k$ and $N-k$ have the same power (Exercise 3.3). So we fold the negative half onto the positive half: **double** every bin with $0 < f < f_s/2$, but **not** the bin at $f = 0$ (DC) and not the bin at exactly $f_s/2$ (exists only for even $N$), because they have no mirror partner. Forgetting the doubling, or doubling DC, is the most common PSD bug.
+**One-sided spectrum.** For real signals, bins $k$ and $N-k$ have the same power (Exercise 3.3). So we fold the negative half onto the positive half: **double** every bin with $0 \lt f \lt f_s/2$, but **not** the bin at $f = 0$ (DC) and not the bin at exactly $f_s/2$ (exists only for even $N$), because they have no mirror partner. Forgetting the doubling, or doubling DC, is the most common PSD bug.
 
 **Decibels.** For a power-like quantity: $\text{dB} = 10\log_{10}(S / S_{\text{ref}})$. A factor of 2 in power is +3 dB, a factor of 10 is +10 dB. (For amplitudes it is $20\log_{10}$, because power ∝ amplitude².) Always say what the reference is, e.g. "dB re 1 µV²/Hz".
 
@@ -387,7 +389,7 @@ The trade-off, which **🔒 Milestone 4** asks you to show:
 
 The power in a band $[f_1, f_2]$ is the area under the (one-sided) PSD:
 
-$$P_{[f_1, f_2]} = \int_{f_1}^{f_2} S(f)\, df \;\approx\; \sum_{f_1 \le f_k \le f_2} \hat S[k]\,\Delta f$$
+$$P_{[f_1, f_2]} = \int_{f_1}^{f_2} S(f) df \approx \sum_{f_1 \le f_k \le f_2} \hat S[k] \Delta f$$
 
 (or with the trapezoidal rule, `np.trapezoid`). This is the most important classical EEG feature, and you'll use it again in B02, 07, 08 and B04.
 
@@ -417,7 +419,7 @@ Every LTI system is fully described by its **impulse response** $h[n]$, the outp
 
 Filters are implemented as a **difference equation**:
 
-$$y[n] = \sum_{k=0}^{M} b_k\, x[n-k] \;-\; \sum_{k=1}^{P} a_k\, y[n-k]$$
+$$y[n] = \sum_{k=0}^{M} b_k x[n-k] - \sum_{k=1}^{P} a_k y[n-k]$$
 
 - **FIR** (finite impulse response): all $a_k = 0$. The output depends only on inputs. The impulse response is just $h[n] = b_n$, length $M+1$. Always stable.
 - **IIR** (infinite impulse response): some $a_k \neq 0$. The output feeds back. The impulse response goes on forever (decaying, if stable). Gets a sharp response from few coefficients.
@@ -426,9 +428,9 @@ This is the meaning of `(b, a)` in SciPy: `b` are the feed-forward coefficients,
 
 ### 7.3 Frequency response
 
-**✏️ Exercise 7.1** · *Milestone 5 · quick* — Feed the phasor $x[n] = e^{i\omega n}$ into an FIR filter. Show that the output is $y[n] = H(e^{i\omega})\, e^{i\omega n}$ with
+**✏️ Exercise 7.1** · *Milestone 5 · quick* — Feed the phasor $x[n] = e^{i\omega n}$ into an FIR filter. Show that the output is $y[n] = H(e^{i\omega}) e^{i\omega n}$ with
 
-$$H(e^{i\omega}) = \sum_k h[k]\, e^{-i\omega k}$$
+$$H(e^{i\omega}) = \sum_k h[k] e^{-i\omega k}$$
 
 Complex exponentials are **eigenfunctions** of LTI systems: they come out with the same frequency, only multiplied by one complex number $H$. That number is the **frequency response**: $|H|$ is the gain, $\arg H$ is the phase shift. Note that $H$ is the DTFT of $h$ (Section 3.6), as the convolution theorem predicts.
 
@@ -447,7 +449,7 @@ The frequency response is $H(z)$ evaluated on the **unit circle** $z = e^{i\omeg
 
 - **Zeros** (roots of $B$): if a zero lies on the unit circle at angle $\omega_0$, frequency $\omega_0$ is blocked completely.
 - **Poles** (roots of $A$): near a pole the response is large. A pole close to the unit circle makes a sharp resonance.
-- **Stability**: a causal IIR filter is stable if and only if **all poles lie strictly inside the unit circle**. A pole at radius $r$ contributes a term $\sim r^n$ to the impulse response; $r < 1$ decays, $r > 1$ explodes.
+- **Stability**: a causal IIR filter is stable if and only if **all poles lie strictly inside the unit circle**. A pole at radius $r$ contributes a term $\sim r^n$ to the impulse response; $r \lt 1$ decays, $r \gt 1$ explodes.
 
 💡 Geometric reading: $|H(e^{i\omega})|$ = (product of distances from the point $e^{i\omega}$ to all zeros) / (product of distances to all poles), times a constant. Walk around the circle and you can sketch any filter's magnitude response. You'll use this for the notch filter (Section 10).
 
@@ -466,7 +468,7 @@ A band-pass filter is specified by:
 
 Sharper transitions cost a longer filter (FIR) or a higher order (IIR). For a windowed FIR (Hamming window) a useful rule of thumb is
 
-$$\Delta f_{\text{transition}} \approx 3.3\, \frac{f_s}{M+1}$$
+$$\Delta f_{\text{transition}} \approx 3.3 \frac{f_s}{M+1}$$
 
 so halving the transition width doubles the length.
 
@@ -483,7 +485,7 @@ It is the delay of the *envelope* of a narrow-band signal around $\omega$: how l
 - If $\tau_g$ is constant over the passband (**linear phase**), all frequencies are delayed equally: the waveform's shape is preserved, only shifted.
 - If $\tau_g$ varies, different frequencies arrive at different times: the waveform is distorted (e.g. an ERP peak changes shape or latency).
 
-**✏️ Exercise 8.1** · *Milestones 5, 6 · core* — Let $h[n]$ be a symmetric FIR filter of length $M+1$: $h[n] = h[M - n]$. Show that $H(e^{i\omega}) = e^{-i\omega M/2}\, A(\omega)$ with $A(\omega)$ real. Conclude that the group delay is $M/2$ samples at all frequencies. (Hint: pair the terms $n$ and $M-n$. Exercise 7.2 is the case $M = 1$.)
+**✏️ Exercise 8.1** · *Milestones 5, 6 · core* — Let $h[n]$ be a symmetric FIR filter of length $M+1$: $h[n] = h[M - n]$. Show that $H(e^{i\omega}) = e^{-i\omega M/2} A(\omega)$ with $A(\omega)$ real. Conclude that the group delay is $M/2$ samples at all frequencies. (Hint: pair the terms $n$ and $M-n$. Exercise 7.2 is the case $M = 1$.)
 
 So **symmetric FIR filters have exactly linear phase**, and their delay is half their length. IIR filters can't have exactly linear phase while being causal and stable. Their group delay is largest near the band edges.
 
@@ -515,7 +517,7 @@ Each quadratic's roots are well conditioned. Same filter mathematically, robust 
 
 ### 9.1 Causality
 
-A filter is **causal** if $h[n] = 0$ for $n < 0$: the output at time $n$ uses only present and past inputs. Every filter that runs **online** must be causal, because the future hasn't been recorded yet. Every causal filter with a non-trivial passband has a **delay** (Section 8.2).
+A filter is **causal** if $h[n] = 0$ for $n \lt 0$: the output at time $n$ uses only present and past inputs. Every filter that runs **online** must be causal, because the future hasn't been recorded yet. Every causal filter with a non-trivial passband has a **delay** (Section 8.2).
 
 ### 9.2 Forward–backward filtering
 
@@ -527,7 +529,7 @@ Offline, you have the whole recording, so you can cheat: filter forward, reverse
 1. Write the spectrum after step 1 (forward filter) in terms of $X$ and $H$.
 2. Apply time reversal (Exercise 9.1), the second filter, and the second reversal. Write the final spectrum.
 3. From your result: what is the total phase? The total magnitude? What happened to the "effective order" and to the −3 dB point of the original design?
-4. What is the impulse response of the whole forward–backward system? (Hint: which time-domain operation on $h$ has the spectrum you found in step 2?) Is it zero for $n < 0$? What does that predict for the output *before* a sharp transient? Your figure must show it.
+4. What is the impulse response of the whole forward–backward system? (Hint: which time-domain operation on $h$ has the spectrum you found in step 2?) Is it zero for $n \lt 0$? What does that predict for the output *before* a sharp transient? Your figure must show it.
 
 **🔒 Milestone 6 — the decision.** Guiding questions: for an offline ERP study, is a delay or a pre-transient artifact worse, and why? For an online BCI updating every 100 ms, which option is even possible?
 
@@ -553,13 +555,13 @@ A notch removes one frequency $f_0$ and (ideally) nothing else. Pole–zero desi
 - Put a **pair of zeros on the unit circle** at angle $\pm\omega_0 = \pm 2\pi f_0/f_s$. This kills $f_0$ exactly.
 - Put a **pair of poles just inside**, at radius $r$ slightly less than 1, at the same angles. Away from $\omega_0$, each pole is almost as far from $e^{i\omega}$ as its zero, so the gain is ≈ 1. The closer $r$ is to 1, the narrower the notch.
 
-The width is described by the **quality factor** $Q = f_0 / \text{BW}$, where BW is the −3 dB bandwidth in Hz. For poles at radius $r$: $\text{BW} \approx (1 - r)\, f_s / \pi$.
+The width is described by the **quality factor** $Q = f_0 / \text{BW}$, where BW is the −3 dB bandwidth in Hz. For poles at radius $r$: $\text{BW} \approx (1 - r) f_s / \pi$.
 
 ### 10.3 The price: ringing
 
 The impulse response decays like $r^n$, so the time constant is about $1/(1-r)$ samples, which works out to
 
-$$\tau \approx \frac{1}{\pi\, \text{BW}} \text{ seconds}$$
+$$\tau \approx \frac{1}{\pi \text{BW}} \text{ seconds}$$
 
 **✏️ Exercise 10.2** · *Milestone 7 · quick* — A notch at 50 Hz with $Q = 30$. What is BW? About how long does it ring after a sharp transient? Would that matter for an ERP that lasts 500 ms?
 

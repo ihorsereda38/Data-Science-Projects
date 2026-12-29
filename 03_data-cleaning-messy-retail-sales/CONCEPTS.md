@@ -324,7 +324,7 @@ Don't delete, **move**. Rows that break a rule go into a second table, with a co
 
 **In BCI:** trials with more than 100 µV are usually thrown away, because they contain blinks or movements. That's a filter, too. Count for each class how many trials it removes. If people blink more during the left-hand trials, your filter has just changed the experiment.
 
-**✏️ Exercise 5.1** · *Milestone 5 · core* — A column has $n$ values: $n-1$ zeros and one value $a > 0$. Calculate the mean, the standard deviation (with $n-1$) and the z-score of $a$. Show that $a$ disappears and that the result is $(n-1)/\sqrt n$. From which $n$ on can the 3-sigma rule flag a single extreme value at all?
+**✏️ Exercise 5.1** · *Milestone 5 · core* — A column has $n$ values: $n-1$ zeros and one value $a \gt 0$. Calculate the mean, the standard deviation (with $n-1$) and the z-score of $a$. Show that $a$ disappears and that the result is $(n-1)/\sqrt n$. From which $n$ on can the 3-sigma rule flag a single extreme value at all?
 
 **✏️ Exercise 5.2** · *Milestone 5 · quick* — You want to remove shipping costs, and your pattern is `post`. Think of two tea shop products that would disappear as well. Which list do you look at before you delete?
 

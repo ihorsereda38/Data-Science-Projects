@@ -526,7 +526,7 @@ Then report the difference in points, the interval, $p$, $d$, and one or two sen
 
 **✏️ Exercise 7.2** · *Milestone 7 · core* — You have 12 monthly values from one state, and $\rho = 0.8$ between two months. How many independent values are they worth? And 120 months? What do you conclude about "collecting more months"?
 
-**✏️ Exercise 7.3** · *Milestone 7 · quick* — A colleague tests 10 regions against each other in all 45 pairs and finds two pairs with $p < 0.05$. How many would you expect if no region mattered?
+**✏️ Exercise 7.3** · *Milestone 7 · quick* — A colleague tests 10 regions against each other in all 45 pairs and finds two pairs with $p \lt 0.05$. How many would you expect if no region mattered?
 
 > ➡️ **Checkpoint: you now have everything for Milestone 7.**
 
