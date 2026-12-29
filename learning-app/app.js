@@ -296,17 +296,25 @@ const reader = () => tools ??= Promise.all([script('vendor/marked.umd.js'), scri
   });
   marked.use({
     extensions: [math('block', /^ {0,3}\$\$([\s\S]+?)\$\$[ \t]*(?:\n+|$)/, /^ {0,3}\$\$/m), math('inline', /^\$\$([\s\S]+?)\$\$|^\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$(?!\d)/, /\$/)],
-    renderer: { checkbox: ({ checked }) => `<span class="tick${checked ? ' on' : ''}"></span>` },
+    renderer: {
+      checkbox: ({ checked }) => `<span class="tick${checked ? ' on' : ''}"></span>`,
+      image: ({ href, text }) => /^img\/[\w-]+\.svg$/.test(href) ? `<span data-img="${esc(href.slice(4))}">${esc(text)}</span>` : esc(text),   // only a project's own pictures
+    },
   });
 }).catch(e => { tools = null; throw e; });
 /* KaTeX has no µ and ² of its own, but µV²/Hz is the unit of every EEG spectrum. */
 const units = tex => tex.replace(/\\text\{([^{}]*)\}/g, (_, t) => `\\text{${t.replace(/µ/g, '$\\mu$').replace(/²/g, '$^2$')}}`).replace(/µ/g, '\\mu ').replace(/²/g, '^2');
-async function rich(text) {
+async function rich(text, from = S.id) {
   await reader();
   const page = DOMPurify.sanitize(marked.parse(String(text)), { RETURN_DOM_FRAGMENT: true, FORBID_ATTR: ['style'], FORBID_TAGS: ['style', 'form', 'input', 'button', 'textarea', 'select', 'img', 'svg', 'math'] });
   for (const el of page.querySelectorAll('[data-tex]')) katex.render(units(el.dataset.tex), el, { displayMode: el.className === 'math', throwOnError: false });
+  for (const el of page.querySelectorAll('[data-img]')) {
+    const img = document.createElement('img');
+    Object.assign(img, { src: `docs/img/${from}-${el.dataset.img}`, alt: el.textContent });
+    el.replaceWith(img);
+  }
   for (const a of page.querySelectorAll('a')) {
-    const to = a.getAttribute('href') ?? '', other = to.match(/(?:^|\/)(\d\d|B\d\d)_[^/]*\/([^/#]*)/), file = other?.[2] ?? to, id = other?.[1] ?? S.id;
+    const to = a.getAttribute('href') ?? '', other = to.match(/(?:^|\/)(\d\d|B\d\d)_[^/]*\/([^/#]*)/), file = other?.[2] ?? to, id = other?.[1] ?? from;
     const tab = /^CONCEPTS\.md/.test(file) ? 'concepts' : /^evaluation\.md/.test(file) ? 'evaluation' : other && /\.md$/.test(file) && !/answers|notes|process/i.test(file) ? 'task' : '';
     if (/^https?:/.test(to)) Object.assign(a, { target: '_blank', rel: 'noopener' });
     else if (tab && stop(id)?.docs.includes(tab)) { a.href = `#read/${id}/${tab}`; }
@@ -314,7 +322,7 @@ async function rich(text) {
   }
   for (const t of page.querySelectorAll('table')) {
     const names = [...t.querySelectorAll('th')].map(h => h.textContent);
-    if (names.length > 2) t.className = 'stack';
+    if (names.length > 2 && [...t.querySelectorAll('td')].some(c => c.textContent.length > 24)) t.className = 'stack';   // tables with sentences turn into lists on a phone
     for (const r of t.tBodies[0]?.rows ?? []) [...r.cells].forEach((c, i) => c.dataset.l = names[i] ?? '');
     const box = document.createElement('div');
     box.className = 'scroll';
@@ -333,7 +341,7 @@ async function read(id, tab, section) {
   try {
     const answer = await fetch(`docs/${id}-${tab}.md`);
     if (!answer.ok) throw answer.status;
-    const text = await rich(await answer.text());
+    const text = await rich(await answer.text(), id);
     if (run !== shown) return;
     box.replaceChildren(text);
     const heads = [...box.querySelectorAll('h2')];

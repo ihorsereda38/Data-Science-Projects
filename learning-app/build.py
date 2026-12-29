@@ -132,7 +132,7 @@ def build():
     order = [(f"{n:02d}", 0) for n in range(1, 6)] + order
 
     shutil.rmtree(DIST / "docs", ignore_errors=True)
-    (DIST / "docs").mkdir(parents=True)
+    (DIST / "docs" / "img").mkdir(parents=True)
     folders = {p.name.split("_")[0]: p for p in ROOT.iterdir() if re.match(r"^(\d\d|B\d\d)_", p.name)}
     projects = []
     for pid, phase in order:
@@ -155,6 +155,8 @@ def build():
                     (DIST / "docs" / f"{pid}-{name}.md").write_text(read(source), encoding="utf-8", newline="\n")
             if sources["concepts"].exists():
                 project["prep"] = study_path(read(sources["concepts"]))
+                for picture in sorted((folder / "img").glob("*.svg")):
+                    shutil.copy(picture, DIST / "docs" / "img" / f"{pid}-{picture.name}")
             if sources["evaluation"].exists():
                 project["eval"], status = evaluation(read(sources["evaluation"]))
                 for number, state in status.items():

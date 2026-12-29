@@ -87,11 +87,16 @@ Writing or rewriting project briefs (`NN_*.md`, BCI modules) is curriculum desig
 
 ## 10. Concept documents (`CONCEPTS.md`)
 
-Every project folder gets a `CONCEPTS.md` (+ `CONCEPTS_answers.md`), written one phase ahead of the learner. Pilot and reference format: [B01](B01_signals-dsp-fundamentals/CONCEPTS.md). Writing them is curriculum design (rule 9) — do it fully. Format chosen by Ihor:
-- **Part A — Map:** concepts per milestone, prerequisite check, targeted reading list.
-- **Part B — Concepts:** ~60 % workbook (derivations with ✏️ exercises, answers in `CONCEPTS_answers.md`), ~40 % textbook (deep, continuous explanation). Go deep: derive *how* things are computed (e.g. how logistic-regression coefficients are fitted), don't just name them.
+Every project folder gets a `CONCEPTS.md` (+ `CONCEPTS_answers.md`), written one phase ahead of the learner. Reference format: [02](02_descriptive-statistics-world-happiness/CONCEPTS.md). The pilot [B01](B01_signals-dsp-fundamentals/CONCEPTS.md) still has the older, shorter style. Writing them is curriculum design (rule 9) — do it fully. Format chosen by Ihor:
+- **Part A — Map:** the question behind each milestone, study path, prerequisite check, short reading list.
+- **Part B — Concepts:** about 70 % explanation, 30 % ✏️ exercises (answers in `CONCEPTS_answers.md`). Go deep: derive *how* things are computed (e.g. how logistic-regression coefficients are fitted), don't just name them.
+- **Explain first** (his feedback of 29 Dec 2026: no bare formulas, connect them to the topic). No formula stands alone. The order is: the question in the topic → the idea in words → the formula with every symbol named → where it comes from → an example with numbers → what it does *not* tell you → **In your project** or a 🔒 item → **In BCI**.
+- **One invented example** from the project's topic runs through the whole document.
+- **Pictures:** 1–4 per document where they explain better than words, as SVG with a white background in `NN_<project>/img/`, with alt text. The script that draws them stays out of the repository.
 - **Part C — Readiness self-test:** questions only, no answers.
-- **Milestone links:** a study-path table in Part A (read → core/quick exercises → milestone), each section header says which milestone it prepares, each ✏️ exercise is tagged `Milestone N · core|quick`, and a ➡️ checkpoint ends the section after which a milestone can be done.
+- **Milestone links:** a study-path table in Part A (read → core/quick exercises → milestone; the app reads it, so keep its five columns), each section says which milestone it prepares, each ✏️ exercise is tagged `Milestone N · core|quick`, and a ➡️ checkpoint ends the section after which a milestone can be done.
+- **🔁** marks text that comes close to a review question from `QUESTIONS.md`.
+- **Formulas** must work on GitHub and in the app: no backslash before punctuation (`\,` `\%` `\{`), one formula per block, narrow enough for a phone.
 
 Boundaries, so the document stays H0 and does not repeat the `Churn_concepts_guide.docx` problem:
 - Toy / synthetic examples only — never the project's dataset, never its results.
