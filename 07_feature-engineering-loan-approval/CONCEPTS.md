@@ -609,9 +609,9 @@ No milestone needs this part, and it doesn't count in the evaluation. It's for t
 
 **✏️ Exercise 3.4** · *Milestone 3 · optional* — **Let the data choose the scale.** The bank sorts its old applications by income:
 
-| Thousand € | 1 | 2 | 4 | 8 | 16 |
+| Income (thousand €) | 1 | 2 | 4 | 8 | 16 |
 |---|---|---|---|---|---|
-| Approved | 20 % | 33 % | 50 % | 67 % | 80 % |
+| Approved (in %) | 20 | 33 | 50 | 67 | 80 |
 
 1. Calculate the log-odds of the five rates.
 2. Draw them twice: against the income, and against $\log_2$ of the income. Where do you get a straight line?

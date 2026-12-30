@@ -8,9 +8,13 @@ Read a section right before the milestone it belongs to, then go to your noteboo
 
 A single tree is easy to understand and not very reliable. A forest is reliable and hard to understand. The interesting part is *why* many weak trees together become a good model. Section 6 explains it with thermometers, and the translation to trees is your milestone. All examples come from ten invented borrowers, never from your dataset.
 
+Part D has more exercises, some of them extra hard. All of them are optional: no milestone needs them.
+
 | Marker | Meaning |
 |---|---|
-| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes |
+| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes, *optional* = only in Part D |
+| 💻 | Small simulation with invented data. Always optional (Part D) |
+| 🔥 | Extra hard. Always optional (Part D), with one hidden hint |
 | 🔒 | Part of a milestone. Only guiding steps, no answer anywhere: your notebook is the answer |
 | 💡 | Side note |
 | ➡️ | You have everything for this milestone. Go to your notebook |
@@ -159,7 +163,7 @@ In project 04, each coefficient swallowed a bit of noise. This tree has swallowe
 
 **✏️ Exercise 1.2** · *Milestone 1 · quick* — Which of these changes can change the tree? (a) income in € instead of thousand €, (b) logarithm of the income, (c) replacing the income by its rank (poorest = 1, …), (d) a new column "loan divided by income".
 
-> ➡️ **Checkpoint: you now have everything for Milestone 1.**
+> ➡️ **Checkpoint: you now have everything for Milestone 1.** Optional practice for later: 1.3, 1.4 and 🔥 1.5 (Part D).
 
 ---
 
@@ -191,7 +195,7 @@ So a tree tells a clear story, but a different sample might tell another one tha
 
 **✏️ Exercise 2.1** · *Milestone 2 · quick* — Use the tree above. (a) What does it predict for 1,800 € and 1 late payment? And for 6,000 € and 5 late payments? (b) A customer hears: "With one late payment fewer, you would have got the loan." For which people in our table is this true? (c) Is it a statement about the model or about reality?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 2.**
+> ➡️ **Checkpoint: you now have everything for Milestone 2.** Optional practice for later: 2.2 (Part D).
 
 ---
 
@@ -230,7 +234,7 @@ You can't see bias and variance in a single model. They're properties of the *me
 
 **✏️ Exercise 3.1** · *Milestone 3 · core* — A training set has 10,000 people. (a) How many leaves can the tree have at most with `max_depth=5`? And with `min_samples_leaf=100`? (b) A leaf has 100 people, 20 of them defaulted. How uncertain is this rate? Use $\pm 1.96 \sqrt{p(1-p)/n}$. (c) Do the same for a leaf with 4 people and 1 default. (d) So why does a minimum leaf size help with probabilities?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 3.**
+> ➡️ **Checkpoint: you now have everything for Milestone 3.** Optional practice for later: 3.2 (Part D).
 
 ---
 
@@ -274,7 +278,7 @@ Which one is the best? The training data can't tell, because it always prefers t
 
 **✏️ Exercise 4.1** · *Milestone 4 · core* — Take the tree of our ten people. (a) The second question works on 6 of the 10 people. How much impurity does it remove, weighted, and how many additional leaves does it need? (b) Now look at the *whole* tree compared with a single leaf: how much impurity does it remove, and how much is that per additional leaf? (c) Which link is weaker, so what falls off first if $\alpha$ rises? (d) The first question alone gains 0.213, less than the second one. Why isn't it superfluous?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 4.**
+> ➡️ **Checkpoint: you now have everything for Milestone 4.** Optional practice for later: 4.2 and 🔥 4.3 (Part D).
 
 ---
 
@@ -314,7 +318,7 @@ What you lose is the story. Nobody can read a hundred trees.
 
 **✏️ Exercise 5.1** · *Milestone 5 · quick* — A forest has 300 trees. (a) How many of them have never seen a particular person? (b) How probable is it that a person is missing in *both* of two particular trees? (c) What would change if you drew without putting people back?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 5.**
+> ➡️ **Checkpoint: you now have everything for Milestone 5.** Optional practice for later: 5.2 (Part D).
 
 ---
 
@@ -366,7 +370,7 @@ And one thing averaging can't do: if every thermometer shows 2 degrees too much 
 
 **✏️ Exercise 6.1** · *Milestone 6 · core* — (a) Thermometers with $\sigma^2 = 4$ and $\rho = 0.3$. Calculate the variance of the average for 1, 10 and infinitely many. (b) How many do you need so that you're at most 10 % above the floor? (c) Type X has $\sigma^2 = 4$ and $\rho = 0.5$. Type Y is worse, $\sigma^2 = 5$, but the errors have less in common, $\rho = 0.2$. Which type do you buy if you need one? And if you can buy 500?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 6.**
+> ➡️ **Checkpoint: you now have everything for Milestone 6.** Optional practice for later: 6.2, 6.3 and 🔥 6.4 (Part D).
 
 ---
 
@@ -402,7 +406,7 @@ After 100 combinations, you take the best one. Its cross-validation result is a 
 
 **✏️ Exercise 7.1** · *Milestone 7 · quick* — You'd be happy with any setting among the best 5 % of all possible ones. (a) How probable is it that 60 random attempts hit at least one of them? (b) Why doesn't the answer depend on the number of settings (3 or 8)?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 7.**
+> ➡️ **Checkpoint: you now have everything for Milestone 7.** Optional practice for later: 7.2 (Part D).
 
 ---
 
@@ -456,7 +460,7 @@ It's the same idea as the out-of-fold predictions from project 06, but you get i
 | Number of rooms | 0.22 | 0.015 |
 | Has a balcony | 0.03 | 0.030 |
 
-> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C. The bridge follows when you've finished B02.
+> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C. The bridge follows when you've finished B02. Optional practice for later: 8.2, 8.3, 🔥 8.4 and 🔥 8.5 (Part D).
 
 ---
 
@@ -502,3 +506,186 @@ Answer in your own words, without this document. There are no answers here: if y
 8. Why don't you need to search for the best number of trees? (§7)
 9. A random number has the highest built-in importance. How can that be? (§8)
 10. Under which condition is the OOB score honest? (§8)
+
+---
+
+# Part D — More practice (optional)
+
+No milestone needs this part, and it doesn't count in the evaluation. It's for the days when you want to go deeper, or when you want to know whether you have really understood something.
+
+- **When?** Best a few days after the milestone. Then you have to remember the idea instead of copying it from the page you have just read.
+- **Which?** Pick what interests you. The number shows the section with the theory, the tag shows the milestone.
+- **How long?** ✏️ on paper: 5 to 20 minutes. 💻 a small simulation with invented data: 20 to 40 minutes. 🔥 extra hard: it needs several ideas at once, so plan up to an hour.
+- **Stuck?** Every 🔥 exercise has a hidden hint. All answers are in the last part of [CONCEPTS_answers.md](CONCEPTS_answers.md).
+
+## Optional exercises
+
+**✏️ Exercise 1.3** · *Milestone 1 · optional* — **Why not simply count mistakes?** 800 customers, 400 of them defaulted. Question A makes two groups of 400 people, with 300 and 100 defaults. Question B makes a group of 600 people with 400 defaults and a group of 200 people with none.
+
+1. Give every group the answer of its majority. How many mistakes are left after A, and how many after B?
+2. Now calculate the Gini impurity after A and after B.
+3. Which question would you ask first? What does Gini see that the number of mistakes doesn't?
+4. Let $q$ be the share of people in the first group, and $p_1$ and $p_2$ the rates of defaults in both groups. Show that the gain of a question is always $2q(1 - q)(p_1 - p_2)^2$. When is it zero? What does the factor $q(1 - q)$ reward?
+
+**✏️ Exercise 1.4** · *Milestone 1 · optional* — **A staircase for a slanted border.** The customers are spread evenly over a square. To the right is the income, upwards the loan, both from 0 to 1. Everybody above the diagonal defaults.
+
+1. The tree may only ask one question. Which one is the best, and for how many percent of the people is it right?
+2. Now it cuts the square into $k$ vertical strips of equal width. Then it gives every strip its own horizontal cut, in the middle of the diagonal piece. Draw one strip, and show that all strips together are wrong for $1/(4k)$ of the people.
+3. How many leaves does this tree need to be right for 99 %? And for 99.9 %?
+4. Which column would solve the problem with a single question?
+
+**✏️ Exercise 2.2** · *Milestone 2 · optional* — **Four out of four.** In the tree of the ten people, one leaf says "4 of 4 defaulted", and another one says "0 of 4".
+
+1. Suppose that the true default rate in the second group is 30 %. How probable is it that you see no default among four people?
+2. Up to which true rate is "0 of 4" still possible with a probability of at least 5 %?
+3. For $n$ people without a default, there's a rule of thumb: the rate may still be as high as $3/n$. Derive it. (For small $x$, $\ln(1 - x) \approx -x$, and $\ln 0.05 \approx -3$.) How many people do you need before you can say "less than 1 %"?
+4. Correct both leaves with the shrinkage formula from [project 07, Section 4.3](../07_feature-engineering-loan-approval/CONCEPTS.md). The overall rate is 40 %, and $m = 10$.
+5. Your BCI hasn't raised a false alarm for 20 minutes. How many false alarms per hour may it still have?
+
+**✏️ Exercise 3.2** · *Milestone 3 · optional* — **The brake that hides a group.** Of 10,000 customers, 200 defaulted. A small group of 40 customers contains 24 of these defaults.
+
+1. Calculate the default rate of all customers, of the small group and of everybody else.
+2. The tree has `min_samples_leaf=100`. So the small group must share its leaf with at least 60 others. Which rate does this leaf show?
+3. The credit union refuses loans from 30 % on. What happens to the small group?
+4. So you set the minimum to 10. I simulated that with customers for whom all other columns are pure noise. The tree found about two thirds of the special people, and also about seven other groups with "30 % or more". Where do these seven come from?
+5. What has to decide about the right leaf size?
+
+**✏️ Exercise 4.2** · *Milestone 4 · optional* — **Stop early or cut later?** Take the example from Section 1.3 with four groups of 100 people: low or high income, few or many late payments. Everybody defaults who has *either* a low income *or* many late payments, but not both.
+
+1. Calculate the gain of the best first question. Then calculate the gain of the second question in one half, weighted with its share of the people.
+2. Somebody sets a brake: "Stop as soon as a question gains less than 0.01." Which tree do they get?
+3. Now the tree grows freely and has four leaves. Calculate $g$ from Section 4.1 for one of the lower branches and for the whole tree. Up to which $\alpha$ does the tree survive?
+4. Explain in one sentence why "first grow, then cut" is better than "stop when it's no longer worth it".
+
+**✏️ Exercise 5.2** · *Milestone 5 · optional* — **The best question isn't on the list.** Before each question, a forest draws a few columns by chance.
+
+1. There are 16 columns, and `max_features` is 4. How probable is it that the strongest column may be used for one particular question? And at least once along a path of five questions?
+2. Now there are 100 columns, only two of them are useful, and `max_features` is 10. How probable is it that at least one useful column is on the list?
+3. What do the trees do with all the other questions?
+4. A BCI has 320 columns, six of them useful, and `max_features` is 17 (about the square root). Calculate the same probability. Which two changes would help?
+
+**✏️ Exercise 6.2** · *Milestone 6 · optional* — **What are a hundred thermometers worth?** A single thermometer has an error with the variance 4. For the average of 100 of them, you measure a variance of 1.24.
+
+1. Calculate $\rho$ from the formula in Section 6.2.
+2. How many *independent* thermometers would give the same variance?
+3. Show that in general, $B$ thermometers are worth $B/(1 + (B - 1)\rho)$ independent ones. What happens if $B$ gets very large?
+4. In an EEG session, the errors of two trials have the correlation 0.05, because the cap and the person are the same. What are 100 trials from one session worth? And 10 trials from each of 10 sessions, if different sessions have nothing in common?
+
+**✏️ Exercise 6.3** · *Milestone 6 · optional* — **Can everybody disagree with everybody?** If the errors of two thermometers always point in opposite directions, their average is perfect. So why not buy a hundred thermometers that all disagree with each other?
+
+1. Which $\rho$ do two such thermometers have? Put it into the formula from Section 6.2.
+2. A variance can't be negative. Use this to find the smallest possible $\rho$ for $B$ thermometers.
+3. Calculate this limit for 2, 3, 10 and 100. Why is it impossible for three thermometers that each pair points in opposite directions?
+4. So where is the most to gain: from $\rho = 0.5$ to 0.1, or from 0 to negative values?
+
+**💻 Exercise 7.2** · *Milestone 7 · optional* — **Nine attempts.** Test the claim from Section 7.2 yourself. The quality of a model is a hill: $e^{-u^2/2}$, where $u$ is the distance between your first setting and its (unknown, random) best value, divided by 0.1. Both settings lie between 0 and 1, and the second one doesn't matter at all.
+
+1. Take a 3 × 3 grid with the values 1/6, 1/2 and 5/6, and nine random points. Predict which method finds the better quality on average, and by how much.
+2. Simulate it with some thousand random hills.
+3. Now both settings matter: the quality is the product of two such hills. Predict and simulate again.
+4. So what has to be true for random search to win?
+
+**💻 Exercise 8.2** · *Milestone 8 · optional* — **The best of ninety-nine borders.** 100 people, 40 defaults. Column 1 is a coin flip, column 2 a random number between 0 and 1. Neither has anything to do with the defaults.
+
+1. Calculate the gain of the coin flip, and the gain of the *best* border for the random number. Repeat it 1,000 times. What are the two averages, and how often does the random number win?
+2. A real yes/no column divides the people into two halves. How far apart must the two default rates be so that it gains as much as the random number? Use the formula from Exercise 1.3.
+3. Repeat 1 and 2 with a group of 20 people, 8 of them with a default. What does the result say about the lower part of a free tree?
+
+**✏️ Exercise 8.3** · *Milestone 8 · optional* — **The same model, opposite importances.** Somebody else builds a tree for the ten people and starts with the *other* question: income below 4,150 €? Only if the answer is yes, it asks: fewer than 2 late payments?
+
+1. Show that this tree gives everybody the same answer as the tree in Section 1, including people who aren't in the table.
+2. Calculate the built-in importance of both columns for the new tree, as in Section 8.1.
+3. Compare both trees. Which column is "the most important one"?
+4. What would the permutation importance say about the two trees?
+5. So what does the built-in importance describe, and what doesn't it describe?
+
+**✏️ Exercise 9.2** · *BCI bridge · optional* — **Drawing whole runs.** A recording has 6 runs with 20 trials each. Instead of single trials, each tree now draws six whole *runs*, and each run is put back after drawing.
+
+1. How probable is it that a tree has never seen a particular run?
+2. How many different runs does a tree know on average?
+3. A forest has 300 trees. How many of them can judge a trial without knowing any trial of the same run? Compare it with Exercise 9.1.
+4. What is the price for that? Think of a recording with only 3 runs.
+
+## Extra hard
+
+**🔥 Exercise 1.5** · *Milestone 1 · extra hard* — **Always the best question, and still not the best tree.** Somebody claims: "If every single question is the best possible one, the whole tree is the best possible one, too."
+
+1. Disprove it. Invent eight people with three yes/no columns A, B and C, so that A and B together explain everything with two questions in a row. But a tree that always takes the best next question needs three in a row.
+2. Prove it with the Gini gains of the three possible first questions.
+3. So why doesn't the computer look one question further? Suppose there are 1,000 possible borders. How many attempts does the best first question need? And how many does it need if you want to find the best question together with the best follow-up question on each side?
+4. In a forest, some trees get your example right with only two questions in a row. Which of the two ingredients from Section 5 makes this possible?
+
+<details>
+<summary>Hint</summary>
+
+Start with a pattern in which A alone and B alone are worthless. Then add a column C that agrees with the answer for six of the eight people.
+
+</details>
+
+**🔥 Exercise 4.3** · *Milestone 4 · extra hard* — **The tree that α never chooses.** For the ten people, there are three trees: one leaf (impurity 0.48), two leaves (0.267) and three leaves (0).
+
+1. The cost is impurity plus $\alpha$ times the number of leaves. Draw the cost of the three trees as lines over $\alpha$, all in one picture. Which tree is the cheapest for which $\alpha$?
+2. Show that the tree with two leaves never wins.
+3. Another tree grows freely to 8 leaves. The best trees with 1, 2, 3, 5 and 8 leaves have the impurities 0.48, 0.40, 0.36, 0.20 and 0.17. Which of them can $\alpha$ choose, and for which values?
+4. Now draw the impurity against the number of leaves for these five trees. How can you see in this picture which trees will never be chosen? Explain why.
+5. Somebody finds out that the tree with 3 leaves is the best one for new people. Can cost-complexity pruning find it?
+
+<details>
+<summary>Hint</summary>
+
+For question 4: connect two of the points with a straight line. What does it mean for a third point if it lies above this line?
+
+</details>
+
+**🔥 Exercise 6.4** · *Milestone 6 · extra hard* — **The bad thermometer.** You have two thermometers. The error of the good one has the variance 1, the error of the bad one has the variance 4.
+
+1. The errors are independent. Calculate the variance of the ordinary average. Is it worth using the bad one?
+2. Now give the bad one the weight $w$ and the good one the weight $1 - w$. Find the best $w$ and the variance that you reach.
+3. Now the errors have the covariance $c$. Show that the best weight for the bad one is $w = (1 - c)/(5 - 2c)$. For which $c$ is it zero, and for which is it negative?
+4. The correlation is 0.9, so $c = 1.8$. Calculate the weight and the variance. Then explain in words how a bad thermometer with a *negative* weight can help.
+5. An electrode over the hand area measures the brain signal plus noise. A neighbouring electrode measures nearly the same noise, but none of this signal. Which weight should it get? What does that mean for the sentence "this electrode contains no information, so we leave it out"?
+
+<details>
+<summary>Hint</summary>
+
+The weights must add up to 1, because otherwise the result doesn't show the temperature any more. For question 4, look at the difference "bad minus good": what does it contain, and what doesn't it contain?
+
+</details>
+
+**🔥 Exercise 8.4** · *Milestone 8 · extra hard* — **An importance of fifty.** A table contains the income twice, as the columns $x_1$ and $x_2$. They're exact copies, with mean 0 and variance 1. Two models calculate the same risk score: model A uses $f = x_1$, model B uses $f = 5 x_1 - 4 x_2$.
+
+1. Show that both models say the same for every real person.
+2. Shuffle $x_1$. Calculate the mean squared difference between the old and the new predictions, for A and for B.
+3. Do the same for $x_2$.
+4. How much worse would the predictions get if you removed $x_1$ from the table and fitted a new model?
+5. After shuffling, there are people whose income in column 1 doesn't match the one in column 2. What does the number for model B really describe?
+6. A paper shows a head with coloured electrodes: the permutation importance of each channel. Neighbouring electrodes record nearly the same signal. What do you believe, and what could the authors shuffle instead?
+
+<details>
+<summary>Hint</summary>
+
+For question 2: write the difference between the new and the old prediction as a number times "shuffled value minus old value". These two values are independent, and each has the variance 1.
+
+</details>
+
+**🔥 Exercise 8.5** · *Milestones 1–8 · extra hard* — **Check the report.** A credit union has tested trees and forests on 2,000 customers. Every customer appears once. The report says:
+
+- **A.** "Our free tree has an AUC of 1.00 on the training data. So it has found the rule behind the defaults."
+- **B.** "With the logarithm of the income, the AUC of the tree rises from 0.681 to 0.684, because the logarithm calms the outliers."
+- **C.** "One leaf contains 6 customers and no default. So a loan to such people has no risk."
+- **D.** "We searched for the best number of trees between 10 and 500. The winner was 340 with an AUC of 0.781, compared with 0.780 for 500. So more than 340 trees lead to overfitting."
+- **E.** "The forest has an OOB AUC of 0.775 and a cross-validated AUC of 0.780. These two numbers fit together."
+- **F.** "The customer number has the highest built-in importance, 0.21, and a permutation importance of 0.000. So it's our strongest feature."
+- **G.** "If we shuffle the income, the AUC falls only by 0.001. So the income has nothing to do with defaults."
+- **H.** "The first question of our tree is about the income. So a higher income would protect these customers from a default."
+
+1. One statement is fine. Which one? What is wrong with the other seven?
+2. How high may the default rate in C really be?
+3. Statement B can't be true. Which part of it, exactly? And how can the AUC change at all?
+
+<details>
+<summary>Hint</summary>
+
+For question 3: between two neighbouring incomes in the training data, the border lies in the middle. Where is this middle after taking the logarithm?
+
+</details>
