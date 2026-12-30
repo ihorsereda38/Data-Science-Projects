@@ -8,9 +8,13 @@ Read a section right before the milestone it belongs to, then go to your noteboo
 
 In projects 06 to 09, every row had a right answer. Here, nobody can tell you "wrong". That makes the project easy to finish and hard to do well: k-means *always* returns groups, even if there are none. So besides the algorithm, this document is about one question: do the groups say something about the customers, or only about the method? All examples come from an invented café, never from your dataset.
 
+Part D has more exercises, some of them extra hard. All of them are optional: no milestone needs them.
+
 | Marker | Meaning |
 |---|---|
-| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes |
+| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes, *optional* = only in Part D |
+| 💻 | Small simulation with invented data. Always optional (Part D) |
+| 🔥 | Extra hard. Always optional (Part D), with one hidden hint |
 | 🔒 | Part of a milestone. Only guiding steps, no answer anywhere: your notebook is the answer |
 | 💡 | Side note |
 | ➡️ | You have everything for this milestone. Go to your notebook |
@@ -117,7 +121,7 @@ Is that what you want? If 400 € instead of 30 € is really "as different as t
 
 **✏️ Exercise 1.1** · *Milestone 1 · core* — The reference day is 30 June. Customer X: 20 € on 3 June, 35 € on 17 June, −35 € on 17 June (cancelled), 10 € on 25 June. Customer Y: 300 € on 2 January. (a) Calculate R, F and M for X if you remove the cancelled order together with its partner. (b) And if you simply count and add up all rows? (c) Calculate R, F and M for Y. What separates Y from a new customer who came for the first time yesterday?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 1.**
+> ➡️ **Checkpoint: you now have everything for Milestone 1.** Optional practice for later: 1.2 (Part D).
 
 ---
 
@@ -164,7 +168,7 @@ If you use a logarithm, take it first and scale afterwards. The logarithm change
 
 **✏️ Exercise 2.1** · *Milestone 2 · core* — Use P, Q and R with the standard deviations 20 visits and 300 €. (a) Calculate the squared distances between P and Q and between P and R after scaling. Who is similar to P now? (b) The owner says: "Money should count twice as much in the squared distance." By which number do you multiply the scaled column? (c) What's the new distance between P and R?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 2.**
+> ➡️ **Checkpoint: you now have everything for Milestone 2.** Optional practice for later: 2.2, 🔥 2.3 and 🔥 7.3 (Part D).
 
 ---
 
@@ -236,7 +240,7 @@ The blue curve bends as well. For evenly spread points in two dimensions, the in
 
 **✏️ Exercise 3.2** · *Milestone 3 · quick* — Somebody presents a solution with an inertia of 0. What have they done, and why is it worthless?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 3.**
+> ➡️ **Checkpoint: you now have everything for Milestone 3.** Optional practice for later: 3.3, 3.4 and 🔥 3.5 (Part D).
 
 ---
 
@@ -292,7 +296,7 @@ The silhouette also has a taste of its own. It likes round, well-separated group
 
 **✏️ Exercise 4.1** · *Milestone 4 · core* — The five customers from Exercise 3.1 are divided into three groups: 1 and 2, 6 and 7, and 11 alone. (a) Calculate $s$ for customers 2, 6 and 7. (b) What should a customer get who is alone in a group? Why can't the formula be used? (c) Now 6, 7 and 11 are one group. Calculate $s$ for 6 and for 11.
 
-> ➡️ **Checkpoint: you now have everything for Milestone 4.**
+> ➡️ **Checkpoint: you now have everything for Milestone 4.** Optional practice for later: 4.2 (Part D).
 
 ---
 
@@ -332,7 +336,7 @@ Then K depends on the use. Can the shop treat the groups differently? If two gro
 
 **✏️ Exercise 5.1** · *Milestone 5 · quick* — Five customers. Solution 1 gives the numbers 0, 0, 1, 1, 2. (a) Solution 2 gives 2, 2, 0, 0, 1. How similar are they? (b) Solution 3 gives 0, 0, 1, 1, 1. There are ten pairs of customers. For how many of them do solutions 1 and 3 agree on "together" or "apart"?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 5.**
+> ➡️ **Checkpoint: you now have everything for Milestone 5.** Optional practice for later: 5.2, 5.3, 🔥 5.4 and 🔥 7.3 (Part D).
 
 ---
 
@@ -364,7 +368,7 @@ A fair check uses something that k-means has never seen: another column, or the 
 
 **✏️ Exercise 6.1** · *Milestone 6 · core* — All customers of the café: 5 visits per month on average (standard deviation 4) and 8 € per visit (standard deviation 5). Three groups: G1 with 1.5 visits and 4 €, G2 with 9 visits and 4 €, G3 with 2 visits and 22 €. (a) Calculate the comparison values of Section 6.1 for each group. (b) Which group brings the most money per customer and month? (c) Give each group a name that can be read off the table. (d) A colleague tests whether G1 and G3 differ in € per visit, and gets $p \lt 0.001$. What do you say?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 6.**
+> ➡️ **Checkpoint: you now have everything for Milestone 6.** Optional practice for later: 6.2 (Part D).
 
 ---
 
@@ -407,7 +411,7 @@ From this follow two rules. If two groups overlap in the picture, they may still
 
 **✏️ Exercise 7.1** · *Milestone 7 · core* — A covariance matrix has 5 and 2 on the diagonal, and 2 beside it. (a) Show that (2, 1) and (1, −2) are eigenvectors, and find their eigenvalues. (b) Which share of the variance does the first axis contain? (c) A customer lies at (3, 1), measured from the mean. Where is this customer on the first axis? (Remember the length 1.)
 
-> ➡️ **Checkpoint: you now have everything for Milestone 7.**
+> ➡️ **Checkpoint: you now have everything for Milestone 7.** Optional practice for later: 7.2 and 🔥 7.3 (Part D).
 
 ---
 
@@ -432,7 +436,7 @@ The strong one refers to something that is special about *this* group in the pro
 
 **✏️ Exercise 8.1** · *Milestone 8 · quick* — "The customers in G3 (Exercise 6.1) spend the most per visit. So we give them a discount of 20 %." Name two problems, and write a better version.
 
-> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C. The bridge follows when you've finished B02.
+> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C. The bridge follows when you've finished B02. Optional practice for later: 8.2 and 🔥 8.3 (Part D).
 
 ---
 
@@ -484,3 +488,188 @@ Answer in your own words, without this document. There are no answers here: if y
 8. Why is a significant difference between two clusters no proof that they exist? (§6)
 9. What does an eigenvalue of the covariance matrix tell you in PCA? (§7)
 10. Two groups overlap in the PCA picture. Give two possible explanations. (§7)
+
+---
+
+# Part D — More practice (optional)
+
+No milestone needs this part, and it doesn't count in the evaluation. It's for the days when you want to go deeper, or when you want to know whether you have really understood something.
+
+- **When?** Best a few days after the milestone. Then you have to remember the idea instead of copying it from the page you have just read.
+- **Which?** Pick what interests you. The number shows the section with the theory, the tag shows the milestone.
+- **How long?** ✏️ on paper: 5 to 20 minutes. 💻 a small simulation with invented data: 20 to 40 minutes. 🔥 extra hard: it needs several ideas at once, so plan up to an hour.
+- **Stuck?** Every 🔥 exercise has a hidden hint. All answers are in the last part of [CONCEPTS_answers.md](CONCEPTS_answers.md).
+
+## Optional exercises
+
+**✏️ Exercise 1.2** · *Milestone 1 · optional* — **Is this customer gone?** Customer X comes every 7 days on average, customer Y every 90 days. Both were there for the last time 21 days ago, so both have the same recency.
+
+1. Which of the two would you worry about? Invent a number that makes the difference visible.
+2. Suppose that the visits happen at random, one every $g$ days on average. Then a break lasts longer than $t$ days with the probability $e^{-t/g}$. Calculate it for X and for Y.
+3. The café has 200 customers like X. At any moment, how many of them have been away for more than 21 days, just by chance?
+4. The café sends a letter to everybody who has been away for more than 21 days. Who gets it for no reason, and what would be a better rule?
+5. A nerve cell fires 10 times per second on average, at random. In a recording of one minute, it's silent for half a second. Is something wrong with this cell?
+
+**✏️ Exercise 2.2** · *Milestone 2 · optional* — **Everybody is equally far away.** Two groups of customers differ only in one column. Their centres are 3 apart there, and each group scatters with a standard deviation of 1. Now somebody adds $m$ useless columns. They also have the standard deviation 1, but they have nothing to do with the groups.
+
+1. In the first column, two customers of the same group have a squared distance of 2 on average (A2). For two customers of different groups, it's $2 + 3^2 = 11$. What do you get with $m$ useless columns?
+2. Take the roots. How many times farther away are the customers of the other group, for 0, 9 and 63 useless columns?
+3. What does this mean for k-NN from project 09, which asks the nearest neighbour?
+4. I tried k-means with 300 customers. It put 93 % into the right group without useless columns, and 92 % with 63 of them. Why does it suffer so little? (What is a centre made of? And what happens to a useless column if you compare the distances to two centres?)
+5. An EEG cap has 64 electrodes, and a movement changes only three of them. What do you do before you calculate distances?
+
+**✏️ Exercise 3.3** · *Milestone 3 · optional* — **An elbow curve for nothing.** Some customers have no groups at all. They're spread evenly.
+
+1. One column: they fill a line of length 1, and k-means cuts it into $K$ equal pieces. A piece of length $L$ has the variance $L^2/12$. Show that the inertia falls like $1/K^2$.
+2. Two columns: they fill a square, and it's cut into $K = k^2$ small squares. Show that the inertia falls like $1/K$.
+3. Ten independent columns: with K = 2, only one of them can be cut in half. Which share of the inertia is left? And with K = 4, if two columns are cut in half?
+4. A colleague has ten columns. Their curve falls slowly and has no bend. They write: "So there are no groups." Why doesn't the curve prove that, and what must they compare it with?
+
+**💻 Exercise 3.4** · *Milestone 3 · optional* — **Ten groups, one attempt.** There are $K$ groups of the same size, far apart from each other. The $K$ start centres are customers drawn at random.
+
+1. How probable is it that every group gets exactly one start centre? Find a formula and calculate it for $K$ = 3, 5 and 10.
+2. What happens if two centres start in the same group, and another group gets none?
+3. Simulate it: 10 groups with 30 customers each in the plane, with a standard deviation of 1 in both directions. The centres of the groups lie on a grid, 10 apart. Do many single runs with random starts. How many of them find the best solution? Predict first.
+4. Why is the result better than the formula?
+5. Now k-means++ with two of these groups. The second centre is drawn with a probability proportional to the squared distance from the first one. This squared distance is 4 on average for customers of the same group, and 104 for the others. How probable is a good start?
+
+**✏️ Exercise 4.2** · *Milestone 4 · optional* — **Groups of groups.** Eight customers and their visits per month: 1, 2, 5, 6, 21, 22, 25 and 26.
+
+1. Calculate the silhouette of the customer with 2 visits. First for K = 2 (1 to 6 and 21 to 26), then for K = 4 (four neighbouring pairs).
+2. The mean over all eight customers is 0.85 for K = 2 and 0.75 for K = 4. What does the café do if it only looks for the largest value?
+3. Are the four pairs "wrong"? Why does the silhouette prefer the two large groups?
+4. Describe these customers in two sentences. What could you do in the analysis to see both levels?
+
+**✏️ Exercise 5.2** · *Milestone 5 · optional* — **The tight group and the wide one.** Half of the guests only drink coffee. They pay 4 € on average, with a standard deviation of 1 €. The other half has lunch and pays 10 € on average, with a standard deviation of 3 €. Both groups form bell curves.
+
+1. The centres are at 4 and 10. Where does k-means put the border? How many percent of the lunch guests land on the wrong side? ($\Phi(-1) = 0.16$)
+2. The best border lies where both bell curves have the same height, at 6 €. How many percent of each group are wrong there? ($\Phi(-1.33) = 0.09$, $\Phi(-2) = 0.02$)
+3. Now comes the *move* step. In which direction do the two centres go, and what does this do to the border?
+4. Would ten times as many guests help?
+5. Which number in your profile table can warn you?
+
+**✏️ Exercise 5.3** · *Milestone 5 · optional* — **Agreement by chance.** In Exercise 5.1, two solutions agreed on 8 of 10 pairs. Is that a lot?
+
+1. Two solutions have nothing to do with each other, and each one has $K$ equally large groups. How probable is it that they agree about a random pair, so both say "together" or both say "apart"? Calculate it for K = 2 and for K = 10.
+2. A report says: "With ten groups, our two halves agree on 90 % of all pairs." Translate this into a scale on which 0 means chance and 1 means identical.
+3. Do the same for solutions 1 and 3 of Exercise 5.1. Solution 1 puts 2 of the 10 pairs together, solution 3 puts 4 of them together. Your result is the adjusted Rand index.
+4. Why is the plain share of pairs a bad number if you compare different K?
+
+**✏️ Exercise 6.2** · *Milestone 6 · optional* — **A huge effect from nothing.** The spending of 200 customers forms a single bell curve. After scaling, it has the mean 0 and the standard deviation 1. You cut it in the middle.
+
+1. The lower half has the mean −0.80, the upper half +0.80. Inside each half, the standard deviation is 0.60. How many standard deviations are the halves apart? That's Cohen's $d$ from [project 02, Section 7.4](../02_descriptive-statistics-world-happiness/CONCEPTS.md), where 0.8 already counts as large.
+2. What does this number say about the question "are there two kinds of customers?"
+3. Now a fair check: you compare the same two halves in the *next* month. The spending of the two months has the correlation 0.5. That means that a group keeps half of its distance from the mean. How far are the halves apart now? What would it be with a correlation of 0?
+4. So the halves of a bell curve pass the fair check, although there aren't two kinds of customers. What does this check show, and what doesn't it show?
+
+**💻 Exercise 7.2** · *Milestone 7 · optional* — **A first axis from nothing.** 50 customers have 10 columns of random numbers, all independent and with the same variance. So in truth, no direction is special.
+
+1. Which share of the variance should the first PCA axis contain? Which share do you expect in the simulation?
+2. Simulate it a few hundred times. Note the share of the first axis, and of the first two together.
+3. Do it again with 500 customers. What changes, and why?
+4. A report says: "Our first axis contains 18 % of the variance of ten columns. That's nearly twice as much as a single column, so there's a hidden factor." The study had 50 customers. What do you answer?
+
+**✏️ Exercise 8.2** · *Milestone 8 · optional* — **The voucher that always works.** The café sorts its customers by what they spent this month. The mean is 40 €. The lower half spent 24 € on average and gets a voucher. Next month, the lower half spends 32 €. The owner is happy: "A third more!"
+
+1. The spending of two months has the correlation 0.5, so a group keeps only half of its distance from the mean. What do you expect for the lower half *without* any voucher?
+2. The upper half spent 56 €. What do you expect for next month? Are the good customers leaving?
+3. Next time, only the lowest fifth gets a voucher. They spent 12 € on average. What will happen, even if the voucher is worthless?
+4. How must the owner give out the vouchers in order to learn something?
+5. Ten people are very bad at controlling a BCI on the first day. They get a special training, and in the next session, they're 8 points better. What do you ask before you believe in the training?
+
+**✏️ Exercise 9.2** · *BCI bridge · optional* — **One wrong label in the middle.** A brain state lasts 80 ms. The EEG has 250 samples per second, and every sample gets the label of the most similar map. Each label is wrong with a probability of 5 %, independently of the others.
+
+1. How many samples does the state have? How probable is it that all of them get the right label?
+2. Suppose that one label in the middle is wrong. How many states do you count instead of one, and how long are they on average?
+3. What does the same mistake do to the coverage?
+4. I simulated states that really last 80 ms. With 5 % wrong labels, the measured mean duration was 28 ms, but every coverage changed by less than one point. Which of the two numbers would you trust? What would you do before you report the other one?
+5. With open eyes, there's more noise from blinks and muscles. Somebody finds: "With open eyes, the states are shorter." Which other explanation is there, and how can you test it?
+
+## Extra hard
+
+**🔥 Exercise 2.3** · *Milestone 2 · extra hard* — **Scaling hid my groups.** There are ten columns, all in the same unit. One of them contains two groups of the same size, with the centres at −1.5 and +1.5 and a standard deviation of 1 inside each group. The nine others contain no groups. Their standard deviation is 1.
+
+1. Calculate the variance of the useful column over all customers. Which two parts does it consist of?
+2. Which share does this column have in all squared distances (Section 2.2), before and after standardising?
+3. How far apart are the two centres after standardising? And what has changed in the nine useless columns?
+4. Simulate it with 300 customers and K = 2. How many customers land in the right group, with and without standardising?
+5. So here, standardising does harm. Why do you still need it in most projects? Describe one situation for each case.
+6. The best scaling would divide each column by the spread *inside* the groups. Why can't k-means do that? Which method from project 09 can?
+
+<details>
+<summary>Hint</summary>
+
+For question 1: part of the variance is the spread inside the groups. The other part comes from the distance between each group's centre and the mean of all customers.
+
+</details>
+
+**🔥 Exercise 3.5** · *Milestone 3 · extra hard* — **The better move that k-means doesn't see.** K-means asks each customer: "Which centre is the nearest one?" That sounds like the right question. It isn't quite.
+
+1. A group has $n$ members. A new customer joins who is $d$ away from its centre. Show that the inertia of the group rises by $\frac{n}{n+1} d^2$, not by $d^2$.
+2. A customer who is $d$ away from the centre leaves a group with $n$ members. Show that the inertia falls by $\frac{n}{n-1} d^2$.
+3. Four customers have 1, 7, 11 and 11 visits. The groups are 1, 7 and 11, 11. Show that k-means stops here.
+4. Now move only the customer with 7 visits. What happens to the inertia?
+5. Why doesn't k-means see this move? For which groups does it matter, and for which hardly at all?
+6. Write a better rule: when should a customer change the group?
+
+<details>
+<summary>Hint</summary>
+
+For question 1: the centre moves towards the new customer, by one part in n+1 of the way. Add up what the old members pay more than before, and what the new member pays.
+
+</details>
+
+**🔥 Exercise 5.4** · *Milestone 5 · extra hard* — **Are there people who can't?** In BCI papers, you often read that some people simply can't control a BCI. A lab measures the accuracy of 50 people. K-means with K = 2 finds one group at 58 % and one at 82 %. The lab writes: "There are two kinds of people."
+
+1. Show that a *single* bell curve with the mean 70 and the standard deviation 15 gives the same two centres. (The halves of a bell curve have their means 0.8 standard deviations away from the middle.)
+2. In another world, there really are two kinds of people: one half around 58, the other half around 82, each with a standard deviation of 9. Calculate the mean and the standard deviation over all people. What do you notice?
+3. So the centres, the mean and the standard deviation can't tell the two worlds apart. Where would you look? How many of 50 people do you expect between 67 and 73 % in each world? ($\Phi(0.2) = 0.58$, $\Phi(1) = 0.84$, $\Phi(1.67) = 0.95$)
+4. Are 50 people enough to decide between the two worlds?
+5. You never see the true accuracy of a person, only the result of 60 trials. What does that do to a gap between two groups?
+6. Which sentence may the lab publish?
+
+<details>
+<summary>Hint</summary>
+
+For question 4: a count of about 8 people scatters by chance, with a standard deviation of roughly the root of 8. Compare this with the difference between the two worlds.
+
+</details>
+
+**🔥 Exercise 7.3** · *Milestones 2, 5, 7 · extra hard* — **The last tenth.** Half of the regulars at the café only drink coffee. The other half always takes cake, too. You have two scaled columns with a correlation of 0.8: visits and money.
+
+1. Section 7.2 has the two axes and their variances, 1.8 and 0.2. What do the two axes mean here, in the words of the café?
+2. On the second axis, the coffee people are at −0.42 and the cake people at +0.42, each with a standard deviation of 0.15. Check that this gives a variance of 0.2. How well are the two groups separated?
+3. Somebody shows only the first axis and says: "It contains 90 % of the variance!" What do you see in this picture?
+4. What does k-means find with K = 2? Compare two cuts. Cutting a bell curve with the variance $V$ in the middle removes $0.64 V$ of the inertia per customer. Separating two groups with the centres $\pm m$ removes $m^2$.
+5. Now divide each axis by its own standard deviation. That's called *whitening*. Compare the two cuts again.
+6. So should you always do this? Think of the quiet directions in [project 09, Section 4.2](../09_bci-decoder-evaluation-cross-validation/CONCEPTS.md).
+
+<details>
+<summary>Hint</summary>
+
+For question 6: whitening makes every direction equally loud. What happens if a quiet direction contains nothing but measurement errors?
+
+</details>
+
+**🔥 Exercise 8.3** · *Milestones 1–8 · extra hard* — **Check the report.** The café has divided 800 customers with k-means. The three columns are visits per month, € per visit and days since the last visit. The report says:
+
+- **A.** "We've standardised all columns. So we know that all three are equally important for our customers."
+- **B.** "With 4 groups, the inertia is 900, and with 5 groups it's 700. That's smaller, so 5 groups are better."
+- **C.** "Two groups have the best mean silhouette of all, 0.93. One group has 797 customers, the other one 3. So we take two groups."
+- **D.** "Two random halves of our customers gave nearly the same four groups (adjusted Rand index 0.92). So this division can be repeated with other customers of the café. It doesn't prove that there are gaps between the groups."
+- **E.** "The groups differ in their € per visit, with p below 0.001. So the groups are real."
+- **F.** "In the PCA picture with 68 % of the variance, groups 2 and 3 overlap. So they belong together, and we've merged them."
+- **G.** "We've started k-means twice, and the inertia was 900 both times. So this is the best possible solution."
+- **H.** "The customers in group 4 hadn't come for three months. After our letter, 20 % of them came back. So the letter works."
+- **I.** "Last year, customer 17 was in group 1, and now they're in group 3. So this customer has changed."
+
+1. One statement is fine. Which one? What is wrong with the other eight?
+2. How can a silhouette of 0.93 come about in C? Give possible values for $a$ and $b$.
+3. In B, compare the fall from 900 to 700 with customers without any groups. (For evenly spread customers with $d$ columns, the inertia falls roughly like $K^{-2/d}$.) What does the result say?
+
+<details>
+<summary>Hint</summary>
+
+For question 3: with d = 3, by which factor does the inertia fall from 4 to 5 groups?
+
+</details>
