@@ -10,9 +10,13 @@ This is the longest of the first ten documents, and probably the most useful one
 
 You need [project 06](../06_logistic-regression-customer-churn/CONCEPTS.md) (AUC, out-of-fold, calibration), [project 07, Sections 1 and 7](../07_feature-engineering-loan-approval/CONCEPTS.md) (same splits, honest error bars) and [project 08, Section 6](../08_decision-trees-random-forests-loan-default/CONCEPTS.md) (shared errors).
 
+Part D has more exercises, some of them extra hard. All of them are optional: no milestone needs them.
+
 | Marker | Meaning |
 |---|---|
-| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes |
+| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes, *optional* = only in Part D |
+| 💻 | Small simulation with invented data. Always optional (Part D) |
+| 🔥 | Extra hard. Always optional (Part D), with one hidden hint |
 | 🔒 | Part of a milestone. Only guiding steps, no answer anywhere: your notebook is the answer |
 | 🔁 | A review question asks about this. Answer it first |
 | 💡 | Side note |
@@ -124,7 +128,7 @@ After you've seen the results, you'll find good reasons for the split, the metri
 
 **✏️ Exercise 1.1** · *Milestone 1 · core* — A program looks for a disease in X-rays. There are 3 hospitals with 200 patients each, and 5 pictures of every patient. 5 % of the patients are ill. (a) The promise is: "helps with new patients in these three hospitals." What must be kept together? (b) The promise is: "works in any hospital." How many independent observations are there, and what can you honestly say? (c) Which accuracy and which balanced accuracy does "always healthy" reach?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 1.**
+> ➡️ **Checkpoint: you now have everything for Milestone 1.** Optional practice for later: 1.2 (Part D).
 
 ---
 
@@ -192,7 +196,7 @@ If you compare ten shuffled parts with three runs, the first decoder learns from
 
 **✏️ Exercise 2.2** · *Milestone 2 · quick* — A person has 40 trials, and the decoder is right in 75 % of them. Calculate the range of $\pm 1.96$ standard errors.
 
-> ➡️ **Checkpoint: you now have everything for Milestone 2.**
+> ➡️ **Checkpoint: you now have everything for Milestone 2.** Optional practice for later: 2.3, 2.4 and 🔥 3.4 (Part D).
 
 ---
 
@@ -249,7 +253,7 @@ How many would convince you? Count again, now with people as coins that fall on 
 
 **✏️ Exercise 3.2** · *Milestone 3 · quick* — (a) 999 shuffles, and 12 of them are at least as good as the real order. What is $p$? (b) 19 shuffles, and none is as good. What is $p$, and why isn't it 0?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 3.**
+> ➡️ **Checkpoint: you now have everything for Milestone 3.** Optional practice for later: 3.3, 🔥 3.4 and 🔥 5.3 (Part D).
 
 ---
 
@@ -346,7 +350,7 @@ Same folds for everybody, as in [project 07, Section 1.2](../07_feature-engineer
 
 **✏️ Exercise 4.2** · *Milestone 4 · quick* — You have 64 electrodes and three frequency bands, so 192 features, and 80 trials. (a) How many numbers does $\Sigma$ contain? (b) Without any calculation: what happens to LDA without shrinkage, and in which direction will $\gamma$ go?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 4.**
+> ➡️ **Checkpoint: you now have everything for Milestone 4.** Optional practice for later: 4.3 and 🔥 9.4 (Part D).
 
 ---
 
@@ -398,7 +402,7 @@ A small $p$ says "probably not zero". It doesn't say "large". And a large $p$ do
 
 **✏️ Exercise 5.1** · *Milestone 5 · core* — Eight people, A − B in points: +3, −1, +4, +6, +2, −5, +7, +8. (a) What is the sum of the ranks with a minus? (b) In how many of the 256 patterns is this sum equal or smaller? (List them. For example, minus only at ranks 1 and 4 gives 5.) (c) Calculate $p$ for one direction and for both. (d) Which of these sentences is right? "A and B are equally good." / "A was better for six of eight people, typically by 3 to 4 points, but this can still be chance."
 
-> ➡️ **Checkpoint: you now have everything for Milestone 5.**
+> ➡️ **Checkpoint: you now have everything for Milestone 5.** Optional practice for later: 5.2, 🔥 5.3 and 🔥 5.4 (Part D).
 
 ---
 
@@ -447,7 +451,7 @@ It costs time: 5 outer rounds with 4 inner rounds and 10 values, plus the final 
 
 **✏️ Exercise 6.1** · *Milestone 6 · core* — One person, six runs, five values of `C`. (a) How many trainings does nested CV need? (b) All five values are equally good with a true accuracy of 65 %, measured on 60 trials. How large is the standard error, and which accuracy will the winner show on average, if the errors are independent? (c) Why is it less in reality? (d) A colleague first picks the best eight electrodes with all six runs. Then they do a perfect nested CV for `C`. Is the result honest?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 6.**
+> ➡️ **Checkpoint: you now have everything for Milestone 6.** Optional practice for later: 6.2 and 🔥 6.3 (Part D).
 
 ---
 
@@ -494,7 +498,7 @@ Between the three regimes, more than one thing changes: how new the test data ar
 
 **✏️ Exercise 7.1** · *Milestone 7 · core* — A decoder says "right" if its score is above 0. On day 1, the scores have the mean −1 for left and +1 for right, both with a spread of 1. On day 2, all scores are higher by 1. (a) Which share of each class is recognised on day 1 and on day 2? (b) You subtract the mean of all scores of day 2, with equally many left and right trials. What happens? (c) On another day, also shifted by 1, 80 % of the trials are "right". Calculate the mean of all scores. Where do the two classes end up after subtracting it, and which shares are recognised? (Share of a bell curve below 0.4: 66 %, below 1: 84 %, below 1.6: 95 %, below 2: 98 %.)
 
-> ➡️ **Checkpoint: you now have everything for Milestone 7.**
+> ➡️ **Checkpoint: you now have everything for Milestone 7.** Optional practice for later: 7.2 and 🔥 7.3 (Part D).
 
 ---
 
@@ -553,7 +557,7 @@ Then translate: if a trial takes 9 seconds including its pause, then 20 trials p
 
 **✏️ Exercise 8.1** · *Milestone 8 · core* — A person has $d = 1$ with $p = 8$ features. (a) Calculate the accuracy for 8 and for 32 trials per class. (b) What's the ceiling? (c) How many minutes of calibration does this person need for 70 %? (d) What would you change? (Useful values: $\Phi(0.29) = 0.61$, $\Phi(0.41) = 0.66$, $\Phi(0.5) = 0.69$.)
 
-> ➡️ **Checkpoint: you now have everything for Milestone 8.**
+> ➡️ **Checkpoint: you now have everything for Milestone 8.** Optional practice for later: 8.2, 8.3 and 🔥 7.3 (Part D).
 
 ---
 
@@ -604,7 +608,7 @@ But now suppose that each test exaggerates and says 90 % although 70 % would be 
 
 **✏️ Exercise 9.1** · *Milestone 9 · core* — Two decoders, five trials. The truth is 1, 1, 0, 0, 1. Decoder A says 0.9, 0.8, 0.9, 0.2, 0.9. Decoder B says 0.6, 0.6, 0.4, 0.4, 0.6. (a) Accuracy of both (limit 0.5)? (b) Brier score of both? (c) Which single trial decides the comparison? (d) Three independent trials of a good decoder say 0.8, 0.8 and 0.3. How probable is class 1 now? ($\ln 4 = 1.39$, $\ln \frac{3}{7} = -0.85$, and log-odds of 1.93 are 87 %.)
 
-> ➡️ **Checkpoint: you now have everything for Milestone 9.**
+> ➡️ **Checkpoint: you now have everything for Milestone 9.** Optional practice for later: 9.2, 9.3 and 🔥 9.4 (Part D).
 
 ---
 
@@ -635,7 +639,7 @@ A good memo says where it could be wrong: only healthy people, only one kind of 
 
 **✏️ Exercise 10.1** · *Milestone 10 · quick* — Find at least four problems: "With 10-fold cross-validation over all 1,000 trials of our ten students, the SVM reached 82 % (the best of 12 settings). So our BCI is ready for patients."
 
-> ➡️ **Checkpoint: you now have everything for Milestone 10.** Do it, then Part C.
+> ➡️ **Checkpoint: you now have everything for Milestone 10.** Do it, then Part C. Optional practice for later: 🔥 10.2 (Part D).
 
 ---
 
@@ -654,3 +658,234 @@ Answer in your own words, without this document. There are no answers here: if y
 9. On a new day, one class is recognised in 95 % and the other in 51 % of the cases. What probably happened? (§7)
 10. Why can a longer calibration be useless for some people? (§8)
 11. Two decoders have the same accuracy. Why can one of them still be dangerous? (§9)
+
+---
+
+# Part D — More practice (optional)
+
+No milestone needs this part, and it doesn't count in the evaluation. It's for the days when you want to go deeper, or when you want to know whether you have really understood something.
+
+- **When?** Best a few days after the milestone. Then you have to remember the idea instead of copying it from the page you have just read.
+- **Which?** Pick what interests you. The number shows the section with the theory, the tag shows the milestone.
+- **How long?** ✏️ on paper: 5 to 20 minutes. 💻 a small simulation with invented data: 20 to 40 minutes. 🔥 extra hard: it needs several ideas at once, so plan up to an hour.
+- **Stuck?** Every 🔥 exercise has a hidden hint. All answers are in the last part of [CONCEPTS_answers.md](CONCEPTS_answers.md).
+
+## Optional exercises
+
+**✏️ Exercise 1.2** · *Milestone 1 · optional* — **What five ill people are worth.** A program looks for a disease in X-rays. The test contains 95 healthy people and 5 ill ones. In truth, the program recognises 70 % of both groups.
+
+1. The standard error of a share is $\sqrt{p(1 - p)/n}$ (Section 2.1). Calculate it for the healthy and for the ill people.
+2. The balanced accuracy is the mean of the two shares. So its variance is a quarter of the sum of both variances. How large is its standard error?
+3. Show: $n_1$ healthy and $n_2$ ill people give the same precision as $4 n_1 n_2/(n_1 + n_2)$ people from two equal groups. How many are your 100 people worth?
+4. You may examine 100 more people. Whom do you choose, and what is the whole test worth then?
+5. In some BCIs, letters flash on a screen, and only every sixth flash contains the letter that the person wants. What are 600 flashes worth?
+
+**✏️ Exercise 2.3** · *Milestone 2 · optional* — **What does the neighbour know?** A decoder has learned nothing about hands. For each test trial, it finds the trial right before it in the training data and copies its answer.
+
+1. The arrows come in blocks of five: five times left, five times right, and so on. How often is the decoder right?
+2. What do you get for blocks of 20, and for a completely random order?
+3. Now the arrows alternate: left, right, left, right. What is the result? Is there no leak in this case?
+4. In another lab, the 50 left trials come first, and then the 50 right ones. The signal drifts slowly during the session. Why can't any split save this recording?
+
+**💻 Exercise 2.4** · *Milestone 2 · optional* — **3,100 examples from 100 trials.** A decoder needs many examples. So somebody cuts each trial of 4 seconds into windows of 1 second. Each window starts 0.1 seconds after the one before.
+
+1. How many windows does a trial give? How much of its data does a window share with the next one?
+2. Take 100 trials of pure noise with 8 channels, and give them random answers, 50 times left and 50 times right. Every window gets the answer of its trial. The features are the logarithms of the variance, one per channel. Predict: what will k-NN with $k = 3$ reach if you shuffle all windows for the cross-validation? And what if the windows of a trial stay together?
+3. Simulate both. Then do the same with LDA.
+4. Which two conditions from Section 2.2 are true here?
+5. So is it forbidden to cut trials into windows? And how many observations do you have when you calculate the limit for a coin?
+
+**✏️ Exercise 3.3** · *Milestone 3 · optional* — **How many trials does a proof need?** For many trials, the results of a coin form nearly a bell curve. Only 5 % of a bell curve lie more than 1.64 spreads above its middle.
+
+1. Use the spread from Section 3.1. Show that the limit lies about $82/\sqrt{n}$ points above 50 %.
+2. Compare this with the table in Section 3.1. Where does it fit, and where doesn't it? Why?
+3. For one person, the decoder is really right in 60 % of all cases. For which number of trials does the limit lie exactly at 60 %?
+4. The person does this number of trials. How probable is it, roughly, that the result is above the limit?
+5. With 160 trials, this probability is 81 %. So what may you write about a person who stays below the limit after 60 trials, and what may you not write?
+
+**✏️ Exercise 4.3** · *Milestone 4 · optional* — **The voltage knows nothing.** When a person imagines the right hand, the rhythm at C3 gets weaker. The voltage still swings around zero, only less widely. Take a single voltage value $x$: its mean is always 0. Its spread is 1 for "right" and 2 for "left".
+
+1. What is $\delta$ here? Which weight does LDA give to $x$, and which accuracy do you expect?
+2. A better rule asks how far $x$ is away from zero. The border lies where both bell curves have the same height. Calculate it. (In the middle, the wide curve is half as high as the narrow one.)
+3. Now the decoder gets 20 such values and calculates the mean of their squares. That's the **power**. What is its mean for "right" and for "left"?
+4. The power scatters with a spread of 0.32 for "right" and 1.26 for "left". Which belief of LDA is wrong here (Section 4.3)? LDA puts the border in the middle between the two means. Which class suffers?
+5. Take the logarithm of the power. Why do both classes have the same spread now?
+
+**✏️ Exercise 5.2** · *Milestone 5 · optional* — **Seven small wins and one disaster.** Eight people tested two decoders. A − B in points: +0.5, +1, +1.5, +2, +2.5, +3, +3.5 and −22.
+
+1. Calculate the mean and the median. Which decoder does each of them recommend?
+2. Calculate $p$ with the signed ranks, for both directions. (In 25 of the 256 patterns, the ranks with a minus add up to 8 or less.)
+3. Replace −22 by −4. What changes in the mean, in the median and in $p$?
+4. So what doesn't the test tell you? Which question does the mean answer, and which one does the median answer?
+5. With decoder A, person 8 falls from 75 to 53 %. What do you do before you recommend anything?
+
+**✏️ Exercise 6.2** · *Milestone 6 · optional* · 🔁 — **Did the better one win?** Two settings are tested with the same 100 trials. In truth, the first one is right in 70 % of all cases and the second one in 72 %. In 20 % of the trials, only one of the two is right.
+
+1. The difference between the two measured accuracies has a standard error of $\sqrt{0.2/100}$. How many points is that?
+2. How probable is it that the better setting wins? ($\Phi(0.45) = 0.67$)
+3. Which *true* accuracy does the winner have on average? How much better is that than choosing one of the two blindly?
+4. On average, the winner *shows* 73.0 %. How much too good is it?
+5. With 1,600 trials, the better one wins in 96 % of the cases, and the winner is only 0.1 points too good. Why do both problems disappear together?
+6. Somebody says: "The winner is always too good, so searching for settings is useless." What do you answer?
+
+**✏️ Exercise 7.2** · *Milestone 7 · optional* — **Three people, three problems.** On day 1, the decoder recognises 84 % of each class for all three people. The scores have the means −1 (left) and +1 (right) and a spread of 1, and the border is at 0. This is day 2:
+
+| | "Left" recognised | "Right" recognised |
+|---|---|---|
+| Person 1 | 50 % | 98 % |
+| Person 2 | 66 % | 66 % |
+| Person 3 | 16 % | 16 % |
+
+1. What has happened to the two clouds of each person? Draw them.
+2. For each person, you subtract the mean of all scores of day 2. There are equally many left and right trials. What does the table look like now?
+3. The AUC doesn't depend on the border. For whom is it the same as on day 1? For whom does it fall below 0.5?
+4. Does the signal of person 3 contain less information than on day 1?
+5. Which two numbers should always stand next to each other when you report a new day? What does each combination tell you?
+
+**✏️ Exercise 8.2** · *Milestone 8 · optional* — **Slower, but right.** For one person, the classes have the distance $d = 1$. Even with endless calibration, the decoder stays at $\Phi(0.5) = 69$ %. So the BCI asks for the same hand $k$ times and takes the mean of the $k$ scores.
+
+1. The mean of $k$ independent scores scatters less, by the factor $\sqrt{k}$. What happens to the distance, measured in spreads?
+2. How many trials does one decision need to be right in 90 % of the cases? ($\Phi(1.28) = 0.90$)
+3. One trial takes 9 seconds. How long does a decision take? Name one use for which that's good enough, and one for which it isn't.
+4. Now the errors of the trials have the correlation 0.2, because the person is tired and the cap sits badly. From [project 08, Section 6.2](../08_decision-trees-random-forests-loan-default/CONCEPTS.md), you know the variance of such a mean: $0.2 + 0.8/k$. Which accuracy can this person never exceed, however long you wait? ($\Phi(1.12) = 0.87$)
+
+**💻 Exercise 8.3** · *Milestone 8 · optional* — **The curve that touches 70 %.** The person from Exercise 8.1 has $d = 1$ and 8 independent features. So the best possible accuracy is 69 %. This person can never reach 70 %.
+
+1. Simulate the person: 60 test trials, and ten training sizes from 4 to 40 trials per class, with one random selection for each size. The weights are the difference between the two class means, and the border lies in the middle. Draw the curve.
+2. Do it for 500 such people. How many of the curves touch 70 % at least once? Predict first.
+3. Now draw 20 selections for each size and take the mean. How many curves touch 70 % now? Why is it still not zero?
+4. Which rule do you write into your plan *before* you look at a curve?
+
+**✏️ Exercise 9.2** · *Milestone 9 · optional* — **Three parts of a Brier score.** In 50 trials, a decoder says: "right, 80 %." In 35 of them, it really was "right". In 50 other trials it says: "right, 40 %." In 10 of them, it was "right".
+
+1. Calculate the Brier score for all 100 trials.
+2. What would the decoder have paid with the honest number in each group? And what if it had always said the overall share of "right"?
+3. In a group, the share $q$ of the trials is "right". Show: whoever says $p$ pays $(p - q)^2 + q(1 - q)$ on average.
+4. So the score has three parts: the price of knowing nothing, the discount for dividing the trials into two groups, and the penalty for dishonest numbers. Find all three and check that they add up to your result.
+5. Somebody prefers the mean *distance* between $p$ and what happened, because it's easier to explain. A trial is "right" with 70 %. Which $p$ is the cheapest one with this score? What would a decoder learn from that?
+
+**✏️ Exercise 9.3** · *Milestone 9 · optional* — **Two answers ahead.** A decoder is right in 70 % of the trials, each time independently. It only says "left" or "right", without a probability. The BCI goes on asking until one side is two answers ahead.
+
+1. Look at the first two trials. How probable is it that both are right, that both are wrong, and that they disagree?
+2. If they disagree, everything starts again. So how probable is a right decision in the end?
+3. How many trials does a decision need on average?
+4. A majority of 3 fixed trials is right in 78 % of the cases, and a majority of 5 in 84 %. Why is the flexible rule better?
+5. Now the BCI waits until one side is *three* answers ahead. Use Section 9.3: each answer multiplies the odds by 0.7/0.3 or divides them by it. How sure is the decision? Why doesn't it matter whether it took 3 or 15 trials?
+
+## Extra hard
+
+**🔥 Exercise 3.4** · *Milestones 2, 3 · extra hard* — **The decoder that is always wrong.** A very simple decoder ignores the signals. It always gives the answer that is more frequent in its training data. If both are equally frequent, it tosses a coin. There are 20 trials, 10 left and 10 right.
+
+1. Each trial is tested once, and the other 19 are the training data (*leave-one-out*). Which accuracy does the decoder reach?
+2. Now there are five random parts with 4 trials each. A test part contains $k$ left trials. How many of its 4 answers are right on average, for $k$ from 0 to 4?
+3. The values of $k$ from 0 to 4 happen in 4, 25, 42, 25 and 4 % of the cases. Which accuracy do you expect?
+4. Which kind of parts gives exactly 50 %?
+5. A colleague uses leave-one-out and finds 38 % for one person. They write: "In this person, the brain does the opposite." Which other explanation is there, and how can you test it?
+
+<details>
+<summary>Hint</summary>
+
+Take one left trial out of the 20. Which answer has the majority among the others?
+
+</details>
+
+**🔥 Exercise 5.3** · *Milestones 3, 5 · extra hard* — **Eight people, and none of them passes.** In lab 1, each of eight people has 100 trials, and each one is decoded correctly in 58 of them. The limit for 100 trials is 59.
+
+1. So nobody passes. Now put all 800 trials together. What does a coin reach on average, how large is its spread, and how many spreads is lab 1 above it?
+2. In lab 2, seven people have exactly 50 right answers and one person has 100. Do the same calculation.
+3. In Section 5.2, it was wrong to count trials. But here you want to refute this sentence: "Nobody can control the BCI, so every trial of every person is a coin toss." Suppose that it's true. Are the 800 trials independent then?
+4. Which conclusion is allowed in both labs: "The BCI works for people in general", or "At least one person isn't a coin"?
+5. Which calculation speaks about people in general, and tells the two labs apart?
+
+<details>
+<summary>Hint</summary>
+
+For question 3: a test always asks what would happen if the sentence were true. What does the sentence say about two trials of the same person?
+
+</details>
+
+**🔥 Exercise 5.4** · *Milestone 5 · extra hard* — **Forty hours in the lab.** You want to know how well a BCI works *for people in general*, and you have 40 hours. Every person costs 30 minutes for the cap and the explanations. After that, a trial takes 9 seconds. The true accuracies of different people scatter with a spread of 10 points. A single trial scatters with about 50 points, because it's either right or wrong.
+
+1. A person does $n$ trials. Explain why the measured accuracy scatters around the mean of all people with the variance $100 + 2500/n$.
+2. How many people $N$ can you invite if each of them does $n$ trials?
+3. The mean of all measured accuracies has the variance $(100 + 2500/n)/N$. Which $n$ makes it as small as possible? Calculate $n$, $N$, the time per person and the standard error.
+4. Compare your plan with 10 people who do 1,400 trials each.
+5. What would be the best plan if the cap took no time at all? Explain in words why this strange plan is right.
+6. Your supervisor asks something else: "For *which* people does it work?" Why is your plan bad for this question?
+
+<details>
+<summary>Hint</summary>
+
+Measure all times in trials. How many trials fit into 30 minutes, and how many into 40 hours?
+
+</details>
+
+**🔥 Exercise 6.3** · *Milestone 6 · extra hard* · 🔁 — **The winner of the competition.** 100 teams send a decoder to a competition. Each one is tested with 200 new trials. The true accuracies of the teams have the mean 75 % and a spread of only 2 points.
+
+1. How large is the standard error of one result? With which spread do the 100 *results* scatter?
+2. On average, the best of 100 values lies 2.5 spreads above the mean. Which accuracy does the winner show?
+3. Which share of the variance of the results is real skill? Explain why only this share of the winner's lead over the mean is real. How good is the winner in truth, on average?
+4. How many test trials do the organisers need if 80 % of the lead should be real?
+5. For ten years, hundreds of papers have used the same public test trials, and each new paper has to beat the last one. What does that do to the "best result so far"?
+
+<details>
+<summary>Hint</summary>
+
+For question 3: each result consists of skill and luck. If the winner takes part in a second competition, the skill comes along, but the luck doesn't. It's the same idea as shrinkage in project 07.
+
+</details>
+
+**🔥 Exercise 7.3** · *Milestones 7, 8 · extra hard* — **What are a thousand strangers worth?** For each person, the difference between the two classes is $\delta = c + u$. The common part $c$ is the same for all people, with $\lvert c \rvert^2 = 1$. The personal part $u$ points in a random direction, with $\lvert u \rvert^2 = 1.25$ on average. So $\lvert \delta \rvert^2$ is 2.25 on average. There are 10 independent features, all with the noise 1.
+
+1. A decoder learns from a thousand strangers. What remains of the personal parts in the mean? Which accuracy does this decoder reach for a new person?
+2. A second decoder learns only from the person's own trials. What is its ceiling?
+3. From how many own trials per class does the second decoder beat the first one? Use the formula in Section 8.1 with $d^2 = 2.25$.
+4. Now mix both. The own trials give an estimate $\hat\delta$ with the error variance $2/n$ in each feature. Start at $c$ and go a share $a$ of the way towards it: $w = c + a(\hat\delta - c)$. In each feature, the personal part has the variance 0.125. Which $a$ is sensible? Calculate it for $n = 7$.
+5. Show that this mixture reaches the accuracy $\Phi(\frac{1}{2} \sqrt{1 + 1.25 a})$. Compare all three decoders for 7 and for 80 trials per class.
+6. For which people does the decoder of the strangers do harm?
+
+<details>
+<summary>Hint</summary>
+
+For question 4: the personal part is what you're looking for, and the error of the measurement is what disturbs you. A sensible share is "signal divided by signal plus noise", feature by feature.
+
+</details>
+
+**🔥 Exercise 9.4** · *Milestones 4, 9 · extra hard* — **How LDA fools itself.** There are 20 independent features with the noise 1. In truth, the classes have the squared distance $d^2 = 1$. The decoder estimates the two class means from 20 trials per class. So its weights are $w = \delta + \text{error}$, as in Section 8.1.
+
+1. The decoder believes that $w$ is the truth. So it believes that the squared distance is $\lvert w \rvert^2$. Show that this is 3 on average.
+2. Which accuracy does the decoder expect of itself, and which one does it reach? ($\Phi(0.87) = 0.81$, $\Phi(0.29) = 0.61$)
+3. A score $z$ is bell-shaped in both classes, with the means $\pm M/2$ and the variance $V$. Show that the honest log-odds are $z \cdot M/V$.
+4. The decoder uses $z$ itself as its log-odds. For which $M$ and $V$ would that be honest? Which $M$ and $V$ does it really have in new trials? By which factor does it exaggerate?
+5. The decoder says "90 %". In how many percent of these trials is it right?
+6. Which share of the log-odds can you believe in general? Write it with $d$, $p$ and $n$. Which method from Section 9.2 finds this share without any theory?
+
+<details>
+<summary>Hint</summary>
+
+For question 3: divide the two bell curves by each other and take the logarithm. The squares of z cancel, and only a straight line remains.
+
+</details>
+
+**🔥 Exercise 10.2** · *Milestones 1–10 · extra hard* — **Check the report.** A lab has compared the decoders A and B with 12 people. Each person came on two days and did 120 trials per day. The report says:
+
+- **A.** "For person 4, the decoder was right in 68 of 120 trials. That's 57 %, so more than 50 %. Person 4 can control the BCI."
+- **B.** "With shuffled answers, our program reaches 56 % on average. With the real answers, it reaches 64 %. So the decoder is 8 points better than chance."
+- **C.** "We compared the decoders on all 2,880 trials. With p = 0.001, decoder A is better for people in general."
+- **D.** "All 12 people were better with decoder A, by 1 to 4 points. The signed-rank test gives p = 0.0005. So the difference probably isn't chance, but it's small."
+- **E.** "For each person, we tried 20 time windows. The best one reached 71 % on average in the cross-validation. That's the accuracy of our system."
+- **F.** "Within one day, we reach 75 %. So patients can use the system at home every day."
+- **G.** "On day 2, 'left' is recognised in 45 % and 'right' in 93 % of the trials. So the signal for the left hand has disappeared overnight."
+- **H.** "Electrode C4 has the largest weight. So the brain is most active there."
+- **I.** "On average, our decoder says 50 % for 'right', and half of the trials were 'right'. So its probabilities are honest."
+
+1. One statement is fine. Which one? What is wrong with the other eight?
+2. How is the p in D calculated? What would it be if the person with the smallest difference had been better with B?
+3. In G, both clouds are bell-shaped with the same spread. How far apart are they, and which accuracy would a better border reach? ($\Phi(-0.13) = 0.45$, $\Phi(1.48) = 0.93$, $\Phi(0.68) = 0.75$)
+
+<details>
+<summary>Hint</summary>
+
+For question 3: calculate for each cloud how many spreads its centre is away from the border, and on which side.
+
+</details>
