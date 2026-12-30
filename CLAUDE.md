@@ -94,6 +94,10 @@ Every project folder gets a `CONCEPTS.md` (+ `CONCEPTS_answers.md`), written one
 - **One invented example** from the project's topic runs through the whole document.
 - **Pictures:** 1–4 per document where they explain better than words, as SVG with a white background in `NN_<project>/img/`, with alt text. The script that draws them stays out of the repository.
 - **Part C — Readiness self-test:** questions only, no answers.
+- **Part D — More practice** (his request of 30 Dec 2026: more exercises, most of them optional, some extra hard). At least as many exercises as in Part B, all of them optional, so the hours don't grow:
+  - ✏️ on paper, 💻 a small simulation with invented data, 🔥 *extra hard* for about a third: several ideas at once (find the flaw, build a counterexample, prove, plan an experiment).
+  - Numbers continue per section. Each exercise has a short title and the tag `Milestone N · optional|extra hard`, and the checkpoint line names it.
+  - Every 🔥 has one hidden hint (`<details>`). Answers are explained in words and stand in Part D of `CONCEPTS_answers.md`, never next to the core answers.
 - **Milestone links:** a study-path table in Part A (read → core/quick exercises → milestone; the app reads it, so keep its five columns), each section says which milestone it prepares, each ✏️ exercise is tagged `Milestone N · core|quick`, and a ➡️ checkpoint ends the section after which a milestone can be done.
 - **🔁** marks text that comes close to a review question from `QUESTIONS.md`.
 - **Formulas** must work on GitHub and in the app: no backslash before punctuation (`\,` `\%` `\{`), one formula per block, narrow enough for a phone.

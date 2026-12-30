@@ -138,8 +138,8 @@ textarea::placeholder{color:var(--mut)}
 .pics span{position:absolute;right:5px;top:5px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#101319;line-height:1}
 .err{color:var(--red)}.err:empty{display:none}
 .miss li{border-top:1px solid var(--line);padding-block:14px;display:grid;gap:4px}
-.miss summary{display:inline-flex;align-items:center;min-height:44px;color:var(--pen);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.miss summary::after{display:none}
+.miss summary,.doc summary{display:inline-flex;align-items:center;min-height:44px;color:var(--pen);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.miss summary::after,.doc summary::after{display:none}
 .think{display:flex;align-items:center;gap:14px}
 .think::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pen);animation:pulse 1s ease-in-out infinite alternate}
 @keyframes pulse{to{opacity:.2}}
