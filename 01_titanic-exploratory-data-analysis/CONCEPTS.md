@@ -535,7 +535,7 @@ No milestone needs this part, and it doesn't count in the evaluation. It's for t
 
 **✏️ Exercise 1.2** · *Milestone 1 · optional* — **A table without names.** Somebody deleted the column names of the passenger list. You only have this summary:
 
-| Column | Count | Mean | Smallest | Largest | Different values |
+| Column | Count | Mean | Min | Max | Distinct |
 |---|---|---|---|---|---|
 | A | 200 | 100.5 | 1 | 200 | 200 |
 | B | 200 | 0.45 | 0 | 1 | 2 |
@@ -608,8 +608,8 @@ The standard errors of two groups add up like the sides of a right-angled triang
 | Part 1 | 56 of 80 survived | 14 of 20 survived |
 | Part 2 | 4 of 20 survived | 16 of 80 survived |
 
-*Story 1:* A booked online, B at the counter. Part 1 is the upper deck, part 2 the lower deck.
-*Story 2:* A heard the alarm at once, B five minutes later. Part 1 are the people who reached a lifeboat within ten minutes, part 2 those who took longer.
+- *Story 1:* A booked online, B at the counter. Part 1 is the upper deck, part 2 the lower deck.
+- *Story 2:* A heard the alarm at once, B five minutes later. Part 1 are the people who reached a lifeboat within ten minutes, part 2 those who took longer.
 
 1. Calculate the total rates and the rates inside both parts. What happens to the difference?
 2. In which story do you trust the total, and in which one the split rates? Give a reason for each.

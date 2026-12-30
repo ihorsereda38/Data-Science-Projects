@@ -10,9 +10,13 @@ Four of your review questions belong to this project. The sections marked with �
 
 All examples come from an invented gym, never from your dataset. That's the difference to the old `Churn_concepts_guide.docx`, which worked with your own data.
 
+Part D has more exercises, some of them extra hard. All of them are optional: no milestone needs them.
+
 | Marker | Meaning |
 |---|---|
-| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes |
+| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes, *optional* = only in Part D |
+| 💻 | Small simulation with invented data. Always optional (Part D) |
+| 🔥 | Extra hard. Always optional (Part D), with one hidden hint |
 | 🔒 | Part of a milestone. Only guiding steps, no answer anywhere: your notebook is the answer |
 | 🔁 | A review question asks about this. Answer it first |
 | 💡 | Side note |
@@ -107,7 +111,7 @@ Long-time members cancel less. Does staying make people loyal? Not necessarily. 
 
 **✏️ Exercise 1.1** · *Milestone 1 · quick* — Which of these gym columns can you use to predict who cancels next month? (a) distance from home, (b) number of reminders to give back the locker key, (c) visits in the first month of membership, (d) amount of the last bill, if the last bill after cancelling also contains a closing fee.
 
-> ➡️ **Checkpoint: you now have everything for Milestone 1.**
+> ➡️ **Checkpoint: you now have everything for Milestone 1.** Optional practice for later: 1.2 (Part D).
 
 ---
 
@@ -153,7 +157,7 @@ So a clean pipeline isn't a certificate. The second kind can only be found by th
 
 **✏️ Exercise 2.1** · *Milestone 2 · core* — Training members have 2, 4 and 6 visits per month, a test member has 14. (a) Scale the test value with the numbers from the training data (divide by $n$ for the variance). (b) Now do it with mean and standard deviation of all four values. (c) The value has become much smaller. What did the test member "tell" the model about itself?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 2.**
+> ➡️ **Checkpoint: you now have everything for Milestone 2.** Optional practice for later: 2.2 (Part D).
 
 ---
 
@@ -340,7 +344,7 @@ Two consequences. The rent depends on the *size* of the coefficients, and that d
 
 **✏️ Exercise 3.3** · *Milestone 3 · quick* — Somebody shows you a model for 40 rows and 200 features. All training rows are classified correctly, and some coefficients are larger than 500. What has happened, and what do you recommend?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 3.**
+> ➡️ **Checkpoint: you now have everything for Milestone 3.** Optional practice for later: 3.4, 3.5, 3.6 and 🔥 3.7 (Part D).
 
 ---
 
@@ -424,7 +428,7 @@ So the AUC uses **only the order** of the scores. It doesn't look at the numbers
 
 **✏️ Exercise 4.2** · *Milestone 4 · quick* — A colleague says: "Our new model has a precision of 40 %, the old one had 60 %, so it got worse." The old one was tested in a year with 30 % cancellations, the new one in a year with 10 %. What do you answer?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 4.**
+> ➡️ **Checkpoint: you now have everything for Milestone 4.** Optional practice for later: 4.3, 🔥 5.5 and 🔥 7.5 (Part D).
 
 ---
 
@@ -475,7 +479,7 @@ Each model learns from four parts and predicts the fifth. At the end, every trai
 
 **✏️ Exercise 5.2** · *Milestone 5 · quick* — Ten people guess ten coin flips each. A single person gets 8 or more right with a probability of 5.5 %. How probable is it that at least one of the ten does?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 5.**
+> ➡️ **Checkpoint: you now have everything for Milestone 5.** Optional practice for later: 5.3, 5.4 and 🔥 5.5 (Part D).
 
 ---
 
@@ -529,7 +533,7 @@ The way back from odds to a probability is $p = \text{odds}/(1 + \text{odds})$. 
 
 **✏️ Exercise 6.2** · *Milestone 6 · quick* — "Months as a member" was scaled, its standard deviation is 24 months, and its coefficient is −0.8. What is the odds ratio per standard deviation, per month and per year?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 6.**
+> ➡️ **Checkpoint: you now have everything for Milestone 6.** Optional practice for later: 6.3, 6.4 and 🔥 6.5 (Part D).
 
 ---
 
@@ -573,7 +577,7 @@ A model can have one without the other. If a model halves all probabilities, the
 
 **✏️ Exercise 7.2** · *Milestone 7 · quick* — 1,000 members, 100 cancelled. Calculate both weights for `class_weight="balanced"`, and check that both groups get the same total weight.
 
-> ➡️ **Checkpoint: you now have everything for Milestone 7.**
+> ➡️ **Checkpoint: you now have everything for Milestone 7.** Optional practice for later: 7.3, 7.4 and 🔥 7.5 (Part D).
 
 ---
 
@@ -619,7 +623,7 @@ And count first: how many errors are false alarms, and how many are misses? Your
 
 **✏️ Exercise 8.1** · *Milestone 8 · core* — Use the model above. Finn: yearly contract, 0 visits, joined in May. Gina: monthly contract, 0 visits, joined in January. (a) Calculate the scores and probabilities. (b) Finn left, Gina stayed. Which of the two surprises the model more? Compare the losses from Section 3.4. (c) Which coefficient could be too large if many people like Gina stay?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C.
+> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C. Optional practice for later: 8.2 and 🔥 8.3 (Part D).
 
 ---
 
@@ -637,3 +641,158 @@ Answer in your own words, without this document. There are no answers here: if y
 8. What does an AUC of 0.83 mean for a pair of people? (§4)
 9. Where does a threshold of 20 % come from? (§5)
 10. Somebody got 43 % and stayed. Was the model wrong? (§8)
+
+---
+
+# Part D — More practice (optional)
+
+No milestone needs this part, and it doesn't count in the evaluation. It's for the days when you want to go deeper, or when you want to know whether you have really understood something.
+
+- **When?** Best a few days after the milestone. Then you have to remember the idea instead of copying it from the page you have just read.
+- **Which?** Pick what interests you. The number shows the section with the theory, the tag shows the milestone.
+- **How long?** ✏️ on paper: 5 to 20 minutes. 💻 a small simulation with invented data: 20 to 40 minutes. 🔥 extra hard: it needs several ideas at once, so plan up to an hour.
+- **Stuck?** Every 🔥 exercise has a hidden hint. All answers are in the last part of [CONCEPTS_answers.md](CONCEPTS_answers.md).
+
+## Optional exercises
+
+**✏️ Exercise 1.2** · *Milestone 1 · optional* — **A column without a trend.** The gym looks at the age of its members:
+
+| Age | Members | Cancelled |
+|---|---|---|
+| under 25 | 60 | 24 |
+| 25 to 50 | 80 | 8 |
+| over 50 | 60 | 24 |
+
+(a) Calculate the three rates. Is the age a useful column? (b) Write −1, 0 and 1 for the three groups and fit a logistic regression with this single column. Which coefficient does it get? Use the two conditions from Section 3.5. (c) Somebody reads the table of coefficients and writes: "The age has no influence." What went wrong, and which plot would have prevented it? (d) Name two ways to give the age to the model so that it can use it.
+
+**✏️ Exercise 2.2** · *Milestone 2 · optional* — **Who pays the rent?** The model for the six members in Section 3 is $z = 3.04 - 1.214 \cdot \text{visits}$. The visits have the mean 2.5 and the standard deviation 1.71. (a) Somebody scales the visits first. Which two coefficients give exactly the same predictions as before? (b) Somebody else counts the visits per *year*, so all values are 52 times as large. Which coefficient does the same model have now? (c) In Section 3.7, a coefficient $b$ pays the rent $b^2/2$ (with $C = 1$). Calculate the rent for the three versions. (d) So what does a penalty do to a feature with large numbers, and what to one with small numbers? Why is scaling more than a question of taste here?
+
+**✏️ Exercise 3.4** · *Milestone 3 · optional* — **What the conditions promise.** A model knows two columns, "monthly contract" and "joined in January". It has an intercept and one coefficient for each of them. For the four groups it predicts:
+
+| Contract | Joined | Members | Cancelled | Model says |
+|---|---|---|---|---|
+| Yearly | other | 60 | 6 | 3.7 |
+| Yearly | January | 20 | 2 | 4.3 |
+| Monthly | other | 100 | 32 | 34.3 |
+| Monthly | January | 20 | 16 | 13.7 |
+
+(a) Add up the last two columns: for all members, for all monthly contracts, and for everybody who joined in January. What do you notice? Which condition from Section 3.5 is behind each result? (b) But in the single groups, the model is wrong. Why can't it do better? (c) Which additional column would repair all four groups at once? (d) A colleague says: "In total, the model predicts exactly as many cancellations as really happened. So it's a good model." Invent a useless model that can say the same.
+
+**💻 Exercise 3.5** · *Milestone 3 · optional* — **How long may a step be?** Take the six members with the visits counted from the middle, and a single slope $b$. Start at 0 and walk as in Section 3.6: always go "step size times the sum". (a) Try the step sizes 0.1, 0.5, 1.5, 1.7 and 3. How many steps do you need until the slope stays close to −1.214 (within 0.005)? (b) What happens with 1.7 and with 3? (c) Close to the minimum, the sum is about "curvature times distance to the minimum". Show with this sentence that the step size must be smaller than 2/curvature, and calculate the limit. (d) Now walk with Newton steps, but start at −3 instead of 0. What happens? Does it contradict the sentence "there is only one minimum"?
+
+**✏️ Exercise 3.6** · *Milestone 3 · optional* — **Why not squared errors?** You could also give the S-curve the loss from project 04, $(p - y)^2$. (a) Calculate its derivative with respect to the score $z$. (Exercise 3.2 helps.) (b) A member stayed, so $y = 0$. Calculate this derivative and the one of the log-loss for the predictions 50 %, 88 % and 99.3 %. (c) A model is completely sure and completely wrong. Which of the two losses corrects it, and what does the other one do? (d) What does that mean for the walk to the minimum?
+
+**✏️ Exercise 4.3** · *Milestone 4 · optional* — **Red, yellow, green.** The people at the front desk don't like percentages. So the ten members from Section 4 get colours: red from 60 % on, yellow from 30 % on, green below that. (a) Calculate the AUC of the colours. If both people of a pair have the same colour, the pair counts half. Why is that fair? (b) The result is *higher* than the 0.83 for the percentages. How can a score with less information be better? (c) Now there are only two colours: red from 50 % on, otherwise green. Calculate the AUC again. Show that it's the mean of two shares: leaving members who are red, and staying members who are green. (d) Somebody gives the AUC function the yes/no predictions of a model instead of the probabilities. What do they get?
+
+**✏️ Exercise 5.3** · *Milestone 5 · optional* — **What is a model worth?** Suppose that the probabilities in Section 7.2 are exactly right: 100 members with 10 %, 60 with 30 % and 40 with 70 %. A miss costs 40 €, a false alarm 10 €. (a) Calculate the expected costs if the gym calls nobody, everybody, or everybody from 20 % on. (b) Without a model, the gym would take the better one of the first two. So how much is the model worth for these 200 members? (c) There's only time for 50 calls. Whom do you call, and what does the lack of time cost? (d) What would a perfect prediction be worth? Which share of it does this model reach?
+
+**💻 Exercise 5.4** · *Milestone 5 · optional* · 🔁 — **How lucky is the best one?** Back to the coins from Section 5.2. (a) Simulate the best result among 10, 100 and 1,000 people with 20 flips each. (b) And among 100 people with 200 flips each. What helps more against a lucky winner, fewer people or more flips? (c) Now the hundred people *share* 18 of their 20 flips, and only the last two are their own. Predict the best result before you simulate it. (d) A gym tries the thresholds 30 %, 31 %, 32 % and so on. Are these more like the people in (a) or like those in (c)?
+
+**✏️ Exercise 6.3** · *Milestone 6 · optional* · 🔁 — **Two ways to say "more often".** (a) Calculate the odds ratio and the ratio of the rates for three changes: 1 % → 3 %, 10 % → 40 %, 60 % → 90 %. (b) When are both almost the same? Show it with the formula for the odds. (c) Now describe the second change by the people who *stay*: 90 % → 60 %. What happens to both numbers? (d) A newspaper reads "odds ratio 6" and writes "six times as likely". For which kind of event is that almost right, and for which is it impossible?
+
+**✏️ Exercise 6.4** · *Milestone 6 · optional* — **Trading coefficients.** Take the model from Section 8.1: $z = -1.0 + 1.8 \cdot M - 0.6 \cdot V + 0.7 \cdot J$. (a) How many more visits per week make up for a monthly contract? (b) By which factor do the odds change if somebody comes twice more per week? (c) Compare a member with "monthly contract, joined in January" with one with "yearly contract, joined in May" and equally many visits. Calculate the odds ratio in two ways. (d) Somebody uses a column for the *yearly* contract instead of the monthly one. Which coefficient does it get? What happens to the intercept and to the predictions?
+
+**✏️ Exercise 7.3** · *Milestone 7 · optional* — **Copies.** Instead of using weights, somebody copies rows: every member who cancelled appears three times in the table. (a) They copy first and split into training and test data afterwards. What is wrong with the test? Think of a model that simply remembers all rows. (b) What would be the right order? Should the test rows be copied as well? (c) Somebody copies *all* rows ten times. What happens to the coefficients (without a penalty), and what to their standard errors ([project 04, Section 7.1](../04_linear-regression-house-prices/CONCEPTS.md))? (d) 56 people have cancelled. After copying, the table contains 168 of them. How many people can the model learn from?
+
+**✏️ Exercise 7.4** · *Milestone 7 · optional* · 🔁 — **The model moves.** The model was trained in a gym where 28 % cancel. Now a second gym uses it, where only 10 % cancel. Otherwise people are alike: those who leave look like the leaving members of the first gym, and those who stay look like the staying ones. (a) Calculate the odds of cancelling for a random member in both gyms. By which factor do they differ? (b) For a member of the second gym, the model says 40 %. What is the right probability? What about 20 % and 90 %? (c) The second gym wants to call everybody from 20 % on. To which number of the *old* model does that correspond? (d) What do you have to know about the second gym for this correction, and what don't you have to know?
+
+**✏️ Exercise 8.2** · *Milestone 8 · optional* — **Compared with whom?** In Section 8.1, Eva's three visits contribute −1.8, as much as her contract. But nearly everybody comes sometimes. So compare her with a *typical* member: 60 % have a monthly contract, 2.5 visits are average, and 20 % joined in January. (a) Put these averages into the model. Which score and which probability do you get? (b) For each feature, calculate how much Eva differs from the typical member: coefficient times (her value − average). Check that the typical score plus the three differences gives Eva's score. (c) What speaks most strongly for Eva leaving now? What has become of her visits? (d) Both tables are right. Which one would you give to the person who calls her?
+
+## Extra hard
+
+**🔥 Exercise 3.7** · *Milestone 3 · extra hard* — **Perfect separation by pure luck.** In this gym, everybody cancels or stays by coin flip. How often can a model still separate the two groups perfectly?
+
+1. Six members all have different numbers of visits. Of the 64 possible results, how many can be separated perfectly by a limit on the visits? (The results "everybody stays" and "everybody leaves" count as well.)
+2. Now four members with *two* features: four points in a plane, no three of them on a line. How many of the 16 results can a straight line separate?
+3. For $n$ points and $d$ coefficients (including the intercept), Cover found in 1965 how many results can be separated:
+
+$$2 \sum_{k=0}^{d-1} \binom{n-1}{k}$$
+
+Check it with questions 1 and 2. Then show that for $n = 2d$ exactly half of all results can be separated.
+
+4. A BCI session has 40 trials. How likely is a perfect separation by pure luck with 10, with 19 and with 30 features? (Use the computer.)
+5. What do you think now when you read "our decoder gets all 40 training trials right"?
+
+<details>
+<summary>Hint</summary>
+
+For question 3: the numbers n−1 over k are symmetric, and all of them together add up to 2 to the power of n−1. Where is the middle?
+
+</details>
+
+**🔥 Exercise 5.5** · *Milestones 4, 5 · extra hard* — **Two models, one AUC.** The ROC curves of two models consist of straight pieces. The first number of each point is the share of the staying members who are called for nothing, the second number is the recall:
+
+- Model A: (0, 0) → (0, 0.4) → (1, 1)
+- Model B: (0, 0) → (0.6, 1) → (1, 1)
+
+1. Draw both curves, and show that both have the AUC 0.7.
+2. Of 1,000 members, 280 will cancel. There's time for 100 calls. How many of the 280 does each model find?
+3. Now there's time for everybody, and a miss is nine times as expensive as a false alarm. Which point on which curve is the cheapest?
+4. Show that all points with equal costs lie on a straight line in this picture. How steep is it in question 3, and in which direction do the costs fall?
+5. You may use both models together. How do you get a curve that is never worse than A or B, and better than both in between? Calculate its AUC.
+
+<details>
+<summary>Hint</summary>
+
+For question 5: what happens if you flip a coin for each member and then follow the decision of A at one threshold or the decision of B at another one?
+
+</details>
+
+**🔥 Exercise 6.5** · *Milestone 6 · extra hard* — **The odds ratio changes, and nobody cheated.** Another gym has as many athletes as beginners. In both groups, half of the people have a monthly contract. The rates of cancelling:
+
+| Group | Yearly | Monthly |
+|---|---|---|
+| Athletes | 1/10 | 4/10 |
+| Beginners | 1/2 | 6/7 |
+
+1. Calculate the odds ratio of the contract, separately for athletes and beginners.
+2. Now forget the groups, mix everybody and calculate it again. What do you notice?
+3. In [project 04, Section 5.4](../04_linear-regression-house-prices/CONCEPTS.md), a missing feature changes a coefficient only if it's connected with yours. Is it connected here? Why does the coefficient change anyway?
+4. Which measure of the difference between the two contracts *is* simply the mean of both groups?
+5. Two studies about the same contract publish the coefficients 1.8 and 1.4. One of the models has more features. Does the contract have different effects in the two studies?
+6. In an experiment, each person notices a stimulus from a certain strength on, some people earlier, some later, and each single curve is steep. What does the average curve over all people look like?
+
+<details>
+<summary>Hint</summary>
+
+Draw two S-curves with the same steepness, one shifted to the side. Then draw the mean of their heights at each place.
+
+</details>
+
+**🔥 Exercise 7.5** · *Milestones 4, 7 · extra hard* — **The ceiling.** Suppose that you know the *true* probability of every member: for one half of them it's 20 %, for the other half 60 %. A model that says exactly these numbers is perfect. With this knowledge, nobody can do better.
+
+1. Which AUC does the perfect model have? Which accuracy, if it predicts "leaves" from 50 % on?
+2. A colleague reports an AUC of 0.85 for these members. Name three possible explanations.
+3. Would a better algorithm help? What has to change so that a higher AUC becomes possible?
+4. For which true probabilities would the perfect model reach an AUC of 1?
+5. In an experiment, people imagine a movement of the left or the right hand. In 10 % of the trials they imagine the wrong one without noticing it. What is the best accuracy a decoder can reach? What do you measure if the decoder reads the brain correctly in 95 % of the trials?
+
+<details>
+<summary>Hint</summary>
+
+For question 1, take 200 members and count: how many people leave and how many stay in each half? Then compare pairs as in Section 4.4. Equal scores count half.
+
+</details>
+
+**🔥 Exercise 8.3** · *Milestones 1–8 · extra hard* — **Check the report.** The gym has tested a model on 1,000 members, and 120 of them have cancelled. The report says:
+
+- **A.** "The strongest column is *reminders to return the locker key*. Almost everybody with a reminder has cancelled. So from now on, we send fewer reminders."
+- **B.** "On the training data, the log-loss is 0.00, and the largest coefficient is 640. The model has understood our members."
+- **C.** "The solver didn't converge. So we started it from ten different points and kept the best result."
+- **D.** "Recall 67 %, precision 75 %, accuracy 96 %."
+- **E.** "In our second gym, only 3 % of the members cancel. There, the precision is 40 % instead of 75 %. So the model works worse there."
+- **F.** "A miss costs us 90 €, a false alarm 10 €. We have checked that the probabilities are calibrated. So we call everybody from 10 % on."
+- **G.** "Member 417 got 35 % and stayed. So the model was wrong here."
+- **H.** "The old and the new model have the same AUC. So it doesn't matter which one we use."
+- **I.** "Of the members with a yearly contract, only 10 % cancel. If we sell only yearly contracts, cancellations will fall to 10 %."
+
+1. One statement is fine. Which one? What is wrong with the other eight?
+2. The three numbers in D can't all be true. Which accuracy belongs to the other two?
+3. Show that a precision of 40 % is exactly what you would expect in E if the model works as well as before.
+
+<details>
+<summary>Hint</summary>
+
+For questions 2 and 3, count people instead of using percentages. How many hits, misses and false alarms are there among the 1,000 members?
+
+</details>

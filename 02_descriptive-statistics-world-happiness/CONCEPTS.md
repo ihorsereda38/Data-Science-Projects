@@ -154,7 +154,7 @@ $x_i$ is the score of state $i$, $\bar x$ the mean, $n$ the number of states. Fo
 
 **Why 6 and not 7?** Suppose the seven states are a sample, and you want to know the spread $\sigma$ of *all* states around their true mean $\mu$. You don't know $\mu$, so you measure the distances from $\bar x$ instead. But $\bar x$ comes from the same seven values, and it's exactly the point with the smallest squared distances (Section 2.1). So your distances are always a little too small. How much, you can calculate:
 
-$$\sum (x_i - \mu)^2 = \sum (x_i - \bar x)^2 + n(\bar x - \mu)^2$$
+$$\textstyle\sum (x_i - \mu)^2 = \sum (x_i - \bar x)^2 + n(\bar x - \mu)^2$$
 
 - The left side is $n\sigma^2$ on average, because that's how the variance is defined.
 - In the last term, $\bar x$ is a mean of $n$ values. Its squared distance from the truth is $\sigma^2/n$ on average. Times $n$, that's one $\sigma^2$.
@@ -606,7 +606,7 @@ No milestone needs this part, and it doesn't count in the evaluation. It's for t
 
 **✏️ Exercise 4.2** · *Milestones 4, 5 · optional* — **Both regions got better.** The state with the score 5.6 is moved from the coast to the mountains in the official list. (The scores are in Section 7.) (a) Calculate both regional means before and after. (b) Both have risen. Has anybody become more satisfied? (c) Which property must a state have so that this happens? (d) What do you have to check before you compare regional means of two different years?
 
-**✏️ Exercise 4.3** · *Milestone 4 · optional* — **Only the summary is left.** Somebody deleted the raw data. You only know: 8 states on the coast with mean 6.0 and standard deviation 0.58, 6 states in the mountains with mean 5.3 and standard deviation 0.59 (both with $n-1$). Calculate the mean and the standard deviation of all 14 states. Which share of the variance lies between the regions?
+**✏️ Exercise 4.3** · *Milestone 4 · optional* — **Only the summary is left.** Somebody deleted the raw data. You only know: 8 states on the coast with mean 6.0 and standard deviation 0.58, 6 states in the mountains with mean 5.3 and standard deviation 0.59. (Both were divided by $n-1$, as in pandas.) Calculate the mean and the standard deviation of all 14 states. Which share of the variance lies between the regions?
 
 **💻 Exercise 5.3** · *Milestone 5 · optional* — **A race without runners.** Simulate 150 states whose true score never changes. Every year, 1,000 people per state are asked, and single answers have a standard deviation of 2. (a) Take the difference between two years for every state and note the biggest gain. Repeat it 2,000 times. How large is the biggest gain on average? (b) Predict first: what makes it grow more, 1,000 states instead of 150, or 100 people per state instead of 1,000? (c) How could you use such a simulation to judge a real list of winners?
 

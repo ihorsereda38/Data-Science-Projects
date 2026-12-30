@@ -8,9 +8,13 @@ Read a section right before the milestone it belongs to, then go to your databas
 
 SQL has few commands. Most mistakes don't come from forgotten syntax but from not knowing **what one row stands for** at each step. A wrong query usually doesn't crash. It returns a number that looks fine. So this document explains what happens to the rows, and it gives you a way to check each result. All examples come from an invented plant shop. The queries answer other questions than your milestones do, on purpose.
 
+Part D has more exercises, some of them extra hard. All of them are optional: no milestone needs them.
+
 | Marker | Meaning |
 |---|---|
-| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes |
+| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes, *optional* = only in Part D |
+| 💻 | Small simulation with invented data. Always optional (Part D) |
+| 🔥 | Extra hard. Always optional (Part D), with one hidden hint |
 | 🔒 | Part of a milestone. Only guiding steps, no answer anywhere: your queries are the answer |
 | 💡 | Side note |
 | ➡️ | You have everything for this milestone. Go to your database |
@@ -154,7 +158,7 @@ Products and orders are different: one order contains many products, and one pro
 
 **✏️ Exercise 1.1** · *Milestone 1 · core* — The shop adds a table `parcels` with the columns order_id, parcel_no, weight and sent_day. Large orders are sent in several parcels, and the numbering starts with 1 for each order. (a) Finish the sentence "one row is …". (b) What is the primary key? (c) Which relationship do orders and parcels have, and where is the foreign key? (d) Somebody wants to add the customer's city to this table, "because we need it for the label". What do you answer?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 1.**
+> ➡️ **Checkpoint: you now have everything for Milestone 1.** Optional practice for later: 1.2 (Part D).
 
 ---
 
@@ -258,7 +262,7 @@ The rule behind it: an average is always "per something", and that something mus
 
 **✏️ Exercise 2.2** · *Milestone 2 · quick* — Shop A has 10 orders with an average of 50 €. Shop B has 990 orders with an average of 20 €. What is the average over both shops? What would you get as an "average of averages"?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 2.**
+> ➡️ **Checkpoint: you now have everything for Milestone 2.** Optional practice for later: 2.3 and 2.4 (Part D).
 
 ---
 
@@ -338,7 +342,7 @@ So "who has never ordered?" becomes: left join, then keep the rows in which the 
 
 **✏️ Exercise 3.2** · *Milestone 3 · quick* — "For every product, the number of times it was ordered, including products nobody ever bought." Which join do you need, which table is on the left, and why must you write `COUNT(i.order_id)` and not `COUNT(*)`?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 3.**
+> ➡️ **Checkpoint: you now have everything for Milestone 3.** Optional practice for later: 3.3 and 🔥 3.4 (Part D).
 
 ---
 
@@ -448,7 +452,7 @@ Read it from top to bottom, like paragraphs. Give each step a name that says wha
 
 **✏️ Exercise 4.2** · *Milestone 4 · quick* — Revenue grows by 20 %, then by 5 %, then it falls by 5 %. What is the total growth? Why isn't it exactly 20 %?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 4.**
+> ➡️ **Checkpoint: you now have everything for Milestone 4.** Optional practice for later: 4.3, 4.4 and 🔥 4.5 (Part D).
 
 ---
 
@@ -510,7 +514,7 @@ Now you can read it in two directions. **Along a row:** how fast do these people
 
 **✏️ Exercise 5.2** · *Milestone 5 · quick* — Somebody averages each column over all cohorts and finds: age 6 has a *higher* rate than age 3. Give two reasons how that can happen without anybody becoming more loyal.
 
-> ➡️ **Checkpoint: you now have everything for Milestone 5.**
+> ➡️ **Checkpoint: you now have everything for Milestone 5.** Optional practice for later: 5.3, 5.4 and 🔥 5.5 (Part D).
 
 ---
 
@@ -550,7 +554,7 @@ So a high share alone doesn't tell you *why* these customers are at the top. Loy
 
 **✏️ Exercise 6.1** · *Milestone 6 · core* — Five customers spent 300, 120, 90, 60 and 30 €. (a) Calculate the cumulated shares. (b) Does the 80/20 rule hold? (c) The best customer is a company that furnished its office once. What does this change in the sentence "we should take special care of our best customers"?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 6.**
+> ➡️ **Checkpoint: you now have everything for Milestone 6.** Optional practice for later: 6.2 (Part D).
 
 ---
 
@@ -623,7 +627,7 @@ In PostgreSQL, `EXPLAIN ANALYZE` also runs the query and shows real times ("Seq 
 
 **✏️ Exercise 7.2** · *Milestone 7 · quick* — There's an index on `day`. Which conditions can use it? (a) `day = '2026-03-02'` (b) `substr(day, 1, 7) = '2026-03'` (c) `day BETWEEN '2026-03-01' AND '2026-03-31'` (d) `day LIKE '%-03-%'`
 
-> ➡️ **Checkpoint: you now have everything for Milestone 7.**
+> ➡️ **Checkpoint: you now have everything for Milestone 7.** Optional practice for later: 7.3 and 🔥 7.4 (Part D).
 
 ---
 
@@ -668,7 +672,7 @@ A good recommendation says three things: what you suggest, which result it's bas
 
 **✏️ Exercise 8.1** · *Milestone 8 · quick* — Last year: 500 orders, 25 € each. This year: 450 orders, 30 € each. (a) How much did the revenue grow? (b) Which part drives it? (c) A colleague writes: "Our customers love our new expensive plants." What else could explain the numbers?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C.
+> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C. Optional practice for later: 8.2 and 🔥 8.3 (Part D).
 
 ---
 
@@ -686,3 +690,154 @@ Answer in your own words, without this document. There are no answers here: if y
 8. Why does the total share of returning customers fall when a shop grows quickly? (§5)
 9. The best 10 % of the customers bring 30 % of the sales. Why isn't that proof of loyal customers? (§6)
 10. Why does an index make one search a hundred times faster and another one not at all? (§7)
+
+---
+
+# Part D — More practice (optional)
+
+No milestone needs this part, and it doesn't count in the evaluation. It's for the days when you want to go deeper, or when you want to know whether you have really understood something.
+
+- **When?** Best a few days after the milestone. Then you have to remember the idea instead of copying it from the page you have just read.
+- **Which?** Pick what interests you. The number shows the section with the theory, the tag shows the milestone.
+- **How long?** ✏️ on paper: 5 to 20 minutes. 💻 a small simulation with invented data: 20 to 40 minutes. 🔥 extra hard: it needs several ideas at once, so plan up to an hour.
+- **Stuck?** Every 🔥 exercise has a hidden hint. All answers are in the last part of [CONCEPTS_answers.md](CONCEPTS_answers.md).
+
+## Optional exercises
+
+You can test many of these exercises yourself. Copy this into an empty SQLite database, and you have the tables of the plant shop:
+
+```sql
+CREATE TABLE customers (id, name, city);
+INSERT INTO customers VALUES
+  (1, 'Ada', 'Berlin'), (2, 'Ben', 'Hamburg'),
+  (3, 'Cem', 'Berlin'), (4, 'Dora', NULL);
+CREATE TABLE orders (id, customer_id, day, shipping);
+INSERT INTO orders VALUES
+  (101, 1, '2026-03-02', 5), (102, 2, '2026-03-05', 5),
+  (103, 1, '2026-04-10', 0), (104, 3, '2026-04-11', 5);
+CREATE TABLE items (order_id, product, qty, price);
+INSERT INTO items VALUES
+  (101, 'Fern', 1, 20), (101, 'Pot', 2, 5),
+  (102, 'Cactus', 1, 8), (103, 'Fern', 2, 20),
+  (103, 'Soil', 1, 6), (103, 'Pot', 1, 5),
+  (104, 'Soil', 3, 6);
+```
+
+**✏️ Exercise 1.2** · *Milestone 1 · optional* — **Keys on probation.** Take the seven rows of `items`. (a) There are six pairs of columns. Test each pair with the counting trick from Section 1.3. Which pairs are different in every row? (b) Only one of them is really a key. Invent orders that could come in tomorrow and that break the others. (c) So what can the counting test prove, and what can't it? (d) A customer orders one fern at the normal price and a second one at half price, in the same order. What does the key (order, product) say to that? How would you change the table?
+
+**✏️ Exercise 2.3** · *Milestone 2 · optional* — **Everybody except the unknown.** (a) How many customers does `WHERE city = 'Berlin' OR city <> 'Berlin'` return? Why not all four? (b) `WHERE id IN (2, NULL)` returns Ben. What does `WHERE id NOT IN (2, NULL)` return? Write it as "id is not 2 AND id is not NULL" and think with the three answers true, false and unknown. (c) Somebody looks for customers without an order: `WHERE id NOT IN (SELECT customer_id FROM orders)`. This works, until a guest without a customer number places an order. What happens then, and why is that dangerous? (d) Name two ways to ask the question safely.
+
+**✏️ Exercise 2.4** · *Milestone 2 · optional* — **The busiest weekday.** A shop counts its orders per weekday, from Monday, 2 March, to Tuesday, 31 March 2026. (a) Suppose it gets exactly 10 orders every single day. Which numbers does the query show, and which weekdays seem to be the best? (b) What would be a fair number? (c) The shop was closed on two Sundays. You want to divide by the number of different days in `orders`. What goes wrong? Where can you get the right denominator? (d) How large can the mistake in (a) be if you have two years of data?
+
+**✏️ Exercise 3.3** · *Milestone 3 · optional* — **Bought together.** Which products are often in the same order? You join `items` with *itself*: every line meets every line of the same order. (a) How many rows do you get? Find a formula for orders with $n_1, n_2, \dots$ lines. (b) Which of these rows are useless? How many remain with the additional condition `a.product <> b.product`, and how many with `a.product < b.product`? (c) Count the pairs. Which one is the most frequent? (d) Fern and pot are together in 2 of 4 orders. How many common orders would you expect if they had nothing to do with each other? What would you need before you put both on one shelf?
+
+**✏️ Exercise 4.3** · *Milestone 4 · optional* — **Average growth.** The number of orders grows by 50 %, then falls by 20 %, then grows by 25 %. (a) What is the factor for all three months together? (b) Somebody reports "on average +18 % per month", the mean of the three numbers. Start with 100 orders and apply this growth three times. Where do you end, and where did the shop really end? (c) Which constant growth per month leads to the right number? (d) Why is the ordinary mean always too high if the growth wobbles? Test it with +50 % and −50 %.
+
+**✏️ Exercise 4.4** · *Milestone 4 · optional* — **Three rows aren't three months.** Orders per month: January 90, February 120, March 60, April 150, June 90. In May the shop was closed, so there's no row. Somebody smooths the numbers with a window over "this row and the two rows before it" (`ROWS 2 PRECEDING`) and takes the average. (a) Fill in the five results. (b) Which of them aren't averages over three months in a row? What do they contain instead? (c) What is the right value for June if May had 0 orders? What if the May export has only got lost? (d) Which table do you need so that every month has a row *before* you use the window? How do you join it?
+
+**✏️ Exercise 5.3** · *Milestone 5 · optional* — **Equally loyal, and still different.** In two shops, the customers behave in exactly the same way: 30 % come back one month after their first purchase, and 20 % after two months. Shop A wins 100 new customers every month. Shop B grows and wins 100, 200 and 400. (a) Which share of the customers in the third month are returning customers, in A and in B? (b) What do the two cohort tables look like? (c) Shop B writes to its investors: "The share of loyal customers has halved compared with shop A. We have to do something." What do you answer? (d) How could a shop push this share to 100 % as quickly as possible? What does that tell you about the number?
+
+**✏️ Exercise 5.4** · *Milestone 5 · optional* — **The wonderful new customers.** In a shop, every customer comes back in each later month with a probability of 10 %, and the months are independent. But the query has lost everybody who never came back (first decision in Section 5.3). (a) A cohort has 9 later months. Which share of it has come back at least once? (b) So which monthly rate does the query show for this cohort instead of 10 %? (c) Calculate the same for cohorts with 5, 2 and 1 later months. (d) Which story does a manager read from this table? Which simple check would have exposed the mistake?
+
+**💻 Exercise 6.2** · *Milestone 6 · optional* — **Last year's best customers.** Invent 1,000 customers who are all alike: each of them buys once a year on average, always for the same price, and only chance decides how often (Poisson distribution). (a) Which share of the first year's sales comes from the best 10 % of the buyers? (b) Follow *the same people* into the second year. Predict their share before you calculate it. (c) Repeat everything with customers who are really different: give each one a personal rate, for example from a gamma distribution with the shape 0.5 and the mean 1. (d) What does the second year tell you that the Pareto curve of one year can't?
+
+**✏️ Exercise 7.3** · *Milestone 7 · optional* — **A phone book with two columns.** A phone book is sorted by family name, and by first name within the same family name. An index on two columns, (customer_id, day), works in the same way. (a) Which of these questions can use it: all orders of customer 5; the orders of customer 5 in March; all orders of one day; the newest order of customer 5? (b) Why isn't an index on (day, customer_id) the same thing? For which of the four questions is it better? (c) A table of trials has the columns person, session and trial. Your decoder always asks for "all trials of person 7 in session 2, in the right order". Which index fits?
+
+**✏️ Exercise 8.2** · *Milestone 8 · optional* — **Both cities grow, the average falls.**
+
+| City | Orders 2025 | € each | Orders 2026 | € each |
+|---|---|---|---|---|
+| Berlin | 200 | 60 | 200 | 62 |
+| Hamburg | 300 | 25 | 800 | 27 |
+
+(a) Calculate the average value of an order for the whole shop in both years. (b) How can it fall although it grows in both cities? (c) What would the average be in 2026 if the shares of the two cities had stayed the same? Use it to split the change of the average into two parts: "customers spend more" and "other mixture". (d) Is the shop doing badly? Which number answers that?
+
+## Extra hard
+
+**🔥 Exercise 3.4** · *Milestone 3 · extra hard* — **Three repairs for a double count.** In Section 3.2, the joined table shows 20 € of shipping instead of 15 €. Three colleagues repair it *without* changing the join:
+
+- Ana takes `SUM(DISTINCT shipping)`.
+- Bo takes the average of the shipping over all joined rows and multiplies it by the number of different orders.
+- Cleo divides the shipping in each row by the number of lines of this order, and then she adds everything up.
+
+1. Calculate the three results.
+2. Ana says: "It worked in my last project." For which tables does her way give the right result?
+3. When is Bo right? Whom does his average give too much weight?
+4. Prove that Cleo is always right. What does she have to change if the parcels are joined as well?
+5. Even Cleo's number becomes wrong if somebody adds `WHERE product = 'Fern'` later. Why? Which way is the safest one?
+
+<details>
+<summary>Hint</summary>
+
+Look at a single order with n lines. How often does it appear, and what does each of the three do with these n rows?
+
+</details>
+
+**🔥 Exercise 4.5** · *Milestone 4 · extra hard* — **The longest streak.** A customer looks at the website of the plant shop on these days of a month: 1, 2, 3, 5, 6, 9, 10, 11, 12, 15. The longest streak without a gap has four days (9 to 12). You see that at once. But how can SQL see it?
+
+1. Number the visits with ROW_NUMBER, and subtract this number from the day. What do you notice? Explain why it always works.
+2. You want the longest streak for *every* customer. Which steps are still missing? Write "one row is …" for each step. (You don't need any SQL.)
+3. What goes wrong if somebody visits twice on the same day? Which function from Section 4.4 repairs it?
+4. Now the visits go over several months. Why is "day of the month minus number" a bad idea, and what do you take instead?
+5. An EEG was cut into pieces of 1 second, and all pieces with a blink were thrown out. Your analysis needs at least 10 clean seconds in a row. Translate the trick.
+
+<details>
+<summary>Hint</summary>
+
+Go down one row inside a streak. By how much does the day change, by how much the number? Then go down one row across a gap.
+
+</details>
+
+**🔥 Exercise 5.5** · *Milestone 5 · extra hard* — **Do people become more loyal?** The plant shop starts a subscription, one new plant every month, and 1,000 people sign up. What the shop doesn't know: 500 of them only want to try it, and every month half of those who are left quit. The other 500 love plants, and only 5 % of them quit per month. Nobody ever changes.
+
+1. How many subscribers are left after 1, 2, 3 and 6 months? Which share quits in the first month, and which in the sixth?
+2. The shop writes: "At the beginning, 28 % quit per month, after half a year only 7 %. The longer people stay with us, the more loyal they become." What has really happened?
+3. Somebody uses the first month for a prediction: "28 % quit every month, so 14 % are left after six months." How many are really left? Show that such a prediction is *always* too low if people differ.
+4. Can the cohort table tell you which of the two explanations is right, "people become loyal" or "the loyal ones remain"? Plan a comparison or an experiment that can.
+5. Of 100 implanted electrodes, many fail in the first months and only a few later. Somebody concludes: "Electrodes become more robust with time." What is the second explanation, and what would you have to measure on the first day?
+
+<details>
+<summary>Hint</summary>
+
+For question 3, compare the square of a mean with the mean of the squares, for example for the two numbers 0.5 and 0.95. Which one is larger?
+
+</details>
+
+**🔥 Exercise 7.4** · *Milestone 7 · extra hard* — **Is the index worth it?** Count only comparisons. A search in $n$ rows costs $n$ comparisons without an index and $\log_2 n$ with one. Building the index means sorting, and that costs about $n \log_2 n$.
+
+1. A table has a million rows. After how many searches has the index paid off? After how many with a billion rows?
+2. Each new row must be sorted into the index, which costs another $\log_2 n$. A sensor writes rows all day long, and somebody searches now and then. How many new rows may there be per search before the index is a waste (with a million rows)?
+3. You have two lists with 100,000 numbers each and look for the numbers that are in both. Compare three ways: every number with every number; an index on the second list; sort both lists and walk through them side by side.
+4. In Exercise 7.1, the index was already useless if you want 1 % of the rows, because they were spread over the whole table. Now the table itself is stored in the order of the column you search. How many pages do you read for 1 %, 10 % and 50 % of the 2 million rows? What does that mean for a recording that is stored in the order of time?
+5. Why can't you have this advantage for two different columns at the same time?
+
+<details>
+<summary>Hint</summary>
+
+For question 1, write down the total costs for k searches, once without an index and once including the work of building it. For which k are they equal?
+
+</details>
+
+**🔥 Exercise 8.3** · *Milestones 1–8 · extra hard* — **Check the report.** The plant shop has grown. On 18 January 2027, a colleague writes to the owner, with data up to 17 January:
+
+- **A.** "In January, the revenue is 45 % lower than in December. This is a crisis."
+- **B.** "An order is worth 34 € on average." (The mean of three regions: 28 € with 900 orders, 30 € with 1,000 orders, 44 € with 100 orders.)
+- **C.** "In December, the revenue rose by 31 % and the number of orders by 18 %. So the value of an order rose by 13 %."
+- **D.** "1,204 customers aren't from Berlin." (Query: `WHERE city <> 'Berlin'`. Every tenth customer has no city.)
+- **E.** "There were 4,812 orders before I joined the customers, and there are 4,812 rows afterwards, with the same total. So nothing was counted twice or lost here."
+- **F.** "Of the customers who started last January, 22 % have come back. Of those who started in October, it's only 4 %. People are getting less loyal."
+- **G.** "Customers paid 61,000 € for shipping." (Calculated after joining orders and items.)
+- **H.** "The best 10 % of the customers bring 31 % of the revenue. We should reward their loyalty with a discount."
+- **I.** "Our yearly report adds up all orders. With the new index it takes 0.4 instead of 2.1 seconds." (One run before, one run right after.)
+
+1. One statement is fine. Which one? What is wrong with the other eight?
+2. Correct the numbers in B and C.
+3. How much lower than in December would you expect the revenue in A if nothing at all had changed?
+4. Turn F into a fair question. Which table answers it?
+
+<details>
+<summary>Hint</summary>
+
+Sections 2.4, 2.5, 3.2, 4.3, 5.1, 6.2 and 7.2 each explain one mistake. For A, look at the calendar.
+
+</details>

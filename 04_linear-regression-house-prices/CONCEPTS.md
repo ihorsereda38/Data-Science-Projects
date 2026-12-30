@@ -8,9 +8,13 @@ Read a section right before the milestone it belongs to, then go to your noteboo
 
 This is your first model, and it's worth going slowly: least squares, "holding everything else constant" and the difference between training and new data come back in every later project, including the BCI ones. Every formula comes with its question, its origin and a calculation you can check by hand. All examples come from invented flats, never from your dataset.
 
+Part D has more exercises, some of them extra hard. All of them are optional: no milestone needs them.
+
 | Marker | Meaning |
 |---|---|
-| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes |
+| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes, *optional* = only in Part D |
+| 💻 | Small simulation with invented data. Always optional (Part D) |
+| 🔥 | Extra hard. Always optional (Part D), with one hidden hint |
 | 🔒 | Part of a milestone. Only guiding steps, no answer anywhere: your notebook is the answer |
 | 💡 | Side note |
 | ➡️ | You have everything for this milestone. Go to your notebook |
@@ -138,7 +142,7 @@ The influence of far points is called **leverage**. It's useful and dangerous at
 
 **✏️ Exercise 1.2** · *Milestone 1 · quick* — A seventh flat is added: 200 m² for only 400 thousand €. Does the slope go up or down? Why would a flat with 75 m² and an equally bad price change the slope much less?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 1.**
+> ➡️ **Checkpoint: you now have everything for Milestone 1.** Optional practice for later: 1.3 and 🔥 1.4 (Part D).
 
 ---
 
@@ -186,7 +190,7 @@ For the six flats, the area has a standard deviation of 26.5 m². So the first p
 
 **✏️ Exercise 2.2** · *Milestone 2 · quick* — Somebody uses the same line only for flats whose area has a standard deviation of 3 m². The noise has a variance of 467. Which $R^2$ do they get?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 2.**
+> ➡️ **Checkpoint: you now have everything for Milestone 2.** Optional practice for later: 2.3 (Part D).
 
 ---
 
@@ -241,7 +245,7 @@ And one test set is only one sample. With a small one, the RMSE itself wobbles, 
 
 **✏️ Exercise 3.1** · *Milestone 3 · core* — 50 flats, 25 coefficients, and the noise has $\sigma = 20$ thousand €. (a) Which RMSE do you expect on the training flats and on new ones? (b) A colleague adds 10 useless features and is happy that the training error got smaller. What happened to the real error? (c) How many flats would you need so that the two errors differ by less than about 5 %?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 3.**
+> ➡️ **Checkpoint: you now have everything for Milestone 3.** Optional practice for later: 3.2, 3.3 and 🔥 3.4 (Part D).
 
 ---
 
@@ -310,7 +314,7 @@ The coefficients are useless, but the predictions agree. So ask what you need th
 
 **✏️ Exercise 4.2** · *Milestone 4 · quick* — In the district example, somebody writes: "The north has the coefficient −60, so living in the north makes flats cheaper than average." Two things are wrong. Which ones?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 4.**
+> ➡️ **Checkpoint: you now have everything for Milestone 4.** Optional practice for later: 4.3, 4.4 and 🔥 4.5 (Part D).
 
 ---
 
@@ -379,7 +383,7 @@ That's the reason for the last line in the evaluation checklist: "the model pred
 
 **✏️ Exercise 5.2** · *Milestone 5 · quick* — A model predicts the *logarithm* of the price, and the area has the coefficient 0.008 per m². By how many percent is a flat more expensive if it has 10 m² more? (Section 6.2 explains why one does this.)
 
-> ➡️ **Checkpoint: you now have everything for Milestone 5.**
+> ➡️ **Checkpoint: you now have everything for Milestone 5.** Optional practice for later: 5.3 and 🔥 7.5 (Part D).
 
 ---
 
@@ -443,7 +447,7 @@ The predictions themselves don't need a bell curve.
 
 **✏️ Exercise 6.1** · *Milestone 6 · core* — Three descriptions: (a) The residuals are positive for cheap and for expensive flats, and negative in the middle. (b) For cheap flats they lie within ±10, for expensive ones within ±80. (c) In the Q-Q plot, the middle follows the line, and the right end bends far upwards. For each one: name the problem, say which results suffer, and suggest a remedy.
 
-> ➡️ **Checkpoint: you now have everything for Milestone 6.**
+> ➡️ **Checkpoint: you now have everything for Milestone 6.** Optional practice for later: 6.2 and 6.3 (Part D).
 
 ---
 
@@ -503,7 +507,7 @@ And there is a mistake in the order: if you select the features with the smalles
 
 **✏️ Exercise 7.2** · *Milestone 7 · quick* — You may buy the data of 20 more flats. You can choose: twenty flats around 70 m², or ten very small and ten very large ones. Which choice makes the slope more certain, and what can you no longer check then?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 7.**
+> ➡️ **Checkpoint: you now have everything for Milestone 7.** Optional practice for later: 7.3, 7.4 and 🔥 7.5 (Part D).
 
 ---
 
@@ -539,7 +543,7 @@ The pool is a lead, the summer isn't. Without the third column, both would have 
 
 **✏️ Exercise 8.1** · *Milestone 8 · quick* — Of your ten worst flats, seven are on the ground floor. In the whole table it's 60 %. A colleague wants to build a new feature because of that. What do you answer? What would you say if it were 10 % in the whole table?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C.
+> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C. Optional practice for later: 8.2 and 🔥 8.3 (Part D).
 
 ---
 
@@ -557,3 +561,160 @@ Answer in your own words, without this document. There are no answers here: if y
 8. Why do you plot residuals against the predicted and not against the real price? (§6)
 9. Name three ways to make a slope more certain. (§7)
 10. What is the difference between "not significant" and "no effect"? (§7)
+
+---
+
+# Part D — More practice (optional)
+
+No milestone needs this part, and it doesn't count in the evaluation. It's for the days when you want to go deeper, or when you want to know whether you have really understood something.
+
+- **When?** Best a few days after the milestone. Then you have to remember the idea instead of copying it from the page you have just read.
+- **Which?** Pick what interests you. The number shows the section with the theory, the tag shows the milestone.
+- **How long?** ✏️ on paper: 5 to 20 minutes. 💻 a small simulation with invented data: 20 to 40 minutes. 🔥 extra hard: it needs several ideas at once, so plan up to an hour.
+- **Stuck?** Every 🔥 exercise has a hidden hint. All answers are in the last part of [CONCEPTS_answers.md](CONCEPTS_answers.md).
+
+## Optional exercises
+
+**✏️ Exercise 1.3** · *Milestone 1 · optional* — **No flat, no price.** Somebody says: "A flat with 0 m² costs nothing. So the line has to start at zero: price = $b$ · area." (a) Find the best $b$ with the method from Section 1.3. For the six flats, you need $\sum x_i y_i = 109200$ and $\sum x_i^2 = 33600$. (b) Calculate the six residuals. Which of these two sums is still 0: $\sum e_i$ or $\sum x_i e_i$? Why? (c) The SSE is now 3,100 instead of 2,800. Why can it never be *smaller* than with a free base price? (d) Some programs compare a line through zero with a baseline that always says "0 €". (`statsmodels` does it if you forget the column with the ones.) Which $R^2$ do they show, and why does it look better although the line is worse? You need $\sum y_i^2 = 358000$.
+
+**✏️ Exercise 2.3** · *Milestone 2 · optional* — **Perfect correlation, terrible prices.** Four flats cost 100, 200, 300 and 400 thousand €. Three models predict:
+
+| Model | Predictions |
+|---|---|
+| A | 50, 100, 150, 200 |
+| B | 190, 290, 390, 490 |
+| C | 120, 180, 330, 370 |
+
+(a) Which models have a correlation of 1 with the real prices? Calculate $R^2$ for all three. (b) Which model would you use as it is? Which ones could you repair with one small calculation? (c) A decoder reads the speed of a hand movement from the EEG. On the second day, the electrodes sit a little differently, and the decoder behaves like model B. What would you record before the person starts to use it?
+
+**💻 Exercise 3.2** · *Milestone 3 · optional* — **Random numbers explain prices.** Invent 100 flats whose "prices" are random numbers from a bell curve. Invent features that are random numbers, too. Fit a regression with 10, 50 and 90 of these features. (a) Before you run anything: which $R^2$ do you expect on these 100 flats? Use Section 3.2. (b) Simulate it a few hundred times. (c) Now test each model on new random flats. What do you expect, and what do you get? (d) A paper predicts the reaction time of 30 people from 20 EEG features and reports $R^2 = 0.72$ "in our sample". What is your first question?
+
+**✏️ Exercise 3.3** · *Milestone 3 · optional* — **How much does the test itself wobble?** The mean squared error on a test set is a mean of $m$ squared errors, so it has a standard error like every other mean. If the errors follow a bell curve with the variance $\sigma^2$, their squares have the standard deviation $\sqrt 2 \cdot \sigma^2$. (a) By how many percent does the mean squared error wobble? And the RMSE? (A root halves small percentages.) (b) Calculate it for 50, 300 and 1,000 test flats. (c) Two models have an RMSE of 24.0 and 23.0 thousand € on the same 50 flats. Is the second one better? (d) How could you compare the two models flat by flat, and why is that much more precise?
+
+**✏️ Exercise 4.3** · *Milestone 4 · optional* — **Harmless in pairs.** The living area is the sum of the ground floor and the upper floor. Suppose that the sizes of the two floors are independent and vary equally much. (a) What is the correlation between the living area and one floor? (b) Now a house has ten rooms with independent sizes, and the living area is their sum. What is the correlation with one room? Would you notice anything in a correlation matrix? (c) You put the living area *and* all ten rooms into the model. What is the VIF of the living area? (d) Which column would you leave out? What does "one more square metre in the kitchen" mean afterwards?
+
+**✏️ Exercise 4.4** · *Milestone 4 · optional* — **The district as a number.** Somebody doesn't like dummy columns and writes 1 for the centre, 2 for the north and 3 for the south. The average prices are 300, 240 and 210 thousand €, and every district has the same number of flats. (a) Which line does the regression find, and which prices does it predict for the three districts? (b) A colleague uses other numbers: centre 1, south 2, north 3. What happens to the predictions? (c) What does such a model claim about the districts, although nobody has ever said it? (d) For which features is a number all right?
+
+**✏️ Exercise 5.3** · *Milestone 5 · optional* — **Old flats are more expensive.** In an invented city, the price rises by 0.5 thousand € per year of age, if the age is the only feature. But old buildings often stand in the centre: the share of flats in the centre grows by 0.01 per year of age, and a flat in the centre costs 90 thousand € more than an equal one elsewhere. (a) What does one year of age change if the district stays the same? (b) Which slope would you see if old and new buildings were spread equally over the city? (c) An owner reads "+0.5 per year" and wants to wait ten years before selling. What do you say? (d) Now many new flats are built in the centre. What happens to the slope of 0.5, although no single flat changes its price?
+
+**✏️ Exercise 6.2** · *Milestone 6 · optional* — **The missing millions.** A model predicts $\ln y$, the logarithm of the price in thousand €. For a certain kind of flat it predicts 5.5, and the residuals follow a bell curve with a standard deviation of 0.3. (a) Turn 5.5 back into a price. Why do half of these flats cost more? (b) The *mean* price is larger by the factor $e^{0.3^2/2}$. How much is it, and why is it larger? (c) The city adds up the predictions for 1,000 such flats to estimate their total value. How many million € are missing? (d) When is the median the better answer anyway?
+
+**✏️ Exercise 6.3** · *Milestone 6 · optional* — **One line, three stories.** Here are three rows of residuals. All of them belong to the line $20 + 3x$:
+
+| Area (m²) | 30 | 50 | 60 | 80 | 90 | 110 |
+|---|---|---|---|---|---|---|
+| A | 10 | −30 | 0 | 40 | −10 | −10 |
+| B | 30.6 | −15.3 | −15.3 | −15.3 | −15.3 | 30.6 |
+| C | −4.2 | −7.0 | −8.4 | 47.6 | −12.6 | −15.4 |
+
+(a) Check for B and C that the residuals add up to 0 and that they are perpendicular to the area. (Take $\Delta x$ instead of $x$, that's easier.) Why does this mean that least squares finds the same line in all three cases? (b) The squares add up to about 2,800 each time. Which numbers from Sections 2 and 7 can tell the three cases apart? (c) What is the story behind B and behind C? What would you do?
+
+**✏️ Exercise 7.3** · *Milestone 7 · optional* — **Two kinds of "how sure?"** The line predicts 230 for 70 m² and 620 for 200 m². The *height of the line* at the area $x$ has the variance
+
+$$s^2 \Big( \frac{1}{n} + \frac{(x - \bar x)^2}{\sum \Delta x_i^2} \Big)$$
+
+with $s^2 = 700$. A *single flat* brings its own noise as well, so its variance is larger by $s^2$. (a) Where do the two parts in the bracket come from? (b) Calculate both standard errors for 70 and for 200 m². (c) What happens to both if you collect 10,000 flats instead of 6? (d) Who needs which one: a buyer of one flat, or a city that wants to know the average price of such flats? (e) What is the largest risk at 200 m², and why isn't it in the formula?
+
+**💻 Exercise 7.4** · *Milestone 7 · optional* — **Cleaning up with p-values.** Invent 100 flats with random prices and 50 random features. Nothing explains anything. (a) Fit the full model. How many p-values below 0.05 do you expect? (b) Now "clean up": keep only the features with a p-value below 0.25, and fit again. Before you run it: what happens to the number of features below 0.05? (c) Repeat it a few hundred times. (d) What would a reader believe who only sees the second table? How can you do it honestly?
+
+**✏️ Exercise 8.2** · *Milestone 8 · optional* — **Thirty properties.** You look at the ten worst flats and compare 30 properties with all flats. (a) A property counts as striking if chance alone makes it that frequent in only 5 % of cases. How many striking properties do you expect if *nothing* is behind the errors? How likely is at least one? (Assume that the properties are independent.) (b) Balcony: 3 of the 10 worst flats, 10 % of all flats. With which probability does chance give 3 or more? (c) The pool from Section 8: 4 of 10, but 1 % of all. The same question. (d) Which of the two leads survives if you take into account that you looked at 30 properties?
+
+## Extra hard
+
+**🔥 Exercise 1.4** · *Milestone 1 · extra hard* — **There and back again.** Now predict the *area* from the *price*, with the same six flats.
+
+1. Which errors does least squares make small this time? Calculate the slope in m² per thousand €. Why isn't it 1/3?
+2. Show that the product of the two slopes is $r^2$. When are both lines the same?
+3. Start with 110 m². Predict the price, from this price the area, from this area the price, and so on. Where does the journey end, and why?
+4. The first line says that 110 m² cost 350 thousand €. A buyer has 350 thousand € and asks how much space to expect. Why is "110 m²" the wrong answer? What is the right one?
+
+<details>
+<summary>Hint</summary>
+
+Measure both columns in standard deviations from their means. What are the two slopes then? (See the side note at the end of Section 1.3.)
+
+</details>
+
+**🔥 Exercise 3.4** · *Milestone 3 · extra hard* — **Leave one out without fitting again.** You want to know the error for new flats, but you have only six. So you leave out one flat, fit the line to the other five, and predict the one you left out. You do this with every flat. That looks like six regressions, but one is enough.
+
+1. Calculate the influence of each flat:
+
+$$h_i = \frac{1}{n} + \frac{\Delta x_i^2}{\sum \Delta x_i^2}$$
+
+What do the six numbers add up to? Compare the sum with the number of coefficients.
+
+2. The claim: the error for the flat you left out is $e_i/(1 - h_i)$. Check it for the flat with 110 m² by really fitting a line to the other five.
+3. Prove the claim. First show that the prediction for flat $i$ moves by $h_i$ if its own price rises by 1.
+4. Calculate the RMSE of all six errors. Compare it with the training error and with the formula for new flats in Section 3.2.
+5. What does it mean if $h_i$ is almost 1? Why is such a flat dangerous?
+
+<details>
+<summary>Hint</summary>
+
+For question 3: replace the price of flat i by the price that the other five predict for it. Which line do all six flats give you now?
+
+</details>
+
+**🔥 Exercise 4.5** · *Milestone 4 · extra hard* — **The useless column that helps.** In another city, each square metre of *living area* costs 3 thousand €, and nothing else matters. But the adverts only give the total area including the cellar:
+
+| Flat | Total area (m²) | Cellar (m²) | Price (thousand €) |
+|---|---|---|---|
+| 1 | 40 | 0 | 120 |
+| 2 | 80 | 40 | 120 |
+| 3 | 80 | 0 | 240 |
+| 4 | 120 | 40 | 240 |
+
+1. Calculate the correlation between the price and each of the two other columns. Which column would you throw away?
+2. Which $R^2$ does the total area reach alone? Find the model with both columns. (You don't need a long calculation.)
+3. The cellar has a large negative coefficient. What does it mean, and what does it *not* mean?
+4. An electrode over the motor cortex measures "brain + blink", an electrode on the forehead only "blink". A decoder that looks for the brain signal may use both. Which weights does it find? What would somebody believe who draws these weights as a map of the head?
+5. The correlation with the price isn't a good test for a column. Which question would be a better one?
+
+<details>
+<summary>Hint</summary>
+
+How do you get the living area out of the two columns?
+
+</details>
+
+**🔥 Exercise 7.5** · *Milestones 5, 7 · extra hard* — **Only the new part counts.** Section 5.2 claims that the coefficient of a feature is the simple slope of its own, new part. Now you prove it. Let $r_i$ be the rooms of flat $i$ minus the rooms you would predict from all *other* features. So $r$ is itself the residual of a regression.
+
+1. Take the full model with area, rooms (coefficient $b_2$) and residual $e$. Multiply every row by $r_i$ and add up all flats. Show that almost everything disappears, and that
+
+$$b_2 = \frac{\sum r_i y_i}{\sum r_i^2}$$
+
+2. Check it with the eight flats from Section 4.2.
+3. Find the variance of $b_2$ with the idea from Section 7.1. Show that it's the VIF times the variance the coefficient would have without any twins.
+4. You may add two flats to the eight. Which ones make the coefficient of the rooms much more certain: two average flats with 70 m² and 3 rooms, or two unusual ones? Calculate $\sum r_i^2$ for your choice.
+5. In an EEG experiment, people always look to the left when they imagine moving their left hand. What does this exercise tell you about the analysis? What would you change in the experiment?
+
+<details>
+<summary>Hint</summary>
+
+r is perpendicular to all other features, and e is perpendicular to all features (Section 5.1). And why is the sum of r · rooms the same as the sum of r²?
+
+</details>
+
+**🔥 Exercise 8.3** · *Milestones 1–8 · extra hard* — **Check the report.** An agency publishes "What is your house worth?", based on 300 houses:
+
+- **A.** "With ten features, our model reached $R^2 = 0.86$ on the 300 houses. With 80 more features it was 0.90. So these features are important."
+- **B.** "We tried 12 variants of the model on 30 other houses and took the best one. Its RMSE of 21 thousand € is the error you can expect."
+- **C.** "The fireplace has the largest coefficient (25), the living area the smallest (2.1). So buyers care more about a fireplace than about the size."
+- **D.** "The garage isn't significant (interval from −8 to +32 thousand €). Garages are worth nothing."
+- **E.** "Area and number of rooms both had p-values above 0.3, so we deleted both."
+- **F.** "A second bathroom has the coefficient −6. Remove it, and your house gains 6 thousand €."
+- **G.** "Our errors grow with the predicted price, but in percent they stay the same. So we now predict the logarithm of the price."
+- **H.** "Plotted against the *real* price, the residuals rise. So we value expensive houses too low, and we add 10 % to them."
+- **I.** "A house with 400 m² (our largest one has 260 m²) is worth 950 thousand €, and the line is certain to ±12 thousand €."
+- **J.** "Six of the ten worst predictions were sold in summer. So the summer makes prices unpredictable."
+
+1. One statement is fine. Which one? What is wrong with the other nine? One or two sentences each.
+2. Statement A: how far would $R^2$ rise if the 80 additional columns were random numbers?
+3. Rewrite D and F so that they are true.
+
+<details>
+<summary>Hint</summary>
+
+For question 2: 300 houses have 299 directions around the mean, and the first ten features use up ten of them. Which share of the remaining error do 80 random columns swallow? (Section 3.2)
+
+</details>
