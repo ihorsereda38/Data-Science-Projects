@@ -10,9 +10,13 @@ Three of your review questions belong to this project: Q05, Q06 and Q07. The mar
 
 All examples come from an invented survey, never from your dataset.
 
+Part D has more exercises, some of them extra hard. All of them are optional: no milestone needs them.
+
 | Marker | Meaning |
 |---|---|
-| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes |
+| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes, *optional* = only in Part D |
+| 💻 | Small simulation with invented data. Always optional (Part D) |
+| 🔥 | Extra hard. Always optional (Part D), with one hidden hint |
 | 🔒 | Part of a milestone. Only guiding steps, no answer anywhere: your notebook is the answer |
 | 🔁 | A review question asks about this. Answer it before you read on |
 | 💡 | Side note |
@@ -105,7 +109,7 @@ After stacking, one more check finds almost everything: **count the rows per sta
 
 **✏️ Exercise 1.1** · *Milestone 1 · quick* — You stack three files with 14, 14 and 13 rows and get 41 rows. But the state column contains 16 different names. What do you know, what do you suspect, and what do you check first?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 1.**
+> ➡️ **Checkpoint: you now have everything for Milestone 1.** Optional practice for later: 1.2 (Part D).
 
 ---
 
@@ -179,7 +183,7 @@ The tourists show what happens otherwise. "7 ± 10.7 million" suggests that some
 
 **✏️ Exercise 2.2** · *Milestone 2 · quick* — Which pair do you report, and why: (a) monthly rents in a city, (b) the height of adult women, (c) waiting times on a telephone hotline?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 2.**
+> ➡️ **Checkpoint: you now have everything for Milestone 2.** Optional practice for later: 2.3 and 🔥 2.4 (Part D).
 
 ---
 
@@ -251,7 +255,7 @@ The $-3$ is a comparison: a normal distribution has an average $z^4$ of 3, so af
 
 **✏️ Exercise 3.1** · *Milestone 3 · core* — Six people get these points (0–10) in an easy test: 1, 7, 8, 8, 9, 9. (a) Predict the direction of the skewness and give a reason. (b) Calculate the mean, the median, the six z-scores (use the standard deviation with $n$) and the skewness. (c) Which person decides about the sign?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 3.**
+> ➡️ **Checkpoint: you now have everything for Milestone 3.** Optional practice for later: 3.2, 3.3 and 🔥 3.4 (Part D).
 
 ---
 
@@ -296,7 +300,7 @@ This split is behind many methods you'll meet later: the F-test, decision trees 
 
 **✏️ Exercise 4.1** · *Milestone 4 · core* — Group A = 5, 6, 7 and group B = 8, 9, 10. (a) Calculate the variance within, between and in total, and check the sum. (b) Every value in B grows by 2. Which of the three numbers stays the same, and what is the new share "between"?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 4.**
+> ➡️ **Checkpoint: you now have everything for Milestone 4.** Optional practice for later: 4.2 and 4.3 (Part D).
 
 ---
 
@@ -343,7 +347,7 @@ There is a second effect with the same reason. The observed score is *truth + lu
 
 **✏️ Exercise 5.2** · *Milestone 5 · quick* — The ten schools with the worst results get a new reading programme. A year later, their results are better on average. Does the programme work? What would you need to know?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 5.**
+> ➡️ **Checkpoint: you now have everything for Milestone 5.** Optional practice for later: 4.2, 5.3 and 🔥 5.4 (Part D).
 
 ---
 
@@ -417,7 +421,7 @@ Your brief is for a policy audience. Politicians change things, so they automati
 
 **✏️ Exercise 6.2** · *Milestone 6 · quick* — Rewrite for a policy audience: "Reducing the commute by 10 minutes increases satisfaction by 0.32 points."
 
-> ➡️ **Checkpoint: you now have everything for Milestone 6.**
+> ➡️ **Checkpoint: you now have everything for Milestone 6.** Optional practice for later: 6.3 and 🔥 6.4 (Part D).
 
 ---
 
@@ -528,7 +532,7 @@ Then report the difference in points, the interval, $p$, $d$, and one or two sen
 
 **✏️ Exercise 7.3** · *Milestone 7 · quick* — A colleague tests 10 regions against each other in all 45 pairs and finds two pairs with $p \lt 0.05$. How many would you expect if no region mattered?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 7.**
+> ➡️ **Checkpoint: you now have everything for Milestone 7.** Optional practice for later: 7.4, 7.5 and 🔥 7.6 (Part D).
 
 ---
 
@@ -560,7 +564,7 @@ Four rules prevent most mistakes:
 
 **✏️ Exercise 8.1** · *Milestone 8 · quick* — One panel shows the coast on an axis from 5 to 7, the panel beside it shows the mountains on an axis from 0 to 10. What does the reader see, and what is true?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C.
+> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C. Optional practice for later: 🔥 8.2 (Part D).
 
 ---
 
@@ -578,3 +582,123 @@ Answer in your own words, without this document. There are no answers here: if y
 8. Give an example of a strong correlation that is built into the data. (§6)
 9. Say in one sentence what a p-value is, starting with "If …". (§7)
 10. When are 100 measurements worth only one? (§7)
+
+---
+
+# Part D — More practice (optional)
+
+No milestone needs this part, and it doesn't count in the evaluation. It's for the days when you want to go deeper, or when you want to know whether you have really understood something.
+
+- **When?** Best a few days after the milestone. Then you have to remember the idea instead of copying it from the page you have just read.
+- **Which?** Pick what interests you. The number shows the section with the theory, the tag shows the milestone.
+- **How long?** ✏️ on paper: 5 to 20 minutes. 💻 a small simulation with invented data: 20 to 40 minutes. 🔥 extra hard: it needs several ideas at once, so plan up to an hour.
+- **Stuck?** Every 🔥 exercise has a hidden hint. All answers are in the last part of [CONCEPTS_answers.md](CONCEPTS_answers.md).
+
+## Optional exercises
+
+**✏️ Exercise 1.2** · *Milestone 1 · optional* — **A join that creates rows.** You join the 41 rows of scores (state, year) with a table of capitals. The result has 44 rows, and nothing crashed. (a) How can a join create rows? (b) What is probably wrong in the table of capitals? (c) What happens to the mean score over all rows? (d) Which check *before* the join would have found it?
+
+**✏️ Exercise 2.3** · *Milestone 2 · optional* — **When one side is more expensive.** A travel agency orders the same number of beds for each of the seven states in Section 2.1 (they need 1, 2, 2, 3, 4, 6 and 31). Every bed too many costs 1 €, every missing bed costs 3 €. (a) Which number is the cheapest? Use the argument with the moving $c$. (b) Which well-known quantity is this? (c) For which prices would you get the median?
+
+**✏️ Exercise 3.2** · *Milestone 3 · optional* — **Stretch, shift, flip.** A column has a skewness of 1.2. What happens to it if you (a) multiply all values by 10, (b) add 5 to all values, (c) replace every value $x$ by $10 - x$, (d) take the logarithm? Give the reason with z-scores. (e) A survey asks for *dis*satisfaction from 0 to 10, and the column is right-skewed. What do you know about satisfaction?
+
+**💻 Exercise 3.3** · *Milestone 3 · optional* — **How much can you trust a skewness?** (a) Draw 14 values from a normal distribution, calculate the skewness and repeat this 5,000 times. How much does the result scatter? (b) Do the same with an exponential distribution (`rng.exponential`), whose true skewness is 2. What do you get on average, and how often is the result below 1? (c) Repeat (b) with 150 values. (d) What do you conclude for a region with 14 states?
+
+**✏️ Exercise 4.2** · *Milestones 4, 5 · optional* — **Both regions got better.** The state with the score 5.6 is moved from the coast to the mountains in the official list. (The scores are in Section 7.) (a) Calculate both regional means before and after. (b) Both have risen. Has anybody become more satisfied? (c) Which property must a state have so that this happens? (d) What do you have to check before you compare regional means of two different years?
+
+**✏️ Exercise 4.3** · *Milestone 4 · optional* — **Only the summary is left.** Somebody deleted the raw data. You only know: 8 states on the coast with mean 6.0 and standard deviation 0.58, 6 states in the mountains with mean 5.3 and standard deviation 0.59 (both with $n-1$). Calculate the mean and the standard deviation of all 14 states. Which share of the variance lies between the regions?
+
+**💻 Exercise 5.3** · *Milestone 5 · optional* — **A race without runners.** Simulate 150 states whose true score never changes. Every year, 1,000 people per state are asked, and single answers have a standard deviation of 2. (a) Take the difference between two years for every state and note the biggest gain. Repeat it 2,000 times. How large is the biggest gain on average? (b) Predict first: what makes it grow more, 1,000 states instead of 150, or 100 people per state instead of 1,000? (c) How could you use such a simulation to judge a real list of winners?
+
+**✏️ Exercise 6.3** · *Milestone 6 · optional* — **Big words about averages.** On Miravel, the states differ in the mean free time of their people (standard deviation 1 hour). Inside every state, people differ even more (standard deviation 2 hours). One hour more goes along with 0.3 points more satisfaction, everywhere. Everything else in a person's life adds noise with a standard deviation of 2 points. (a) Calculate $r$ over all people. (b) Calculate $r$ over the state means, with 1,000 people per state. (c) A newspaper writes: "Free time determines 95 % of our satisfaction." What went wrong?
+
+**✏️ Exercise 7.4** · *Milestone 7 · optional* — **How many states do you need?** Use the formula that connects $t$ and $d$ in Section 7.4. (a) The real effect is $d = 1.2$. How many states per region do you need, so that you can expect $t = 3$? (b) And with $d = 0.3$? (c) Miravel has 14 states in total. What can you say about the question "is there a small difference between the regions"?
+
+**💻 Exercise 7.5** · *Milestone 7 · optional* · 🔁 — **False alarms on order.** Simulate two regions with 7 states each and 6 years per state, *without* any difference between the regions. Two years of the same state have a correlation of 0.9. (a) Put all 84 rows into a t-test and repeat it 2,000 times. How often is $p$ below 0.05? Predict it first. (b) Do the same with one mean per state. (c) A journal prints every result with $p$ below 0.05, and all authors calculate as in (a). What do its readers learn?
+
+## Extra hard
+
+**🔥 Exercise 2.4** · *Milestone 2 · extra hard* — **How far apart can they be?** Section 2.3 says that you should judge the gap between mean and median relative to the spread. But how large can this ratio become at all?
+
+1. Show for every column: the distance between mean and median is never larger than one standard deviation (with $n$).
+2. Calculate the ratio for the tourists from Section 2.1.
+3. Find a column whose ratio is almost 1.
+4. How can you use this rule if you only have a table in a report and not the data?
+
+<details>
+<summary>Hint</summary>
+
+The distance between mean and median is the size of the *average* of all x − median. Put the absolute value inside this average. Then remember which number makes the sum of the plain distances the smallest.
+
+</details>
+
+**🔥 Exercise 3.4** · *Milestone 3 · extra hard* — **The mean on the wrong side.** In most columns, a tail on the right goes along with a mean on the right of the median. Not in all of them.
+
+1. Find seven numbers whose skewness is clearly positive (above 0.5), although the mean is *smaller* than the median.
+2. Explain in words how this is possible. Which values decide about the mean, which ones about the skewness?
+3. Draw the histogram of your numbers. In which kind of real column should you expect such a contradiction, and what do you write about it?
+
+<details>
+<summary>Hint</summary>
+
+Start with three equal small numbers and three equal larger ones. The median sits on one of the larger ones. Now add a single value on the far right, but not too far.
+
+</details>
+
+**🔥 Exercise 5.4** · *Milestone 5 · extra hard* — **What will happen next year?** The observed scores of 150 states have a standard deviation of 1.0. From the number of interviews you know that luck contributes a standard deviation of 0.3, independent of the truth. The true scores stay as they are, only the luck is new every year.
+
+1. What is the variance of the true scores? What is the correlation between the observed scores of two years?
+2. A state lies 2.0 points above the mean this year. Predict its position next year. (Section 6.1 is enough for that.)
+3. Next year it lies only 1.7 points above the mean. A newspaper writes: "The fall of a model state". Is 1.7 surprising?
+4. Now a BCI. The accuracies of 64 electrodes scatter around 60 % with a standard deviation of 5 points. The correlation between two sessions is 0.4. Your best electrode reaches 75 %. What do you expect from it in the next session, and what do you write in the paper?
+
+<details>
+<summary>Hint</summary>
+
+The luck of two years is independent, so only the truth contributes to the covariance. In question 3, Section 6.1 also tells you how much variance is left around the line.
+
+</details>
+
+**🔥 Exercise 6.4** · *Milestone 6 · extra hard* — **The factor with the bad ruler.** Every measured column is truth plus noise, and the noise has nothing to do with anything else. The *reliability* of a column is the share of the true variance in its measured variance.
+
+1. The true correlation between commuting time and satisfaction is 0.8. The commuting time was only estimated by the people, its reliability is 0.5. Satisfaction was measured perfectly. Which correlation do you see? Derive it.
+2. Factor A has a measured correlation of 0.60 and a reliability of 1. Factor B has 0.50 and a reliability of 0.5. Which one is really connected more strongly with the score?
+3. What does this mean for a ranking of factors by $r$? Which sentence belongs under such a ranking?
+4. Does more data help against this effect? What is the difference to Trap 3 in Section 6.2?
+
+<details>
+<summary>Hint</summary>
+
+Write r as covariance divided by both standard deviations. What does the noise change in the numerator, and what in the denominator?
+
+</details>
+
+**🔥 Exercise 7.6** · *Milestone 7 · extra hard* · 🔁 — **Shuffle correctly.** A colleague has 3 states on the coast and 3 in the mountains, with 6 years each. They say: "The t-test needs independent values, so I don't use it. I shuffle the 36 labels over the 36 rows. That's always right."
+
+1. Which assumption is hidden in shuffling? Is it fulfilled here?
+2. How would you have to shuffle instead?
+3. How many different results are there then? What is the smallest two-sided $p$-value you can get, even if the difference is gigantic?
+4. How many states per region do you need at least, so that $p$ can fall below 0.05? What does this mean for a BCI study with very few people and very many trials?
+
+<details>
+<summary>Hint</summary>
+
+Shuffling plays "what if the labels had been dealt out differently?" Which cards were really dealt out here: 36 or 6?
+
+</details>
+
+**🔥 Exercise 8.2** · *Milestones 2–8 · extra hard* — **The press release.** This text is about another invented continent, *Nordmar*, with 40 states. Every sentence contains a mistake. Find it, prove it with a calculation where you can, and say what one may really write.
+
+> 1. The states have 9.4 million tourists on average (median 3.1, standard deviation 5.2).
+> 2. The ten states with the lowest scores took part in a programme. A year later, their mean had risen by 0.3 points, while the mean of all 40 states hadn't changed. The programme works.
+> 3. North and South differ significantly (t = 2.2, p = 0.03). We compared 60 values per region: 5 states with 12 surveys each. (Two surveys of the same state have a correlation of 0.8.)
+> 4. Our wellbeing index is the mean of a health score and a safety score. It has a correlation of 0.71 with health. So health is the key to wellbeing.
+> 5. Of 60 indicators, 3 have improved significantly (p < 0.05).
+> 6. The region goes along with 4 % of the variance of the scores. So people in the North are happier than people in the South.
+
+<details>
+<summary>Hint</summary>
+
+The sections you need, in this order: Exercise 2.4, then 5.2, 7.3, Trap 2 in 6.2, Exercise 7.3 and 4.1.
+
+</details>

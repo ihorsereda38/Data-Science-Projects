@@ -8,9 +8,13 @@ Read a section right before the milestone it belongs to, then go to your noteboo
 
 Every formula comes with the question it answers, the meaning of its symbols, an example with numbers and its place in the project. All examples come from an invented ferry, never from your dataset.
 
+Part D has more exercises, some of them extra hard. All of them are optional: no milestone needs them.
+
 | Marker | Meaning |
 |---|---|
-| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes |
+| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes, *optional* = only in Part D |
+| 💻 | Small simulation with invented data. Always optional (Part D) |
+| 🔥 | Extra hard. Always optional (Part D), with one hidden hint |
 | 🔒 | Part of a milestone. Only guiding steps, no answer anywhere: your notebook is the answer |
 | 💡 | Side note |
 | ➡️ | You have everything for this milestone. Go to your notebook |
@@ -110,7 +114,7 @@ For $p = 0.45$ that is $0.2475$, so the standard deviation is about $0.50$. If e
 
 **✏️ Exercise 1.1** · *Milestone 1 · quick* — For which of these columns does the mean say something: ticket number, number of children travelling along, deck, survived, postcode? One sentence each.
 
-> ➡️ **Checkpoint: you now have everything for Milestone 1.**
+> ➡️ **Checkpoint: you now have everything for Milestone 1.** Optional practice for later: 1.2 (Part D).
 
 ---
 
@@ -173,7 +177,7 @@ A free ticket (0 €) has no logarithm. Count such rows and mention them, instea
 
 **✏️ Exercise 2.1** · *Milestone 3 · core* — Ten passengers brought this much luggage: 8, 10, 12, 12, 14, 15, 15, 18, 20 and 96 kg. Calculate the mean, the median, $Q_1$, $Q_3$ and the IQR. Which numbers would you report, and why?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 3.**
+> ➡️ **Checkpoint: you now have everything for Milestone 3.** Optional practice for later: 2.2 and 🔥 2.3 (Part D).
 
 ---
 
@@ -241,7 +245,7 @@ In words: after filling in, the passengers look more alike than they are, and th
 
 **✏️ Exercise 3.2** · *Milestone 2 · core* — The luggage weight is missing for 25 % of the passengers. The known weights have a mean of 20 kg. A sailor tells you that mostly heavy pieces weren't weighed, about 32 kg on average. (a) What is the true mean? (b) You fill the gaps with 20 kg. By which factor does the standard deviation change? (c) Could you have found the problem in the table alone?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 2.**
+> ➡️ **Checkpoint: you now have everything for Milestone 2.** Optional practice for later: 3.3 and 🔥 3.4 (Part D).
 
 ---
 
@@ -304,7 +308,7 @@ For age groups or fare quartiles, *you* decide where the borders are. Quartiles 
 
 **✏️ Exercise 4.2** · *Milestone 4 · quick* — "80 % of the survivors wore a life jacket, so life jackets help." Which number is missing? Invent a case in which the sentence is true and life jackets don't help at all.
 
-> ➡️ **Checkpoint: you now have everything for Milestone 4.**
+> ➡️ **Checkpoint: you now have everything for Milestone 4.** Optional practice for later: 4.3, 4.4 and 🔥 4.5 (Part D).
 
 ---
 
@@ -344,7 +348,7 @@ There are two limits. Splitting makes the groups smaller, so the wobble from Sec
 
 **✏️ Exercise 5.1** · *Milestone 5 · core* — Of 80 passengers with heavy luggage 30 survived, of 120 with light luggage 60. Upper deck: 15 of 20 (heavy) and 42 of 60 (light). Lower deck: 15 of 60 (heavy) and 18 of 60 (light). (a) Calculate the two total rates and the four rates per deck. (b) Calculate both rates with the deck weights of the whole ship. (c) Was the luggage a disadvantage?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 5.**
+> ➡️ **Checkpoint: you now have everything for Milestone 5.** Optional practice for later: 5.2 and 🔥 5.3 (Part D).
 
 ---
 
@@ -422,7 +426,7 @@ $V$ goes from 0 (no connection) to 1 (one column determines the other). It has n
 
 **✏️ Exercise 6.2** · *Milestone 6 · quick* — The correlation between age and fare is 0 on another ferry. Sketch a scatter plot in which the age still tells you a lot about the fare.
 
-> ➡️ **Checkpoint: you now have everything for Milestone 6.**
+> ➡️ **Checkpoint: you now have everything for Milestone 6.** Optional practice for later: 6.3 and 🔥 6.4 (Part D).
 
 ---
 
@@ -466,7 +470,7 @@ The picture shows the same twelve fares twice. Measured in euros, the rule flags
 
 **✏️ Exercise 7.1** · *Milestone 7 · quick* — Use the luggage weights from Exercise 2.1. Which pieces does the IQR rule flag? What changes if you replace 96 kg by the weight per person, 24 kg?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 7.**
+> ➡️ **Checkpoint: you now have everything for Milestone 7.** Optional practice for later: 7.2 (Part D).
 
 ---
 
@@ -497,7 +501,7 @@ A good sentence contains four things: **the number, the comparison, how many peo
 
 **✏️ Exercise 8.1** · *Milestone 8 · core* — Rewrite these sentences about the ferry: (a) "The vast majority of the passengers died." (110 of 200) (b) "Rich passengers bought their survival." (30 of 40 passengers with a fare above 50 € survived; 36 of these 40 slept on the upper deck) (c) "Age had no influence." ($r = -0.05$ between age and survival)
 
-> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C.
+> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C. Optional practice for later: 🔥 8.2 (Part D).
 
 ---
 
@@ -515,3 +519,135 @@ Answer in your own words, without this document. There are no answers here: if y
 8. What does a correlation of 0 tell you, and what doesn't it tell you? (§6)
 9. Why does the IQR rule flag so many correct values in a column of prices? (§7)
 10. What is the difference between describing, generalising and explaining? (§8)
+
+---
+
+# Part D — More practice (optional)
+
+No milestone needs this part, and it doesn't count in the evaluation. It's for the days when you want to go deeper, or when you want to know whether you have really understood something.
+
+- **When?** Best a few days after the milestone. Then you have to remember the idea instead of copying it from the page you have just read.
+- **Which?** Pick what interests you. The number shows the section with the theory, the tag shows the milestone.
+- **How long?** ✏️ on paper: 5 to 20 minutes. 💻 a small simulation with invented data: 20 to 40 minutes. 🔥 extra hard: it needs several ideas at once, so plan up to an hour.
+- **Stuck?** Every 🔥 exercise has a hidden hint. All answers are in the last part of [CONCEPTS_answers.md](CONCEPTS_answers.md).
+
+## Optional exercises
+
+**✏️ Exercise 1.2** · *Milestone 1 · optional* — **A table without names.** Somebody deleted the column names of the passenger list. You only have this summary:
+
+| Column | Count | Mean | Smallest | Largest | Different values |
+|---|---|---|---|---|---|
+| A | 200 | 100.5 | 1 | 200 | 200 |
+| B | 200 | 0.45 | 0 | 1 | 2 |
+| C | 160 | 50.6 | 0 | 999 | 58 |
+| D | 200 | 1.6 | 1 | 2 | 2 |
+
+(a) Which columns are these, and what kind is each one? (b) What does the mean of D tell you, although D isn't really a number? (c) In column C, two passengers have the value 999. What is the mean without them, and what do you do with these two values?
+
+**✏️ Exercise 2.2** · *Milestone 3 · optional* — **Same numbers, different passengers.** (a) Find two groups of eight fares that have the same mean, the same median and the same quartiles, but very different histograms: one with two separate hills, one without. (b) What does this tell you about a report that only contains these four numbers?
+
+**💻 Exercise 3.3** · *Milestone 2 · optional* — **Fill the gaps and see what breaks.** Simulate 10,000 passengers whose age (mean 40, standard deviation 15) has a correlation of 0.5 with the fare. (a) Delete 20 % of the ages at random and fill in the mean of the known ones. Predict the new standard deviation and the new correlation, then check. (b) Start again, but now delete the ages of the 20 % *oldest* passengers. In which direction do the mean, the standard deviation and the correlation move? (c) Which of the two damages can you see in the table alone?
+
+**✏️ Exercise 4.3** · *Milestone 4 · optional* — **The best and the worst boats.** A company ranks its 40 boats by the share of satisfied passengers. The three best and the three worst are all small boats with about 15 answers each. The large ferries with 1,000 answers are all in the middle. The boss says: "Small crews are either brilliant or terrible." (a) Assume that the true share is 80 % on every boat. Calculate the standard error for 15 and for 1,000 answers. (b) What is your explanation? (c) How would you make a fair ranking?
+
+**✏️ Exercise 4.4** · *Milestone 4 · optional* — **How many people do you need?** You plan a survey with two groups of the same size. (a) The true rates are 40 % and 50 %. How many people do you need per group, so that the difference is twice its standard error? (b) The same question for 44 % and 47 %. (c) The difference is about three times smaller. By which factor did the number of people grow, and why?
+
+**✏️ Exercise 5.2** · *Milestone 5 · optional* — **Build the paradox yourself.** Invent numbers for two ferries with 100 passengers each. Ferry A has the higher survival rate among the children *and* among the adults, but ferry B has the higher rate in total. Then say in one sentence which property of your numbers makes this possible.
+
+**💻 Exercise 6.3** · *Milestone 6 · optional* — **Only the expensive tickets.** (a) Simulate 10,000 passengers whose age and fare have a correlation of 0.6. Keep only the 30 % with the highest fares. Before you calculate it: is $r$ larger, smaller or the same in this group? (b) Explain the result with a scatter plot. (c) A BCI lab invites only its best 30 % for a second session, and finds that the results of both sessions hardly go together. Does this prove that BCI performance isn't stable?
+
+**✏️ Exercise 7.2** · *Milestone 7 · optional* — **When the rule goes wild.** (a) What is the largest share of values that the IQR rule can flag? Build an extreme example. (b) 160 of the 200 passengers travel without children, the others with one to four. What does the rule do with this column? (c) Would you use it there? What would you ask instead?
+
+## Extra hard
+
+**🔥 Exercise 2.3** · *Milestone 3 · extra hard* — **Both are right.** The company says: "On average, our trips are only 40 % full." The passengers say: "Our boats are crowded, on average 60 % full." Five trips with 100 seats each had 10, 20, 30, 50 and 90 passengers.
+
+1. Show that both are right. Over which rows does each side average?
+2. Show for any list of trips: the passengers' mean is $\bar x + \sigma^2 / \bar x$, with the mean $\bar x$ and the variance $\sigma^2$ of the trips (divide by $n$). When do both sides agree?
+3. In a BCI study, some people deliver 200 clean trials and others only 20, because they blink a lot. The paper reports the mean accuracy over all trials. Whose accuracy is that mainly, and in which direction would you expect the error?
+
+<details>
+<summary>Hint</summary>
+
+Let every passenger write down how many people are on their own boat. How often does the number 90 appear in this list, and how often the number 10?
+
+</details>
+
+**🔥 Exercise 3.4** · *Milestone 2 · extra hard* — **How wrong would you have to be?** On the upper deck, 76 ages are known (mean 48) and 4 are missing. On the lower deck, 84 are known (mean 30) and 36 are missing. You want to write: "The passengers on the upper deck were older." But nobody can tell you why the ages are missing.
+
+1. Describe two different ships, one with MAR and one with MNAR, that would give you exactly this table.
+2. All ages lie between 0 and 90. Between which two numbers must the true mean of each deck lie, whatever the missing ages are? Does the table alone prove your sentence?
+3. Take the worst case for the upper deck. How old would the 36 missing people of the lower deck have to be on average to make your sentence wrong?
+4. What do you write in the report?
+
+<details>
+<summary>Hint</summary>
+
+For question 2, fill all gaps with 0 once and with 90 once. For question 3, set both means equal and solve for the missing age.
+
+</details>
+
+**🔥 Exercise 4.5** · *Milestone 4 · extra hard* — **Two rules about error bars, both wrong.** 100 passengers were asked on each of three ferries. Satisfied were 60 on ferry A, 45 on ferry B and 52 on ferry C. Every rate is drawn with its range of ± 2 standard errors.
+
+1. "The ranges of A and B overlap, so there is no clear difference." Check it.
+2. "A is clearly above 50 %, C isn't. So A is clearly better than C." Check it.
+3. Two groups have the same standard error. How far apart must their rates be so that the difference is clear (twice its own standard error)? How far, so that the ranges don't overlap any more? What lies in between?
+4. The second mistake is one of the most common ones in brain research. Write down what a correct comparison of "effect in group 1" and "effect in group 2" needs.
+
+<details>
+<summary>Hint</summary>
+
+The standard errors of two groups add up like the sides of a right-angled triangle, not like two sticks in a row.
+
+</details>
+
+**🔥 Exercise 5.3** · *Milestone 5 · extra hard* — **One table, two stories.** This table belongs to two different stories:
+
+| | Group A | Group B |
+|---|---|---|
+| Part 1 | 56 of 80 survived | 14 of 20 survived |
+| Part 2 | 4 of 20 survived | 16 of 80 survived |
+
+*Story 1:* A booked online, B at the counter. Part 1 is the upper deck, part 2 the lower deck.
+*Story 2:* A heard the alarm at once, B five minutes later. Part 1 are the people who reached a lifeboat within ten minutes, part 2 those who took longer.
+
+1. Calculate the total rates and the rates inside both parts. What happens to the difference?
+2. In which story do you trust the total, and in which one the split rates? Give a reason for each.
+3. Turn this into a rule: when do you compare inside groups, and when is it a mistake?
+4. Which number in the table tells you which story you are in?
+
+<details>
+<summary>Hint</summary>
+
+Draw arrows for "influences". Does the third variable come *before* your column, or does it lie *on the way* from your column to survival?
+
+</details>
+
+**🔥 Exercise 6.4** · *Milestone 6 · extra hard* — **A friend of a friend.** The age correlates with the fare (0.7), and the fare correlates with the weight of the luggage (0.7).
+
+1. Guess: does the age then have to correlate with the luggage?
+2. Take the z-scores of a column and divide each one by $\sqrt n$. Think of the result as an arrow with $n$ coordinates. Show that every such arrow has the length 1, and that $r$ is the cosine of the angle between two arrows.
+3. Use this picture to find the smallest and the largest possible correlation between age and luggage.
+4. How large must both given correlations be at least, so that the third one is certainly positive?
+
+<details>
+<summary>Hint</summary>
+
+Translate 0.7 into an angle. Hold a pencil upright: it's the fare. In which directions can the other two arrows point?
+
+</details>
+
+**🔥 Exercise 8.2** · *Milestones 1–8 · extra hard* — **Check the report.** Somebody wrote this about another invented ferry, the *Möwe*, with 400 passengers, of whom 240 survived. Decide for each sentence whether it is right, wrong or not supported. Calculate whatever you can, and write a better sentence.
+
+> 1. 180 of the 240 survivors slept on the upper deck, so it was three times as safe as the lower deck. (300 passengers had a cabin on the upper deck, 100 on the lower deck.)
+> 2. Three of the four passengers with a dog survived. Dogs notice danger early, so they increase the chances.
+> 3. The age was missing for 30 % of the passengers, so we filled in the mean. The standard deviation of the age is 12 years.
+> 4. The correlation between fare and survival is only 0.2, so the survivors had paid hardly more than the others. (All fares together have a mean of 62 € and a standard deviation of 50 €.)
+> 5. 66 of the 100 passengers with a new life jacket survived, but only 174 of the 300 with an old one. The new jackets save lives.
+
+<details>
+<summary>Hint</summary>
+
+The sections you need, in this order: 4.1, 4.2, 3.3, 6.3 and 4.2 again. In sentence 4, solve the formula for the difference between the two means.
+
+</details>

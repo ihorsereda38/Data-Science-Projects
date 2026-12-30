@@ -8,9 +8,13 @@ Read a section right before the milestone it belongs to, then go to your noteboo
 
 Cleaning looks like a list of small tricks. But every trick is a decision about what the data *means*, and every decision can be wrong. So this document always asks two questions: which mistake can happen here, and how would you notice it? All examples come from an invented tea shop, never from your dataset.
 
+Part D has more exercises, some of them extra hard. All of them are optional: no milestone needs them.
+
 | Marker | Meaning |
 |---|---|
-| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes |
+| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes, *optional* = only in Part D |
+| 💻 | Small simulation with invented data. Always optional (Part D) |
+| 🔥 | Extra hard. Always optional (Part D), with one hidden hint |
 | 🔒 | Part of a milestone. Only guiding steps, no answer anywhere: your notebook is the answer |
 | 💡 | Side note |
 | ➡️ | You have everything for this milestone. Go to your notebook |
@@ -119,7 +123,7 @@ A complete report has one line per rule: the rule, the number of violations, the
 
 **✏️ Exercise 1.1** · *Milestone 1 · quick* — Which of these pairs should have the "one … has exactly one …" property in an order table: (a) order → customer, (b) customer → order, (c) code → price, (d) order → date? For each "no", say in one sentence why.
 
-> ➡️ **Checkpoint: you now have everything for Milestone 1.**
+> ➡️ **Checkpoint: you now have everything for Milestone 1.** Optional practice for later: 1.2 (Part D).
 
 ---
 
@@ -159,7 +163,7 @@ Some conversions change your data without a message. Three of them are common:
 
 **✏️ Exercise 2.1** · *Milestone 2 · quick* — Which readings are possible for (a) "12.05", (b) "1,250", (c) "07/08/26", (d) "0017"? For each one, name a piece of evidence in the rest of the table that could decide.
 
-> ➡️ **Checkpoint: you now have everything for Milestone 2.**
+> ➡️ **Checkpoint: you now have everything for Milestone 2.** Optional practice for later: 2.2 and 2.3 (Part D).
 
 ---
 
@@ -203,7 +207,7 @@ You also need a rule for **which copy stays**. "The first one" depends on how th
 
 **✏️ Exercise 3.1** · *Milestone 3 · core* — Five lines from one order: "Mint 50g" × 2, "mint 50g " × 2 (with a space at the end), "Mint  50g" × 2 (two spaces inside), "Mint 50g" × 1, "Mint 50g" × 2. How many duplicates do you find if (a) all columns must be exactly equal, (b) the names are lower-cased and trimmed at the edges, (c) the names are also collapsed to single spaces? (d) Which rows are left at the end, and which question remains open?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 3.**
+> ➡️ **Checkpoint: you now have everything for Milestone 3.** Optional practice for later: 3.2 and 🔥 3.3 (Part D).
 
 ---
 
@@ -248,7 +252,7 @@ Be careful with a constant in an ID column. If you fill every gap with the numbe
 
 **✏️ Exercise 4.2** · *Milestone 4 · quick* — Five columns, each with 10 % gaps in random places. Which share of the rows is complete? What changes if the gaps always occur in the *same* rows?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 4.**
+> ➡️ **Checkpoint: you now have everything for Milestone 4.** Optional practice for later: 4.3 and 🔥 4.4 (Part D).
 
 ---
 
@@ -328,7 +332,7 @@ Don't delete, **move**. Rows that break a rule go into a second table, with a co
 
 **✏️ Exercise 5.2** · *Milestone 5 · quick* — You want to remove shipping costs, and your pattern is `post`. Think of two tea shop products that would disappear as well. Which list do you look at before you delete?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 5.**
+> ➡️ **Checkpoint: you now have everything for Milestone 5.** Optional practice for later: 5.3, 5.4 and 🔥 5.5 (Part D).
 
 ---
 
@@ -388,7 +392,7 @@ There is a second problem. "Similar" isn't consistent like the normal form was. 
 
 **✏️ Exercise 6.1** · *Milestone 6 · core* — Calculate the edit distance between "mint" and "minze" (the German word) with the table. Then name the steps. How similar are the two words, and would you merge them automatically?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 6.**
+> ➡️ **Checkpoint: you now have everything for Milestone 6.** Optional practice for later: 6.2, 6.3 and 🔥 6.4 (Part D).
 
 ---
 
@@ -432,7 +436,7 @@ If a bad row passes, your check has a hole. This habit is the basic idea of soft
 
 **✏️ Exercise 7.1** · *Milestone 7 · core* — Which of these checks can fail, and in which situation? (a) The notebook shows the number of missing prices. (b) It stops if a price is negative. (c) It stops if the number of returns is below 0. (d) It deletes all rows without a price and then stops if a price is missing. (e) It stops if a row of the *raw* table has no customer, after you've cleaned a copy. For each useless check, write a better one in words.
 
-> ➡️ **Checkpoint: you now have everything for Milestone 7.**
+> ➡️ **Checkpoint: you now have everything for Milestone 7.** Optional practice for later: 7.2 and 7.3 (Part D).
 
 ---
 
@@ -484,7 +488,7 @@ A cleaning project always leaves questions open. An honest list isn't a weakness
 
 **✏️ Exercise 8.1** · *Milestone 8 · core* — A raw table has 1,000 rows, 40 of them are copies, 30 have no price, and 12 are both. (a) How many rows are left if you remove both groups? (b) Write the two log lines if you remove the copies first. (c) Write them if you remove the rows without a price first. (d) Which numbers are the same in both logs?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C.
+> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C. Optional practice for later: 8.2 and 🔥 8.3 (Part D).
 
 ---
 
@@ -502,3 +506,151 @@ Answer in your own words, without this document. There are no answers here: if y
 8. Why can't a similarity decide whether two names mean the same product? (§6)
 9. Give three examples of a check that can never fail. (§7)
 10. Why do the numbers in the log depend on the order of the steps? (§8)
+
+---
+
+# Part D — More practice (optional)
+
+No milestone needs this part, and it doesn't count in the evaluation. It's for the days when you want to go deeper, or when you want to know whether you have really understood something.
+
+- **When?** Best a few days after the milestone. Then you have to remember the idea instead of copying it from the page you have just read.
+- **Which?** Pick what interests you. The number shows the section with the theory, the tag shows the milestone.
+- **How long?** ✏️ on paper: 5 to 20 minutes. 💻 a small simulation with invented data: 20 to 40 minutes. 🔥 extra hard: it needs several ideas at once, so plan up to an hour.
+- **Stuck?** Every 🔥 exercise has a hidden hint. All answers are in the last part of [CONCEPTS_answers.md](CONCEPTS_answers.md).
+
+## Optional exercises
+
+**✏️ Exercise 1.2** · *Milestone 1 · optional* — **Three ways to count one mistake.** The rule says "one code, one name". The table contains:
+
+| Code | Names (rows) |
+|---|---|
+| T10 | Green Tea 100g (40), green tea 100g (5), Green Tea 10g (2) |
+| T22 | Assam black (60) |
+| K01 | Tea pot (10), Teapot (10) |
+| T31 | Mint 50g (23) |
+
+(a) How many *codes* break the rule? How many *rows* belong to these codes? How many rows would you have to change *at least*, so that the rule holds? (b) What does each of the three numbers tell a reader, and which one belongs in the quality report? (c) Look at the two rows "Green Tea 10g" again. Why could it be wrong to correct the name? Which column helps you to decide?
+
+**✏️ Exercise 2.2** · *Milestone 2 · optional* — **How many dates do you need?** A file contains dates such as 03/04/2026, and nobody knows whether the day or the month comes first. (a) For how many of the 365 days are both readings possible? (b) Assume that the dates are independent and spread evenly over the year. With which probability do 5 dates still leave the question open? (c) A file with 1,000 orders contains no number above 12 in either position. How can that happen? How can you decide anyway?
+
+**💻 Exercise 2.3** · *Milestone 2 · optional* — **Lost cents.** (a) Add 0.10 € a thousand times in a loop and compare the result with 100 €. (b) Of the 100 possible endings from .00 to .99, how many can a computer store exactly as a decimal number? Think before you test it: which fractions have finitely many binary digits? (c) A check stops the program if the lines of an order don't add up *exactly* to its total. What will happen, and how do you repair the check?
+
+**✏️ Exercise 3.2** · *Milestone 3 · optional* — **Two good steps, one bad pair.** (a) Which of these steps are idempotent: lower case; remove the spaces at the edges; remove the last character; write "ID-" in front of the number; fill the gaps with the mean of the column? (b) An old system can only store 10 characters. So the shop uses this normal form: first remove the spaces at the edges, then cut after 10 characters. Apply it twice to "Green Tea 100g". What do you notice, although both steps are idempotent? (c) Repair it. (d) Why is it still a bad normal form?
+
+**✏️ Exercise 4.3** · *Milestone 4 · optional* — **Which gap hurts most?** Three columns have gaps. Later, the shop finds the missing values on paper:
+
+| Column | Share of gaps | Mean of the known values | Mean of the missing values |
+|---|---|---|---|
+| Order value | 2 % | 40 € | 240 € |
+| Packs per order | 30 % | 5 | 4 |
+| Delivery time | 10 % | 50 h | 90 h |
+
+(a) How wrong is each mean if you simply delete the gaps? Compare the errors with the true means. (b) What do you think of the rule "below 5 % gaps, you can delete without looking"? (c) What could be the reason for the gaps in the order value? How could you have become suspicious *without* the paper?
+
+**✏️ Exercise 5.3** · *Milestone 5 · optional* — **What does the pattern catch?** The shop has these products: Test order, Probe pack Earl Grey, Microprobe thermometer, Gift card, Giftbox Darjeeling, Ginger tea gift edition, Iced tea, Tea pot, Mint 50g, Latest Harvest 100 g. (a) Write down by hand what each pattern finds (upper and lower case don't matter):
+
+- `^(test|probe)`
+- `^test|probe`
+- `tea$`
+- `\bgift\b`
+- `[0-9]+ ?g$`
+
+(b) "Probe" is the German word for a sample. The shop wants to remove test orders and samples, and nothing else. Which pattern would you use, and what do you still have to do each time new data arrives? (c) "Mint 0.05 kg" should also count as a name with a weight. Describe in words what the last pattern has to allow.
+
+**✏️ Exercise 5.4** · *Milestone 5 · optional* — **Returns without a partner.** Customer 23 bought and returned the same tea, in this order: +2, +3, −5, +4, −1, −6. (a) Which returns find a partner with the rule from Section 5.1? (b) Nobody can return more than they have bought so far. Turn this sentence into a rule that you can calculate, and use it here. (c) One return breaks your rule. Name three harmless reasons for it. (d) All six quantities add up to −3. What does that do to a list of the best-selling products?
+
+**✏️ Exercise 6.2** · *Milestone 6 · optional* — **Words in another order.** (a) "assam black" and "black assam" have an edit distance of 10. Which additional step in the normal form makes them equal? (b) Is this step idempotent? (c) Find two *different* drinks or sweets that your step would merge by mistake. (d) How would you notice such a mistake in the table?
+
+**✏️ Exercise 6.3** · *Milestone 6 · optional* — **Too many pairs.** A shop has 1,000 different names with 30 letters each. (a) How many pairs of names are there, and how many fields do you have to fill in the tables of Section 6.2 to compare them all? (b) Somebody suggests comparing only names with the same first letter. Assume 20 first letters with 50 names each. How many pairs are left? (c) Which typos do you miss now? Find a way to catch most of them without comparing everything.
+
+**✏️ Exercise 7.2** · *Milestone 7 · optional* — **Everything passes, everything is wrong.** A validation function has four checks: no price is missing, all prices are above 0, all quantities are at least 1, and the table has between 900 and 1,000 rows. (a) Invent three tables that pass all four checks and are worthless anyway. (b) Write one additional check for each of them. (c) Which kind of error can *no* check inside the table find? What do you need for it?
+
+**💻 Exercise 7.3** · *Milestone 7 · optional* — **Break it on purpose.** Invent a clean table with 500 order lines: 10 products, each with its own code, name and price, and quantities from 1 to 5. Write checks for it. Then write a function that damages one random cell in one of four ways: it empties the cell, makes the number negative, multiplies it by 100, or swaps it with the cell of another row in the same column. (a) Predict which kinds of damage your checks find. (b) Damage a fresh copy a few hundred times per kind and count. (c) Which damage do your checks never find, and why?
+
+**✏️ Exercise 8.2** · *Milestone 8 · optional* — **Three problems at once.** Of 1,000 rows, 60 are copies, 50 have no price and 40 have no date. 15 are copies without a price, 10 are copies without a date, 8 have neither price nor date, and 3 have all three problems. (a) How many rows have at least one problem? Extend the formula from Section 8.2 to three groups. (b) How many have exactly one problem? (c) You remove first the copies, then the rows without a price, then those without a date. Write the three lines of the log.
+
+## Extra hard
+
+**🔥 Exercise 3.3** · *Milestone 3 · extra hard* — **Count the copies without seeing them.** In 60 orders of the tea shop, the same product appears in two lines. In 48 of these pairs, both lines have the same quantity, in 12 pairs they don't. Over all lines of the shop, 50 % have the quantity 1, 30 % the quantity 2 and 20 % the quantity 3. You can't see which pairs are technical copies. But you can estimate how *many* there are.
+
+1. Suppose that a customer really puts the same product into the basket twice, and that both quantities are random with the shares above. How often are they equal?
+2. A technical copy always has the same quantity. Use the 12 unequal pairs to estimate how many of the 48 equal pairs are real purchases.
+3. Compare two simple decisions: "delete one line of all 48 pairs" and "keep all lines". How many lines are wrong each time?
+4. Which assumption in question 1 is the weakest one? What happens to your estimate if real double purchases have equal quantities in 70 % of the cases?
+
+<details>
+<summary>Hint</summary>
+
+The 12 unequal pairs are all real. They are the visible part of the real double purchases. Which share of them is visible?
+
+</details>
+
+**🔥 Exercise 4.4** · *Milestone 4 · extra hard* — **Two repairs, one number.** 100 customers bought a new tea: 30 have an account, 70 are guests. 12 of the account customers rated it (mean 4.5 stars), but only 7 of the guests (mean 3.5 stars).
+
+1. What does the shop report if it averages all ratings? Why does this number not describe the customers?
+2. *Repair 1:* fill every missing rating with the mean of its group. *Repair 2:* fill nothing, but let every rating count for several people: 30/12 = 2.5 for an account customer, 70/7 = 10 for a guest. Calculate the mean both ways.
+3. Show that both repairs always give the same mean. What is different anyway?
+4. Which assumption do both repairs share? Describe customers for whom both are wrong.
+5. Now without any assumption: ratings go from 1 to 5 stars. Between which two numbers must the true mean lie?
+
+<details>
+<summary>Hint</summary>
+
+For question 3, write down the sum of the ratings of one group after each repair. For question 5, all silent customers give 1 star once, and 5 stars once.
+
+</details>
+
+**🔥 Exercise 5.5** · *Milestone 5 · extra hard* — **Typos that protect each other.** In Exercise 5.1, one huge value hid itself. Now there are several.
+
+1. A column has $n$ values: $n - k$ zeros and $k$ times the same value $a \gt 0$. Show that the z-score of $a$ (standard deviation with $n-1$) is
+
+$$z = \sqrt{\frac{(n-k)(n-1)}{n k}}$$
+
+2. The column has 20 values. Does the 3-sigma rule find one such typo? Does it find two?
+3. Show: if at least 10 % of the values are such typos, the rule never finds a single one, not even with a million rows.
+4. An old system writes 9999 for "quantity unknown". You see it in 12 % of the rows, all others have quantities from 1 to 5. What do the 3-sigma rule, the rule with median and MAD, and a list of the most frequent values tell you? From which share on does the median fail, too?
+
+<details>
+<summary>Hint</summary>
+
+For question 3, write f = k/n for the share of the typos. What is left of the formula if n is very large?
+
+</details>
+
+**🔥 Exercise 6.4** · *Milestone 6 · extra hard* — **A proper distance, and still no groups.** $d(a,b)$ is the edit distance between two words.
+
+1. Show that a detour is never shorter: $d(a,c) \le d(a,b) + d(b,c)$.
+2. Show that $d(a,b)$ is at least the difference of the two lengths, and at most the length of the longer word.
+3. Somebody merges all names with a distance of 1, and everything that is connected by a chain. What happens to tea, teas, team, seam, beam and bear?
+4. A better rule: every group has a canonical name, and every member has a distance of at most 1 *from this name*. How far apart can two members be at most? What is the price of this rule?
+
+<details>
+<summary>Hint</summary>
+
+A distance is the length of a list of steps. What do you get if you carry out two lists one after the other?
+
+</details>
+
+**🔥 Exercise 8.3** · *Milestones 1–8 · extra hard* — **A log with holes.** The tea shop *Südwind* cleaned its 5,000 rows like this:
+
+| Step | Before | Out | After | Remark |
+|---|---|---|---|---|
+| 1 Delete exact copies | 5,000 | 120 | 4,880 | |
+| 2 Normal form for names | 4,880 | 0 | 4,880 | 310 names changed |
+| 3 Delete rows without a customer | 4,880 | 1,150 | 3,730 | can't be assigned |
+| 4 Delete typos in the quantity (3 sigma) | 3,730 | 0 | 3,730 | there are none |
+| 5 Delete names with "test" | 3,700 | 95 | 3,605 | test entries |
+| 6 Check: number of negative prices ≥ 0 | 3,605 | 0 | 3,605 | passed |
+
+*Conclusion: the average value of a line rose from 31 € to 38 €. So cleaning has improved the data.*
+
+1. Find at least seven weaknesses. For each one, say how you would check it. (One of the six steps is fine.)
+2. Suppose that the whole rise of 7 € comes from step 3. What was the average value of the deleted lines? What does this tell you about these customers?
+3. Rewrite the conclusion so that it is true.
+
+<details>
+<summary>Hint</summary>
+
+Sections 3.2, 4.1, 5.2, 5.3, 5.4, 7.2 and 8.1 each explain one weakness. For question 2, use the formula for the error in Section 4.1: "after step 3" plays the role of the known rows.
+
+</details>
