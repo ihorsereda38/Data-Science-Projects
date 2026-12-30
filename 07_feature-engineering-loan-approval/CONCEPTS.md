@@ -10,9 +10,13 @@ This project has two halves that people often mix up. One is *building* features
 
 You need project 06 for this: the log-odds, the log-loss and the AUC ([Sections 3 and 4 there](../06_logistic-regression-customer-churn/CONCEPTS.md)).
 
+Part D has more exercises, some of them extra hard. All of them are optional: no milestone needs them.
+
 | Marker | Meaning |
 |---|---|
-| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes |
+| ✏️ | Exercise on paper. *core* = the milestone builds on it (stop after 20 minutes and check the answer), *quick* = 5 minutes, *optional* = only in Part D |
+| 💻 | Small simulation with invented data. Always optional (Part D) |
+| 🔥 | Extra hard. Always optional (Part D), with one hidden hint |
 | 🔒 | Part of a milestone. Only guiding steps, no answer anywhere: your notebook is the answer |
 | 💡 | Side note |
 | ➡️ | You have everything for this milestone. Go to your notebook |
@@ -133,7 +137,7 @@ $V_A$ and $V_B$ are the variances of the two columns, and $C$ is their covarianc
 
 **✏️ Exercise 1.1** · *Milestone 1 · core* — Two feature sets on the same four splits. A: 0.70, 0.80, 0.60, 0.74. B: 0.73, 0.82, 0.64, 0.77. (a) Mean and range (largest minus smallest value) of A, of B, and of the differences. (b) Which sentence is justified: "B is better on these splits" or "A and B overlap, so there's no difference"? (c) A colleague used other splits for B than for A, and shows you only the two means. What can you say?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 1.**
+> ➡️ **Checkpoint: you now have everything for Milestone 1.** Optional practice for later: 1.2 (Part D).
 
 ---
 
@@ -176,7 +180,7 @@ A nice consequence: it doesn't matter which $c$ you fill in. If you take a value
 
 **✏️ Exercise 2.1** · *Milestone 2 · core* — A model has $z = -1 + 0.5 \cdot \text{income} + b_2 \cdot \text{missing}$, with the income in thousand €. Gaps are filled with the median 3. (a) People with a gap are approved in 50 % of cases, so their score should be 0. Which $b_2$ does the model choose? (b) A colleague fills in 0 instead of 3. Which $b_2$ now? (c) What does the prediction for Eli look like in both cases? (d) What would a model *without* the indicator claim about Eli?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 2.**
+> ➡️ **Checkpoint: you now have everything for Milestone 2.** Optional practice for later: 2.2 (Part D).
 
 ---
 
@@ -242,7 +246,7 @@ Boxes cost rows: each coefficient must be learned from its own box. They're wort
 
 **✏️ Exercise 3.2** · *Milestone 3 · quick* — Your model already contains `income`, `income_partner` and `loan`. Which of these new columns can it *not* build by itself? (a) income + income_partner, (b) loan / (income + income_partner), (c) loan − 3 · income, (d) income², (e) ln(loan)
 
-> ➡️ **Checkpoint: you now have everything for Milestone 3.**
+> ➡️ **Checkpoint: you now have everything for Milestone 3.** Optional practice for later: 3.3, 3.4 and 🔥 3.5 (Part D).
 
 ---
 
@@ -303,7 +307,7 @@ Here $n_c$ is the number of rows with this value, $r_c$ their approval rate, $r$
 
 Two rows say almost nothing, so the result stays close to the average. Two hundred rows speak for themselves. This principle, *few data: trust the average, many data: trust the data*, is called **shrinkage**. In project 09 it will save your BCI decoder.
 
-💡 `TargetEncoder` in scikit-learn does both. But read its documentation: `fit_transform` on the training data does the cross-fitting, `fit` followed by `transform` doesn't.
+💡 `TargetEncoder` in scikit-learn does both. But read its documentation: `fit_transform` on the training data does the cross-fitting, `fit` followed by `transform` doesn't. And its automatic smoothing is weak: for yes/no labels, it's about $m = 1$. You can choose a larger $m$ with `smooth`.
 
 **🔒 Milestone 4 — draw your scheme before you write code.** For the target encoding: which rows calculate the rates, and which rows receive them? Do it for the cross-validation split and for the level inside it. Is there any way for a row to meet its own answer? As a test, encode a column of random numbers. Which AUC change must come out?
 
@@ -313,7 +317,7 @@ Two rows say almost nothing, so the result stays close to the average. Two hundr
 
 **✏️ Exercise 4.2** · *Milestone 4 · quick* — Which encoding do you choose, and why? (a) T-shirt sizes S, M, L, XL, (b) three colours, (c) 900 cities, 40 of them with only one row.
 
-> ➡️ **Checkpoint: you now have everything for Milestone 4.**
+> ➡️ **Checkpoint: you now have everything for Milestone 4.** Optional practice for later: 4.3, 4.4 and 🔥 4.5 (Part D).
 
 ---
 
@@ -356,7 +360,7 @@ With 10 columns there are 45 pairs, with 100 columns 4,950. If you test 45 usele
 
 **✏️ Exercise 5.1** · *Milestone 5 · core* — A model for flats: $z = 1 + 0.5 \cdot B - 0.4 \cdot F + 0.4 \cdot B \cdot F$. $B$ is 1 if the house has a lift, and $F$ is the floor (0 to 5). $z$ is the score for "somebody wants to see the flat". (a) Write the formula for houses with and without a lift. (b) What does the coefficient +0.4 of the product say? (c) What would an additive model have to claim about the floors? (d) What does the 0.5 mean exactly?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 5.**
+> ➡️ **Checkpoint: you now have everything for Milestone 5.** Optional practice for later: 5.2 and 5.3 (Part D).
 
 ---
 
@@ -391,6 +395,8 @@ For a single coefficient, you can calculate it. Let $c$ be the best value withou
 
 Rent depends on the size of the coefficient, so on the units. **Scale the columns first**, or you select by unit instead of by usefulness.
 
+💡 In scikit-learn 1.10 and later, `l1_ratio=1` switches L1 on, and `alpha` is the price $\lambda$. Older instructions on the internet use `penalty="l1"` and `C`. The first one doesn't exist any more, and `C` is $1/\lambda$.
+
 ### 6.2 RFE: send one home, ask again
 
 Recursive feature elimination fits the model, removes the feature with the smallest coefficient (in absolute value, scaled!), fits again, and so on. It's simple, but it never takes back a decision.
@@ -413,7 +419,7 @@ The selection has looked at the answers. So it belongs *into* the cross-validati
 
 **✏️ Exercise 6.2** · *Milestone 6 · quick* — In 50 splits, L1 chooses "income" 27 times and "tax paid" 24 times, but almost never both. What is going on, and what do you write in your report?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 6.**
+> ➡️ **Checkpoint: you now have everything for Milestone 6.** Optional practice for later: 6.3, 6.4 and 🔥 6.5 (Part D).
 
 ---
 
@@ -472,7 +478,7 @@ A row of a good ablation table looks like this (invented numbers):
 
 **✏️ Exercise 7.1** · *Milestone 7 · core* — Ten-fold cross-validation, repeated 10 times ($k = 100$). A step brings +0.020, and the differences have $s = 0.030$. (a) How large is $n_\text{test}/n_\text{train}$? (b) Calculate the naive and the corrected standard error. (c) How many times its uncertainty is the improvement in each case, and what do you write? (d) To what value does the corrected standard error fall if you repeat infinitely often?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 7.**
+> ➡️ **Checkpoint: you now have everything for Milestone 7.** Optional practice for later: 7.2 and 🔥 7.3 (Part D).
 
 ---
 
@@ -494,7 +500,7 @@ A row of a good ablation table looks like this (invented numbers):
 
 **✏️ Exercise 8.1** · *Milestone 8 · quick* — Cross-validation: 5 columns 0.741, 9 columns 0.752, 14 columns 0.755, 30 columns 0.753. The standard error of the best one is 0.010. Which set does the one-standard-error rule choose?
 
-> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C. The bridge follows when you've finished B02.
+> ➡️ **Checkpoint: you now have everything for Milestone 8.** Do it, then Part C. The bridge follows when you've finished B02. Optional practice for later: 8.2 and 🔥 8.3 (Part D).
 
 ---
 
@@ -565,3 +571,230 @@ Answer in your own words, without this document. There are no answers here: if y
 8. Why does an ablation table depend on the order? (§7)
 9. Why can't you make a difference significant by repeating the cross-validation 1,000 times? (§7)
 10. What do you do if the result on the test set is disappointing? (§8)
+
+---
+
+# Part D — More practice (optional)
+
+No milestone needs this part, and it doesn't count in the evaluation. It's for the days when you want to go deeper, or when you want to know whether you have really understood something.
+
+- **When?** Best a few days after the milestone. Then you have to remember the idea instead of copying it from the page you have just read.
+- **Which?** Pick what interests you. The number shows the section with the theory, the tag shows the milestone.
+- **How long?** ✏️ on paper: 5 to 20 minutes. 💻 a small simulation with invented data: 20 to 40 minutes. 🔥 extra hard: it needs several ideas at once, so plan up to an hour.
+- **Stuck?** Every 🔥 exercise has a hidden hint. All answers are in the last part of [CONCEPTS_answers.md](CONCEPTS_answers.md).
+
+## Optional exercises
+
+**✏️ Exercise 1.2** · *Milestone 1 · optional* — **What the same splits are worth.** Take the five parts from Section 1.2. The variances are 0.00213 (without the new column), 0.00207 (with it) and 0.00003 (difference).
+
+1. Calculate the covariance from the formula for $\text{Var}(B - A)$, and then the correlation between the two columns of AUCs.
+2. A colleague uses other splits for the second model. Which variance and which standard deviation does the difference have now?
+3. How many times as many parts would the colleague need for a mean difference that is as precise as yours?
+4. When would the same splits bring no advantage at all?
+
+**✏️ Exercise 2.2** · *Milestone 2 · optional* — **The gap that knows too much.** In another table, the column "agreed interest rate" has gaps. It's empty for 171 of the 180 rejected applications, and for 6 of the 420 approved ones.
+
+1. Calculate the approval rate with and without a gap.
+2. Suppose that "was missing" is your only feature. Calculate its AUC. For a yes/no column, it's the mean of two shares: the rejected people who have a gap, and the approved people who don't.
+3. It's the best feature you've ever seen, and you must not use it. Why?
+4. So which question do you have to ask about *every* gap? Try it on these columns: income, date of the first instalment, reason for the rejection, phone number of the employer.
+5. In an experiment, the column "reaction time" is empty if the person didn't press the button. You want to predict from the EEG *before* the signal whether the person will press. Where's the trap?
+
+**✏️ Exercise 3.3** · *Milestone 3 · optional* — **Euros or thousands?** The partner's income is 0, 500, 2,000 or 4,000 € per month. Because of the zero, you use $\ln(1 + x)$.
+
+1. Calculate the four values, once with $x$ in € and once with $x$ in thousand €.
+2. Compare two steps in both versions: from 0 to 500 € and from 500 to 4,000 €. Which question does each version mainly answer?
+3. Now build two columns that say both things separately: "Is there an income at all?" and "How much is it?" What do you write into the second column if there's no income?
+4. Show that with your two columns, the choice between € and thousand € doesn't matter any more (without a penalty).
+
+**✏️ Exercise 3.4** · *Milestone 3 · optional* — **Let the data choose the scale.** The bank sorts its old applications by income:
+
+| Thousand € | 1 | 2 | 4 | 8 | 16 |
+|---|---|---|---|---|---|
+| Approved | 20 % | 33 % | 50 % | 67 % | 80 % |
+
+1. Calculate the log-odds of the five rates.
+2. Draw them twice: against the income, and against $\log_2$ of the income. Where do you get a straight line?
+3. What does the slope of this line say in words?
+4. A model with the income itself predicts 30 %, 34 %, 42 %, 59 % and 85 %. Where is it too optimistic, and where is it too pessimistic? Explain it with your first drawing.
+5. Which rows may you use for such a picture?
+
+**💻 Exercise 4.3** · *Milestone 4 · optional* — **How many postcodes does a leak need?** Invent 600 applications with one useful column (AUC about 0.74), and give each application a random postcode. Then build the forbidden column: the approval rate per postcode, calculated from *all* rows before the split.
+
+1. Predict the AUC in cross-validation for 2, 20, 60, 200 and 600 different postcodes. Then measure it.
+2. Explain the result with the number of rows per postcode. What happens with 600?
+3. With 20 postcodes, the AUC rises only a little. Would you notice this leak? What does that mean for the way you check a new column?
+
+**✏️ Exercise 4.4** · *Milestone 4 · optional* — **Which m is the right one?** In Section 4.3, you could choose $m$ freely. But there's a best value. Suppose that the *true* rates of the postcodes scatter around the overall rate $r$ with the standard deviation $\tau$. You measure a rate from $n$ applications. Its noise has the variance $\sigma^2/n$, with $\sigma^2 = r(1 - r)$.
+
+1. Your estimate is $w$ times the measured rate plus $1 - w$ times the overall rate. Show that its expected squared error is $w^2 \sigma^2/n + (1 - w)^2 \tau^2$.
+2. Find the best $w$, and write it as $n/(n + m)$. What is $m$?
+3. The overall rate is 70 %. Calculate $m$ for $\tau = 0.10$, 0.03 and 0.30. Say in words why a small scatter means a large $m$.
+4. You don't know $\tau$. But you see that the measured rates of 50 postcodes, with 20 applications each, have the standard deviation 0.15. Which part of that is only noise? Estimate $\tau$ and $m$.
+
+**✏️ Exercise 5.2** · *Milestone 5 · optional* — **Does it depend? That depends.** Four groups of applicants and their approval rates:
+
+| | 0 years | 10 years |
+|---|---|---|
+| Employee | 73 % | 88 % |
+| Self-employed | 27 % | 50 % |
+
+1. By how many percentage points do ten years raise the rate in each group? So does the effect of the years depend on the job?
+2. Now calculate the log-odds. Which coefficient does the product column get?
+3. Two people read this table. One says "it depends on the job", the other one says "it doesn't". Who is right?
+4. Find four rates for the opposite case: the same difference in points, but an interaction on the log-odds scale.
+5. In the picture in Section 5.1, the two lines cross. Is there any scale on which this interaction disappears?
+
+**✏️ Exercise 5.3** · *Milestone 5 · optional* — **Useless alone, perfect together.** Another bank lends in euros and in Swiss francs. It likes loans in the same currency as the income. There are 100 applications of each kind:
+
+| Income in | Loan in | Approved |
+|---|---|---|
+| euros | euros | 90 % |
+| euros | francs | 10 % |
+| francs | euros | 10 % |
+| francs | francs | 90 % |
+
+Let $A$ be 1 if the income is in francs, and $B$ be 1 if the loan is in francs.
+
+1. What is the approval rate for each value of $A$ alone, and for each value of $B$ alone?
+2. What does an additive model predict for the four groups? Use the conditions from [project 06, Section 3.5](../06_logistic-regression-customer-churn/CONCEPTS.md).
+3. Find the four coefficients of the model with the product column. ($\ln 9 = 2.2$)
+4. Somebody cleans up before modelling: "I remove every column that has no connection with the approval on its own." What happens here?
+5. Which single column would replace all three?
+
+**💻 Exercise 6.3** · *Milestone 6 · optional* — **Columns that know nothing.** Invent 50 approved and 50 rejected applications with 1,000 columns of random numbers. So nothing explains anything. A colleague takes the 10 columns with the strongest correlation with the approval, calculated from *all* rows. Then they test the model with these 10 columns in five-fold cross-validation.
+
+1. Which AUC would be honest? Which one do you expect?
+2. Simulate it. Then do it correctly: in each split, choose the 10 columns again, from the training part only.
+3. Repeat the wrong way with only 20 random columns, and then with 1,000 columns and 1,000 rows. When is the mistake large?
+4. Why doesn't the cross-validation notice it?
+5. A paper has 64 electrodes, 5 frequency bands and 100 trials. The ten best columns were chosen "with a t-test on all trials", and the AUC is 0.81. What do you think?
+
+**✏️ Exercise 6.4** · *Milestone 6 · optional* — **How twins share the rent.** Two columns are exact copies of each other. The data only wants their coefficients to add up to 2.
+
+1. Calculate the rent under L1 (sum of the absolute values) and under L2 (sum of the squares) for these pairs: 2 and 0, 1.5 and 0.5, 1 and 1, 3 and −1.
+2. Which pair does L2 choose? Show that no other pair is cheaper.
+3. Which pair does L1 choose?
+4. Somebody reads an L2 model: "Income 1.0, tax paid 1.0, years in the job 1.4. So the years are the most important feature." What has gone wrong?
+5. You can also mix both kinds of rent (it's called *elastic net*). What do you expect from the mixture, for twins and for useless columns?
+
+**💻 Exercise 7.2** · *Milestone 7 · optional* — **A useless column on trial.** Invent 600 applications with one useful column, and add a column of random numbers. Compare the AUC without and with this column in five-fold cross-validation, repeated ten times, always with the same splits. That gives you 50 differences.
+
+1. Divide the mean difference by its standard error, once with the naive and once with the corrected formula from Section 7.2.
+2. Do this for 100 invented data sets. How often is each result beyond ±2? Predict both numbers first.
+3. On average, the difference isn't 0 but slightly negative. Why?
+4. Which mistake does the naive formula make, and what is the price of the corrected one?
+
+**✏️ Exercise 8.2** · *Milestone 8 · optional* — **Three thousand pairs, thirty-six people.** A test set contains 84 approved and 36 rejected applications. The AUC is 0.75.
+
+1. How many pairs (one approved, one rejected) are behind this number?
+2. A colleague calculates the standard error as if the pairs were coin flips, with $\sqrt{0.75 \cdot 0.25/3024} = 0.008$. Why is that far too small?
+3. The real standard error is about 0.05. How many *independent* pairs would have this standard error? Compare it with the number of people.
+4. The bank collects more data, but nearly all of it is approved: now there are 964 and 36. The standard error only falls to 0.04. With 500 and 500, it would be 0.015. Explain both numbers.
+5. In a P300 speller, only one of six flashes is a target. What does that mean for the size of your test set?
+
+**✏️ Exercise 9.2** · *BCI bridge · optional* — **What lies under the rhythm?** The power between 8 and 12 Hz isn't only the mu rhythm. Every brain signal also has a background at all frequencies. Two people imagine a movement. In both of them, the rhythm itself falls from 4 to 2. The background is 6 in person A and 1 in person B, and it doesn't change.
+
+1. Calculate the measured power (rhythm plus background) before and during the movement. By how many percent does it fall in each person?
+2. Calculate the difference of the log powers for both. Compare it with $\ln 0.5 = -0.69$, the value for the rhythm alone.
+3. Both rhythms did exactly the same. Which wrong conclusion could somebody draw?
+4. In person C, the rhythm also falls from 4 to 2, but the background rises from 6 to 8. What do you measure?
+5. How could you find out how high the background is at 10 Hz? You don't need a formula.
+
+## Extra hard
+
+**🔥 Exercise 3.5** · *Milestone 3 · extra hard* — **Nothing new, and still a different result.** Your model contains two columns, $L = \ln(\text{loan})$ and $I = \ln(\text{income})$. To keep it simple, both have the same spread. Now you add a third column, $L - I$.
+
+1. Without a penalty, this can't change any prediction. Show it: turn a model with three coefficients into one with two.
+2. Now there's an L2 penalty: the rent is the sum of the squared coefficients. *Without* the third column, the model wants $b$ for the loan and $-b$ for the income. How high is the rent?
+3. *With* the third column, the model can put a part $c$ of the effect there. Which rent does it pay then? Find the cheapest $c$.
+4. Now suppose that the model wants $b$ for *both* columns. Does the third column help here, too?
+5. So what have you told the model with a column that contains no new information? What do you check before you write "the log-ratio brings +0.02" into a table?
+
+<details>
+<summary>Hint</summary>
+
+For question 3: if the new column gets c, which coefficients must the other two have so that all predictions stay the same? Then write down the sum of the three squares.
+
+</details>
+
+**🔥 Exercise 4.5** · *Milestone 4 · extra hard* — **The postcode that says nothing.** All ten applicants of a small bank live in the same postcode. So this column contains no information at all. Seven of the ten were approved. Somebody encodes the postcode "safely": each row gets the approval rate of the *other nine* rows.
+
+1. Which values does the column contain?
+2. Find a rule with a single threshold that gets all ten training rows right.
+3. New applicants get the rate of all ten rows. What does your rule say about them?
+4. Show for any number of rows $n$ and approvals $S$ (at least one of each kind): the value for new applicants always lies between the two values in the training rows.
+5. What happens if you fit a logistic regression without a penalty to this column?
+6. With five large pieces instead of single rows, a small trace of the answer still remains. Where is it, and why can a model hardly use it?
+
+<details>
+<summary>Hint</summary>
+
+For question 6: imagine that one piece happens to contain more approvals than the others. What does that do to the other four pieces, and so to the value that this piece receives?
+
+</details>
+
+**🔥 Exercise 6.5** · *Milestone 6 · extra hard* — **How loud must a feature be?** At the start, all coefficients are 0 except the intercept. The data pulls at each coefficient with the sum from project 06, Section 3.5: "error times column, added up". Under L1, a feature only gets in if its pull is stronger than the price $\lambda$. All columns are scaled. There are 600 applications, and 70 % are approved.
+
+1. Explain with the derivation in Section 6.1 why the pull must be larger than $\lambda$, and not just larger than 0.
+2. A column contains pure noise. Show that its pull scatters around 0 with a standard deviation of about 11.
+3. You have 200 such noise columns. The loudest of them typically reaches three standard deviations. Which price keeps nearly all of them out? And how many would get in with $\lambda = 11$?
+4. A real feature has the coefficient $b$. If $b$ is small, its pull is about $600 \cdot 0.7 \cdot 0.3 \cdot b$. How large must $b$ be to get in at the price from question 3? Which odds ratio is that?
+5. What helps more: four times as many rows, or half as many noise columns? (The loudest of 100 noise columns reaches 2.75 standard deviations.)
+6. Do the same calculation for a BCI session with 100 trials, half of them left and half of them right, and 320 columns. (The loudest one reaches 3.1.) What do you conclude?
+
+<details>
+<summary>Hint</summary>
+
+For question 2: each row contributes (error) times (value of the column). If the two have nothing to do with each other, the variance of this product is the product of the variances. The variance of the error is 0.7 times 0.3.
+
+</details>
+
+**🔥 Exercise 7.3** · *Milestone 7 · extra hard* — **A fair share for every step.** Somebody has tested all combinations of three steps (invented numbers):
+
+| Steps | AUC |
+|---|---|
+| none | 0.70 |
+| A | 0.73 |
+| B | 0.74 |
+| C | 0.75 |
+| A and B | 0.77 |
+| A and C | 0.78 |
+| B and C | 0.75 |
+| A, B and C | 0.78 |
+
+1. Write the ablation table for the order A, B, C and for the order C, B, A. What is B worth in each of them?
+2. There are six possible orders. Calculate the average gain of each step over all six.
+3. Show that the three averages always add up to the whole gain, whatever the numbers in the table are.
+4. Now take the complete model and remove one step at a time. Which step can you drop for free? Compare that with its average from question 2.
+5. So there are three numbers for each step: its gain if it comes first, the loss if you remove it at the end, and its average. Which question does each number answer?
+6. How many combinations do you have to test for six steps? How many are enough if you only want the first two numbers?
+
+<details>
+<summary>Hint</summary>
+
+For question 3, look at a single order first. What do you get if you add up all changes from the first row to the last one?
+
+</details>
+
+**🔥 Exercise 8.3** · *Milestones 1–8 · extra hard* — **Check the report.** A bank has 600 old applications. The data team writes:
+
+- **A.** "Our best feature is the postcode, encoded with the approval rates of all 600 applications. In cross-validation, the AUC rises from 0.74 to 0.88."
+- **B.** "The model already contains ln(loan) and ln(income). So the column loan/income can't bring anything new."
+- **C.** "In the model with the product *self-employed × years*, the coefficient of *self-employed* is −2.0. So self-employed people always have worse chances."
+- **D.** "One-hot and target encoding differ by 0.003, with a corrected standard error of 0.007. So both are equally good."
+- **E.** "The logarithms bring +0.012, with a corrected standard error of 0.005. We only tried this one version. So this step probably helps."
+- **F.** "L1 has set *tax paid* to zero. So the tax has nothing to do with the decision."
+- **G.** "We repeated the five-fold cross-validation 1,000 times. The standard error is now only 0.0003. So the gain of 0.002 is clearly real."
+- **H.** "On the test set, the AUC was 0.69 at first. Without two of the columns, it rose to 0.76. So we report 0.76."
+
+1. One statement is fine. Which one? What is wrong with the other seven?
+2. Calculate the corrected standard error for G.
+3. Which values of the true difference fit the numbers in D?
+
+<details>
+<summary>Hint</summary>
+
+For question 2: the naive standard error is the standard deviation divided by the root of the number of splits. Work backwards to the standard deviation first.
+
+</details>

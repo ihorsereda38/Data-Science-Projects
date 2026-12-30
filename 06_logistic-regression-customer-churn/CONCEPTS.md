@@ -332,6 +332,8 @@ Now a steeper curve is only worth it if it improves the log-loss by more than it
 
 This isn't an exotic option. **scikit-learn does it by default**, with $C = 1$. For our six members, you'd get −0.77 instead of −1.21. With thousands of customers, the log-loss is a sum of thousands of parts, and the rent hardly matters.
 
+💡 From version 1.10 on, scikit-learn calls this parameter `alpha`, and `alpha` is $1/C$. So there, a *large* number means high rent. The old name `C` still works for now, but it prints a warning.
+
 Two consequences. The rent depends on the *size* of the coefficients, and that depends on the units: another reason to scale. And the intercept pays no rent, so the sentence "in total, the model predicts as many cancellations as really happened" stays true.
 
 **🔒 Milestone 3 — the naive competitor.** What does "nobody cancels" reach in your data? Which second naive model could you build that gives *probabilities* instead of yes and no, and what is its log-loss? Your model must beat both.
