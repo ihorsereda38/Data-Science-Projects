@@ -542,21 +542,46 @@ No milestone needs this part, and it doesn't count in the evaluation. It's for t
 | C | 160 | 50.6 | 0 | 999 | 58 |
 | D | 200 | 1.6 | 1 | 2 | 2 |
 
-(a) Which columns are these, and what kind is each one? (b) What does the mean of D tell you, although D isn't really a number? (c) In column C, two passengers have the value 999. What is the mean without them, and what do you do with these two values?
+1. Which columns are these, and what kind is each one?
+2. What does the mean of D tell you, although D isn't really a number?
+3. In column C, two passengers have the value 999. What is the mean without them, and what do you do with these two values?
 
-**✏️ Exercise 2.2** · *Milestone 3 · optional* — **Same numbers, different passengers.** (a) Find two groups of eight fares that have the same mean, the same median and the same quartiles, but very different histograms: one with two separate hills, one without. (b) What does this tell you about a report that only contains these four numbers?
+**✏️ Exercise 2.2** · *Milestone 3 · optional* — **Same numbers, different passengers.**
 
-**💻 Exercise 3.3** · *Milestone 2 · optional* — **Fill the gaps and see what breaks.** Simulate 10,000 passengers whose age (mean 40, standard deviation 15) has a correlation of 0.5 with the fare. (a) Delete 20 % of the ages at random and fill in the mean of the known ones. Predict the new standard deviation and the new correlation, then check. (b) Start again, but now delete the ages of the 20 % *oldest* passengers. In which direction do the mean, the standard deviation and the correlation move? (c) Which of the two damages can you see in the table alone?
+1. Find two groups of eight fares that have the same mean, the same median and the same quartiles, but very different histograms: one with two separate hills, one without.
+2. What does this tell you about a report that only contains these four numbers?
 
-**✏️ Exercise 4.3** · *Milestone 4 · optional* — **The best and the worst boats.** A company ranks its 40 boats by the share of satisfied passengers. The three best and the three worst are all small boats with about 15 answers each. The large ferries with 1,000 answers are all in the middle. The boss says: "Small crews are either brilliant or terrible." (a) Assume that the true share is 80 % on every boat. Calculate the standard error for 15 and for 1,000 answers. (b) What is your explanation? (c) How would you make a fair ranking?
+**💻 Exercise 3.3** · *Milestone 2 · optional* — **Fill the gaps and see what breaks.** Simulate 10,000 passengers whose age (mean 40, standard deviation 15) has a correlation of 0.5 with the fare.
 
-**✏️ Exercise 4.4** · *Milestone 4 · optional* — **How many people do you need?** You plan a survey with two groups of the same size. (a) The true rates are 40 % and 50 %. How many people do you need per group, so that the difference is twice its standard error? (b) The same question for 44 % and 47 %. (c) The difference is about three times smaller. By which factor did the number of people grow, and why?
+1. Delete 20 % of the ages at random and fill in the mean of the known ones. Predict the new standard deviation and the new correlation, then check.
+2. Start again, but now delete the ages of the 20 % *oldest* passengers. In which direction do the mean, the standard deviation and the correlation move?
+3. Which of the two damages can you see in the table alone?
+
+**✏️ Exercise 4.3** · *Milestone 4 · optional* — **The best and the worst boats.** A company ranks its 40 boats by the share of satisfied passengers. The three best and the three worst are all small boats with about 15 answers each. The large ferries with 1,000 answers are all in the middle. The boss says: "Small crews are either brilliant or terrible."
+
+1. Assume that the true share is 80 % on every boat. Calculate the standard error for 15 and for 1,000 answers.
+2. What is your explanation?
+3. How would you make a fair ranking?
+
+**✏️ Exercise 4.4** · *Milestone 4 · optional* — **How many people do you need?** You plan a survey with two groups of the same size.
+
+1. The true rates are 40 % and 50 %. How many people do you need per group, so that the difference is twice its standard error?
+2. The same question for 44 % and 47 %.
+3. The difference is about three times smaller. By which factor did the number of people grow, and why?
 
 **✏️ Exercise 5.2** · *Milestone 5 · optional* — **Build the paradox yourself.** Invent numbers for two ferries with 100 passengers each. Ferry A has the higher survival rate among the children *and* among the adults, but ferry B has the higher rate in total. Then say in one sentence which property of your numbers makes this possible.
 
-**💻 Exercise 6.3** · *Milestone 6 · optional* — **Only the expensive tickets.** (a) Simulate 10,000 passengers whose age and fare have a correlation of 0.6. Keep only the 30 % with the highest fares. Before you calculate it: is $r$ larger, smaller or the same in this group? (b) Explain the result with a scatter plot. (c) A BCI lab invites only its best 30 % for a second session, and finds that the results of both sessions hardly go together. Does this prove that BCI performance isn't stable?
+**💻 Exercise 6.3** · *Milestone 6 · optional* — **Only the expensive tickets.**
 
-**✏️ Exercise 7.2** · *Milestone 7 · optional* — **When the rule goes wild.** (a) What is the largest share of values that the IQR rule can flag? Build an extreme example. (b) 160 of the 200 passengers travel without children, the others with one to four. What does the rule do with this column? (c) Would you use it there? What would you ask instead?
+1. Simulate 10,000 passengers whose age and fare have a correlation of 0.6. Keep only the 30 % with the highest fares. Before you calculate it: is $r$ larger, smaller or the same in this group?
+2. Explain the result with a scatter plot.
+3. A BCI lab invites only its best 30 % for a second session, and finds that the results of both sessions hardly go together. Does this prove that BCI performance isn't stable?
+
+**✏️ Exercise 7.2** · *Milestone 7 · optional* — **When the rule goes wild.**
+
+1. What is the largest share of values that the IQR rule can flag? Build an extreme example.
+2. 160 of the 200 passengers travel without children, the others with one to four. What does the rule do with this column?
+3. Would you use it there? What would you ask instead?
 
 ## Extra hard
 

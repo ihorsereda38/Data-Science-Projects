@@ -596,25 +596,66 @@ No milestone needs this part, and it doesn't count in the evaluation. It's for t
 
 ## Optional exercises
 
-**✏️ Exercise 1.2** · *Milestone 1 · optional* — **A join that creates rows.** You join the 41 rows of scores (state, year) with a table of capitals. The result has 44 rows, and nothing crashed. (a) How can a join create rows? (b) What is probably wrong in the table of capitals? (c) What happens to the mean score over all rows? (d) Which check *before* the join would have found it?
+**✏️ Exercise 1.2** · *Milestone 1 · optional* — **A join that creates rows.** You join the 41 rows of scores (state, year) with a table of capitals. The result has 44 rows, and nothing crashed.
 
-**✏️ Exercise 2.3** · *Milestone 2 · optional* — **When one side is more expensive.** A travel agency orders the same number of beds for each of the seven states in Section 2.1 (they need 1, 2, 2, 3, 4, 6 and 31). Every bed too many costs 1 €, every missing bed costs 3 €. (a) Which number is the cheapest? Use the argument with the moving $c$. (b) Which well-known quantity is this? (c) For which prices would you get the median?
+1. How can a join create rows?
+2. What is probably wrong in the table of capitals?
+3. What happens to the mean score over all rows?
+4. Which check *before* the join would have found it?
 
-**✏️ Exercise 3.2** · *Milestone 3 · optional* — **Stretch, shift, flip.** A column has a skewness of 1.2. What happens to it if you (a) multiply all values by 10, (b) add 5 to all values, (c) replace every value $x$ by $10 - x$, (d) take the logarithm? Give the reason with z-scores. (e) A survey asks for *dis*satisfaction from 0 to 10, and the column is right-skewed. What do you know about satisfaction?
+**✏️ Exercise 2.3** · *Milestone 2 · optional* — **When one side is more expensive.** A travel agency orders the same number of beds for each of the seven states in Section 2.1 (they need 1, 2, 2, 3, 4, 6 and 31). Every bed too many costs 1 €, every missing bed costs 3 €.
 
-**💻 Exercise 3.3** · *Milestone 3 · optional* — **How much can you trust a skewness?** (a) Draw 14 values from a normal distribution, calculate the skewness and repeat this 5,000 times. How much does the result scatter? (b) Do the same with an exponential distribution (`rng.exponential`), whose true skewness is 2. What do you get on average, and how often is the result below 1? (c) Repeat (b) with 150 values. (d) What do you conclude for a region with 14 states?
+1. Which number is the cheapest? Use the argument with the moving $c$.
+2. Which well-known quantity is this?
+3. For which prices would you get the median?
 
-**✏️ Exercise 4.2** · *Milestones 4, 5 · optional* — **Both regions got better.** The state with the score 5.6 is moved from the coast to the mountains in the official list. (The scores are in Section 7.) (a) Calculate both regional means before and after. (b) Both have risen. Has anybody become more satisfied? (c) Which property must a state have so that this happens? (d) What do you have to check before you compare regional means of two different years?
+**✏️ Exercise 3.2** · *Milestone 3 · optional* — **Stretch, shift, flip.** A column has a skewness of 1.2. What happens to it in the first four cases? Give the reason with z-scores.
+
+1. You multiply all values by 10.
+2. You add 5 to all values.
+3. You replace every value $x$ by $10 - x$.
+4. You take the logarithm.
+5. A survey asks for *dis*satisfaction from 0 to 10, and the column is right-skewed. What do you know about satisfaction?
+
+**💻 Exercise 3.3** · *Milestone 3 · optional* — **How much can you trust a skewness?**
+
+1. Draw 14 values from a normal distribution, calculate the skewness and repeat this 5,000 times. How much does the result scatter?
+2. Do the same with an exponential distribution (`rng.exponential`), whose true skewness is 2. What do you get on average, and how often is the result below 1?
+3. Repeat (2) with 150 values.
+4. What do you conclude for a region with 14 states?
+
+**✏️ Exercise 4.2** · *Milestones 4, 5 · optional* — **Both regions got better.** The state with the score 5.6 is moved from the coast to the mountains in the official list. (The scores are in Section 7.)
+
+1. Calculate both regional means before and after.
+2. Both have risen. Has anybody become more satisfied?
+3. Which property must a state have so that this happens?
+4. What do you have to check before you compare regional means of two different years?
 
 **✏️ Exercise 4.3** · *Milestone 4 · optional* — **Only the summary is left.** Somebody deleted the raw data. You only know: 8 states on the coast with mean 6.0 and standard deviation 0.58, 6 states in the mountains with mean 5.3 and standard deviation 0.59. (Both were divided by $n-1$, as in pandas.) Calculate the mean and the standard deviation of all 14 states. Which share of the variance lies between the regions?
 
-**💻 Exercise 5.3** · *Milestone 5 · optional* — **A race without runners.** Simulate 150 states whose true score never changes. Every year, 1,000 people per state are asked, and single answers have a standard deviation of 2. (a) Take the difference between two years for every state and note the biggest gain. Repeat it 2,000 times. How large is the biggest gain on average? (b) Predict first: what makes it grow more, 1,000 states instead of 150, or 100 people per state instead of 1,000? (c) How could you use such a simulation to judge a real list of winners?
+**💻 Exercise 5.3** · *Milestone 5 · optional* — **A race without runners.** Simulate 150 states whose true score never changes. Every year, 1,000 people per state are asked, and single answers have a standard deviation of 2.
 
-**✏️ Exercise 6.3** · *Milestone 6 · optional* — **Big words about averages.** On Miravel, the states differ in the mean free time of their people (standard deviation 1 hour). Inside every state, people differ even more (standard deviation 2 hours). One hour more goes along with 0.3 points more satisfaction, everywhere. Everything else in a person's life adds noise with a standard deviation of 2 points. (a) Calculate $r$ over all people. (b) Calculate $r$ over the state means, with 1,000 people per state. (c) A newspaper writes: "Free time determines 95 % of our satisfaction." What went wrong?
+1. Take the difference between two years for every state and note the biggest gain. Repeat it 2,000 times. How large is the biggest gain on average?
+2. Predict first: what makes it grow more, 1,000 states instead of 150, or 100 people per state instead of 1,000?
+3. How could you use such a simulation to judge a real list of winners?
 
-**✏️ Exercise 7.4** · *Milestone 7 · optional* — **How many states do you need?** Use the formula that connects $t$ and $d$ in Section 7.4. (a) The real effect is $d = 1.2$. How many states per region do you need, so that you can expect $t = 3$? (b) And with $d = 0.3$? (c) Miravel has 14 states in total. What can you say about the question "is there a small difference between the regions"?
+**✏️ Exercise 6.3** · *Milestone 6 · optional* — **Big words about averages.** On Miravel, the states differ in the mean free time of their people (standard deviation 1 hour). Inside every state, people differ even more (standard deviation 2 hours). One hour more goes along with 0.3 points more satisfaction, everywhere. Everything else in a person's life adds noise with a standard deviation of 2 points.
 
-**💻 Exercise 7.5** · *Milestone 7 · optional* · 🔁 — **False alarms on order.** Simulate two regions with 7 states each and 6 years per state, *without* any difference between the regions. Two years of the same state have a correlation of 0.9. (a) Put all 84 rows into a t-test and repeat it 2,000 times. How often is $p$ below 0.05? Predict it first. (b) Do the same with one mean per state. (c) A journal prints every result with $p$ below 0.05, and all authors calculate as in (a). What do its readers learn?
+1. Calculate $r$ over all people.
+2. Calculate $r$ over the state means, with 1,000 people per state.
+3. A newspaper writes: "Free time determines 95 % of our satisfaction." What went wrong?
+
+**✏️ Exercise 7.4** · *Milestone 7 · optional* — **How many states do you need?** Use the formula that connects $t$ and $d$ in Section 7.4.
+
+1. The real effect is $d = 1.2$. How many states per region do you need, so that you can expect $t = 3$?
+2. And with $d = 0.3$?
+3. Miravel has 14 states in total. What can you say about the question "is there a small difference between the regions"?
+
+**💻 Exercise 7.5** · *Milestone 7 · optional* · 🔁 — **False alarms on order.** Simulate two regions with 7 states each and 6 years per state, *without* any difference between the regions. Two years of the same state have a correlation of 0.9.
+
+1. Put all 84 rows into a t-test and repeat it 2,000 times. How often is $p$ below 0.05? Predict it first.
+2. Do the same with one mean per state.
+3. A journal prints every result with $p$ below 0.05, and all authors calculate as in (1). What do its readers learn?
 
 ## Extra hard
 

@@ -512,7 +512,7 @@ $$H(z) = \prod_{j} \frac{b_{0j} + b_{1j} z^{-1} + b_{2j} z^{-2}}{1 + a_{1j} z^{-
 
 Each quadratic's roots are well conditioned. Same filter mathematically, robust numerically. Rule: for IIR, always use `output='sos'` and `sosfilt` / `sosfiltfilt`. Demonstrating the failure of `(b, a)` is part of **🔒 Milestone 5**.
 
-> ➡️ **Checkpoint: you now have everything for Milestone 5.** Do it before you read on. Optional practice for later: 7.3, 7.4 and 7.5 (Part D).
+> ➡️ **Checkpoint: you now have everything for Milestone 5.** Do it before you read on. Optional practice for later: 4.2, 4.3, 7.3, 7.4, 7.5, 8.2 and 8.3 (Part D).
 
 ---
 
@@ -641,47 +641,127 @@ No milestone needs this part, and it doesn't count in the evaluation. It's for t
 
 ## Optional exercises
 
-**✏️ Exercise 1.3** · *Milestone 1 · optional* — **One rhythm or two?** A recording shows a 10.5 Hz rhythm that swells and fades once per second. (a) Show that the sum of two steady cosines of equal strength, one at 10 Hz and one at 11 Hz, looks exactly like this. (b) So is it one rhythm whose strength changes, or two steady ones? Can the recording decide it?
+**✏️ Exercise 1.3** · *Milestone 1 · optional* — **One rhythm or two?** A recording shows a 10.5 Hz rhythm that swells and fades once per second.
 
-**✏️ Exercise 2.3** · *Milestone 1 · optional* · 🔁 — **Throwing samples away.** You have a recording at 1000 Hz. To save space, you keep only every 4th sample. (a) What is the new sampling rate, and which frequencies of the old recording now land between 8 and 30 Hz? (b) Can a digital filter prevent this? When exactly would you have to use it?
+1. Show that the sum of two steady cosines of equal strength, one at 10 Hz and one at 11 Hz, looks exactly like this.
+2. So is it one rhythm whose strength changes, or two steady ones? Can the recording decide it?
+
+**✏️ Exercise 2.3** · *Milestone 1 · optional* · 🔁 — **Throwing samples away.** You have a recording at 1000 Hz. To save space, you keep only every 4th sample.
+
+1. What is the new sampling rate, and which frequencies of the old recording now land between 8 and 30 Hz?
+2. Can a digital filter prevent this? When exactly would you have to use it?
 
 **💻 Exercise 2.4** · *Milestone 1 · optional* — **Getting the signal back.** The sampling theorem says that the samples are enough. The recipe: put one sinc function on every sample and add them all up.
 
 $$x(t) = \sum_n x[n] \text{ sinc}(f_s t - n)$$
 
-(`np.sinc` is exactly this function.) Take 4 s of a 10 Hz sine, sampled at 25 Hz, and calculate the values between the samples. (a) Before you run it: where do you expect the largest error, and why? (b) Measure the error in the middle and near the ends. (c) Repeat it with 19 Hz. Which signal do you get back?
+(`np.sinc` is exactly this function.) Take 4 s of a 10 Hz sine, sampled at 25 Hz, and calculate the values between the samples.
 
-**✏️ Exercise 2.5** · *Milestone 1 · optional* · 🔁 — **Slower than the rule says.** An implant only records frequencies between 70 and 90 Hz, because an analog filter removes everything else. (a) Show that 50 Hz is a bad sampling rate: find two frequencies in this band that give the same samples. (b) Show that 60 Hz works, although it seems far too slow. (c) Find all sampling rates below 180 Hz that work. (d) Which property of the signal really sets the lowest possible rate?
+1. Before you run it: where do you expect the largest error, and why?
+2. Measure the error in the middle and near the ends.
+3. Repeat it with 19 Hz. Which signal do you get back?
 
-**✏️ Exercise 3.5** · *Milestone 2 · optional* — **Reading a spectrum backwards.** Eight samples have the DFT (8, 0, 8, 0, 0, 0, 8, 0). (a) Which signal is it? Write it as a constant plus a cosine, without calculating a long sum. (b) Now the DFT is (0, −8i, 0, 0, 0, 0, 0, 8i). Which signal is it? (c) Can a real signal have the DFT (0, 8, 0, 0, 0, 0, 0, 0)?
+**✏️ Exercise 2.5** · *Milestone 1 · optional* · 🔁 — **Slower than the rule says.** An implant only records frequencies between 70 and 90 Hz, because an analog filter removes everything else.
 
-**✏️ Exercise 3.6** · *Milestone 2 · optional* — **Where is the delay?** (a) Delay a signal by $m$ samples in a circle: what falls off at the end comes back at the start. Show that its DFT is $e^{-i 2\pi k m / N} X[k]$. (b) In a patient, the brain's answer to a flash has the usual shape but comes 20 ms later. What do you see in the power spectrum? In which part of $X[k]$ is the delay?
+1. Show that 50 Hz is a bad sampling rate: find two frequencies in this band that give the same samples.
+2. Show that 60 Hz works, although it seems far too slow.
+3. Find all sampling rates below 180 Hz that work.
+4. Which property of the signal really sets the lowest possible rate?
 
-**✏️ Exercise 3.7** · *Milestone 2 · optional* — **The DFT is a fit.** You want to describe a signal by a single phasor, $c \cdot e^{i 2\pi k n / N}$. (a) Which complex number $c$ makes the sum of the squared errors as small as possible? (b) What does this tell you about $X[k]$? (c) You add a second phasor at another bin. Why does the first $c$ stay the same? (In ordinary regression it usually changes. You'll see that in project 04.)
+**✏️ Exercise 3.5** · *Milestone 2 · optional* — **Reading a spectrum backwards.** Eight samples have the DFT (8, 0, 8, 0, 0, 0, 8, 0).
 
-**✏️ Exercise 4.2** · *Milestones 3, 5 · optional* — **The echo.** A bad wireless link adds a copy of the EEG to itself, 50 ms late and 80 % as strong: $y[n] = x[n] + 0.8 x[n-8]$ at 160 Hz. (a) What is $h$ here? (b) Calculate $\lvert H \rvert$ at 0, 10 and 20 Hz. (c) Explain the result at 10 Hz in words, with the length of one period.
+1. Which signal is it? Write it as a constant plus a cosine, without calculating a long sum.
+2. Now the DFT is (0, −8i, 0, 0, 0, 0, 0, 8i). Which signal is it?
+3. Can a real signal have the DFT (0, 8, 0, 0, 0, 0, 0, 0)?
 
-**✏️ Exercise 4.3** · *Milestones 3, 5 · optional* — **Wrapped around.** Take $x = (1, 2, 3, 4)$ and $h = (1, 1)$. (a) Calculate the ordinary convolution. (b) What do you get if you multiply two DFTs of length 4 and transform back? You don't need the DFTs for this, only the 💡 about circular convolution in Section 4.2. (c) Which samples are wrong, and where has the missing value gone?
+**✏️ Exercise 3.6** · *Milestone 2 · optional* — **Where is the delay?**
 
-**✏️ Exercise 5.2** · *Milestone 3 · optional* — **Hann on a bin.** The periodic Hann window is $w[n] = 0.5 - 0.5\cos(2\pi n / N)$. (a) Write the cosine as two phasors. What happens to a phasor that sits exactly on bin $k$ when you multiply it by $w$? (b) Show that its DFT has exactly three bins that aren't zero, with the weights −1/4, 1/2 and −1/4 (times $N$). (c) Which number in the table of Section 5.3 do you recognise here?
+1. Delay a signal by $m$ samples in a circle: what falls off at the end comes back at the start. Show that its DFT is $e^{-i 2\pi k m / N} X[k]$.
+2. In a patient, the brain's answer to a flash has the usual shape but comes 20 ms later. What do you see in the power spectrum? In which part of $X[k]$ is the delay?
 
-**✏️ Exercise 6.4** · *Milestone 4 · optional* — **Two amplifiers.** Both have 2 µV (rms) of white noise in every sample. Amplifier A samples at 250 Hz, amplifier B at 1000 Hz. (a) How high is the one-sided PSD of the noise in each of them? (b) How much noise (rms) is left in the band from 8 to 12 Hz? (c) The single samples are equally noisy. Why is B better for you anyway?
+**✏️ Exercise 3.7** · *Milestone 2 · optional* — **The DFT is a fit.** You want to describe a signal by a single phasor, $c \cdot e^{i 2\pi k n / N}$.
 
-**✏️ Exercise 6.5** · *Milestone 4 · optional* — **Averaging decibels.** Three people have 1, 10 and 100 µV²/Hz at 10 Hz. (a) Average first, then convert to dB. (b) Convert to dB first, then average. (c) Which of the two describes a typical person better? And why does Welch's method average the power and not the dB values?
+1. Which complex number $c$ makes the sum of the squared errors as small as possible?
+2. What does this tell you about $X[k]$?
+3. You add a second phasor at another bin. Why does the first $c$ stay the same? (In ordinary regression it usually changes. You'll see that in project 04.)
 
-**✏️ Exercise 7.3** · *Milestone 5 · optional* — **Filter or not?** Which of these steps are linear, and which are time-invariant? (a) $y[n] = x[n] - x[n-1]$, (b) $y[n] = \lvert x[n] \rvert$, (c) keep every second sample, (d) set every sample above 100 µV to 0, (e) subtract the average of two other electrodes. Which of them can create frequencies that weren't in the signal?
+**✏️ Exercise 4.2** · *Milestones 3, 5 · optional* — **The echo.** A bad wireless link adds a copy of the EEG to itself, 50 ms late and 80 % as strong: $y[n] = x[n] + 0.8 x[n-8]$ at 160 Hz.
 
-**✏️ Exercise 7.4** · *Milestone 5 · optional* — **The line that smooths almost every online BCI.** It is $y[n] = 0.9 y[n-1] + 0.1 x[n]$. (a) FIR or IIR? Where is the pole, and is the filter stable? (b) Write down $h[n]$. After how many samples has it fallen to $1/e$ of its first value? (c) What is the gain at 0 Hz and at the Nyquist frequency? (d) A colleague changes the numbers to 0.95 and 0.05. What does the person who uses the BCI notice?
+1. What is $h$ here?
+2. Calculate $\lvert H \rvert$ at 0, 10 and 20 Hz.
+3. Explain the result at 10 Hz in words, with the length of one period.
 
-**💻 Exercise 7.5** · *Milestone 5 · optional* — **Your own alpha filter.** Build a filter for 10 Hz at $f_s = 160$ Hz without `butter` or `firwin`: two poles at radius 0.95 at the angles of ±10 Hz, one zero at 0 Hz and one at the Nyquist frequency. (a) Write down the difference equation. (b) Predict with distances only (last 💡 in Section 7.4): how large is the gain at 20 Hz compared with 10 Hz? (c) Check it in NumPy, and measure the width at −3 dB. Compare it with the rule in Section 10.2. (d) Move the poles to radius 0.98. What gets better, what gets worse?
+**✏️ Exercise 4.3** · *Milestones 3, 5 · optional* — **Wrapped around.** Take $x = (1, 2, 3, 4)$ and $h = (1, 1)$.
 
-**✏️ Exercise 8.2** · *Milestones 5, 6 · optional* — **The offer.** A company sells a filter for online EEG: "FIR, linear phase, 8–12 Hz, edges only 2 Hz wide, total delay below 100 ms." (a) Show with the rule of thumb from Section 8.1 that this can't be true. (b) How sharp can the edges be with a delay of 100 ms? (c) How long is the delay if the edges are 2 Hz wide? (d) Does a faster amplifier help?
+1. Calculate the ordinary convolution.
+2. What do you get if you multiply two DFTs of length 4 and transform back? You don't need the DFTs for this, only the 💡 about circular convolution in Section 4.2.
+3. Which samples are wrong, and where has the missing value gone?
 
-**✏️ Exercise 8.3** · *Milestones 5, 6 · optional* — **Same gain, different filter.** Filter A has $h = (1, 0.5)$, filter B has $h = (0.5, 1)$. (a) Show that $\lvert H \rvert$ is the same for both at every frequency. (b) Calculate the group delay of both close to 0 Hz. (c) A paper only shows the magnitude response of its filter. What don't you know about the times in its figures?
+**✏️ Exercise 5.2** · *Milestone 3 · optional* — **Hann on a bin.** The periodic Hann window is $w[n] = 0.5 - 0.5\cos(2\pi n / N)$.
 
-**✏️ Exercise 10.3** · *Milestone 7 · optional* — **A notch by hand.** You want to remove 40 Hz at $f_s = 160$ Hz, so the angle is exactly 90°. (a) Put the zeros on the unit circle and the poles at radius 0.9. Multiply out both polynomials and write down the difference equation. (b) Start with zeros in the memory and feed in a 40 Hz cosine: 1, 0, −1, 0, 1, 0, … Calculate the first eight outputs by hand. (c) When has the output fallen below 5 %? What is this called in Section 10.3? (d) What is the gain at 0 Hz, and how do you correct it?
+1. Write the cosine as two phasors. What happens to a phasor that sits exactly on bin $k$ when you multiply it by $w$?
+2. Show that its DFT has exactly three bins that aren't zero, with the weights −1/4, 1/2 and −1/4 (times $N$).
+3. Which number in the table of Section 5.3 do you recognise here?
 
-**✏️ Exercise 11.1** · *Milestone 8 · optional* — **Alpha and its background.** An invented person has a background of $100/f$ µV²/Hz in both conditions. With closed eyes, a peak with an area of 40 µV² is added between 8 and 12 Hz. (a) Calculate the band power from 8 to 12 Hz in both conditions, and their ratio. (b) Another person has the same peak, but twice as much background. What is the ratio now? (c) What can you say about the alpha rhythm of the second person, and what not?
+**✏️ Exercise 6.4** · *Milestone 4 · optional* — **Two amplifiers.** Both have 2 µV (rms) of white noise in every sample. Amplifier A samples at 250 Hz, amplifier B at 1000 Hz.
+
+1. How high is the one-sided PSD of the noise in each of them?
+2. How much noise (rms) is left in the band from 8 to 12 Hz?
+3. The single samples are equally noisy. Why is B better for you anyway?
+
+**✏️ Exercise 6.5** · *Milestone 4 · optional* — **Averaging decibels.** Three people have 1, 10 and 100 µV²/Hz at 10 Hz.
+
+1. Average first, then convert to dB.
+2. Convert to dB first, then average.
+3. Which of the two describes a typical person better? And why does Welch's method average the power and not the dB values?
+
+**✏️ Exercise 7.3** · *Milestone 5 · optional* — **Filter or not?** Which of these steps are linear, and which are time-invariant? Which of them can create frequencies that weren't in the signal?
+
+1. $y[n] = x[n] - x[n-1]$
+2. $y[n] = \lvert x[n] \rvert$
+3. Keep every second sample.
+4. Set every sample above 100 µV to 0.
+5. Subtract the average of two other electrodes.
+
+**✏️ Exercise 7.4** · *Milestone 5 · optional* — **The line that smooths almost every online BCI.** It is $y[n] = 0.9 y[n-1] + 0.1 x[n]$.
+
+1. FIR or IIR? Where is the pole, and is the filter stable?
+2. Write down $h[n]$. After how many samples has it fallen to $1/e$ of its first value?
+3. What is the gain at 0 Hz and at the Nyquist frequency?
+4. A colleague changes the numbers to 0.95 and 0.05. What does the person who uses the BCI notice?
+
+**💻 Exercise 7.5** · *Milestone 5 · optional* — **Your own alpha filter.** Build a filter for 10 Hz at $f_s = 160$ Hz without `butter` or `firwin`: two poles at radius 0.95 at the angles of ±10 Hz, one zero at 0 Hz and one at the Nyquist frequency.
+
+1. Write down the difference equation.
+2. Predict with distances only (last 💡 in Section 7.4): how large is the gain at 20 Hz compared with 10 Hz?
+3. Check it in NumPy, and measure the width at −3 dB. Compare it with the rule in Section 10.2.
+4. Move the poles to radius 0.98. What gets better, what gets worse?
+
+**✏️ Exercise 8.2** · *Milestones 5, 6 · optional* — **The offer.** A company sells a filter for online EEG: "FIR, linear phase, 8–12 Hz, edges only 2 Hz wide, total delay below 100 ms."
+
+1. Show with the rule of thumb from Section 8.1 that this can't be true.
+2. How sharp can the edges be with a delay of 100 ms?
+3. How long is the delay if the edges are 2 Hz wide?
+4. Does a faster amplifier help?
+
+**✏️ Exercise 8.3** · *Milestones 5, 6 · optional* — **Same gain, different filter.** Filter A has $h = (1, 0.5)$, filter B has $h = (0.5, 1)$.
+
+1. Show that $\lvert H \rvert$ is the same for both at every frequency.
+2. Calculate the group delay of both close to 0 Hz.
+3. A paper only shows the magnitude response of its filter. What don't you know about the times in its figures?
+
+**✏️ Exercise 10.3** · *Milestone 7 · optional* — **A notch by hand.** You want to remove 40 Hz at $f_s = 160$ Hz, so the angle is exactly 90°.
+
+1. Put the zeros on the unit circle and the poles at radius 0.9. Multiply out both polynomials and write down the difference equation.
+2. Start with zeros in the memory and feed in a 40 Hz cosine: 1, 0, −1, 0, 1, 0, … Calculate the first eight outputs by hand.
+3. When has the output fallen below 5 %? What is this called in Section 10.3?
+4. What is the gain at 0 Hz, and how do you correct it?
+
+**✏️ Exercise 11.1** · *Milestone 8 · optional* — **Alpha and its background.** An invented person has a background of $100/f$ µV²/Hz in both conditions. With closed eyes, a peak with an area of 40 µV² is added between 8 and 12 Hz.
+
+1. Calculate the band power from 8 to 12 Hz in both conditions, and their ratio.
+2. Another person has the same peak, but twice as much background. What is the ratio now?
+3. What can you say about the alpha rhythm of the second person, and what not?
 
 ## Extra hard
 

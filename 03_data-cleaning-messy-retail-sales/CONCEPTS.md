@@ -529,13 +529,28 @@ No milestone needs this part, and it doesn't count in the evaluation. It's for t
 | K01 | Tea pot (10), Teapot (10) |
 | T31 | Mint 50g (23) |
 
-(a) How many *codes* break the rule? How many *rows* belong to these codes? How many rows would you have to change *at least*, so that the rule holds? (b) What does each of the three numbers tell a reader, and which one belongs in the quality report? (c) Look at the two rows "Green Tea 10g" again. Why could it be wrong to correct the name? Which column helps you to decide?
+1. How many *codes* break the rule? How many *rows* belong to these codes? How many rows would you have to change *at least*, so that the rule holds?
+2. What does each of the three numbers tell a reader, and which one belongs in the quality report?
+3. Look at the two rows "Green Tea 10g" again. Why could it be wrong to correct the name? Which column helps you to decide?
 
-**✏️ Exercise 2.2** · *Milestone 2 · optional* — **How many dates do you need?** A file contains dates such as 03/04/2026, and nobody knows whether the day or the month comes first. (a) For how many of the 365 days are both readings possible? (b) Assume that the dates are independent and spread evenly over the year. With which probability do 5 dates still leave the question open? (c) A file with 1,000 orders contains no number above 12 in either position. How can that happen? How can you decide anyway?
+**✏️ Exercise 2.2** · *Milestone 2 · optional* — **How many dates do you need?** A file contains dates such as 03/04/2026, and nobody knows whether the day or the month comes first.
 
-**💻 Exercise 2.3** · *Milestone 2 · optional* — **Lost cents.** (a) Add 0.10 € a thousand times in a loop and compare the result with 100 €. (b) Of the 100 possible endings from .00 to .99, how many can a computer store exactly as a decimal number? Think before you test it: which fractions have finitely many binary digits? (c) A check stops the program if the lines of an order don't add up *exactly* to its total. What will happen, and how do you repair the check?
+1. For how many of the 365 days are both readings possible?
+2. Assume that the dates are independent and spread evenly over the year. With which probability do 5 dates still leave the question open?
+3. A file with 1,000 orders contains no number above 12 in either position. How can that happen? How can you decide anyway?
 
-**✏️ Exercise 3.2** · *Milestone 3 · optional* — **Two good steps, one bad pair.** (a) Which of these steps are idempotent: lower case; remove the spaces at the edges; remove the last character; write "ID-" in front of the number; fill the gaps with the mean of the column? (b) An old system can only store 10 characters. So the shop uses this normal form: first remove the spaces at the edges, then cut after 10 characters. Apply it twice to "Green Tea 100g". What do you notice, although both steps are idempotent? (c) Repair it. (d) Why is it still a bad normal form?
+**💻 Exercise 2.3** · *Milestone 2 · optional* — **Lost cents.**
+
+1. Add 0.10 € a thousand times in a loop and compare the result with 100 €.
+2. Of the 100 possible endings from .00 to .99, how many can a computer store exactly as a decimal number? Think before you test it: which fractions have finitely many binary digits?
+3. A check stops the program if the lines of an order don't add up *exactly* to its total. What will happen, and how do you repair the check?
+
+**✏️ Exercise 3.2** · *Milestone 3 · optional* — **Two good steps, one bad pair.**
+
+1. Which of these steps are idempotent: lower case; remove the spaces at the edges; remove the last character; write "ID-" in front of the number; fill the gaps with the mean of the column?
+2. An old system can only store 10 characters. So the shop uses this normal form: first remove the spaces at the edges, then cut after 10 characters. Apply it twice to "Green Tea 100g". What do you notice, although both steps are idempotent?
+3. Repair it.
+4. Why is it still a bad normal form?
 
 **✏️ Exercise 4.3** · *Milestone 4 · optional* — **Which gap hurts most?** Three columns have gaps. Later, the shop finds the missing values on paper:
 
@@ -545,9 +560,13 @@ No milestone needs this part, and it doesn't count in the evaluation. It's for t
 | Packs per order | 30 % | 5 | 4 |
 | Delivery time | 10 % | 50 h | 90 h |
 
-(a) How wrong is each mean if you simply delete the gaps? Compare the errors with the true means. (b) What do you think of the rule "below 5 % gaps, you can delete without looking"? (c) What could be the reason for the gaps in the order value? How could you have become suspicious *without* the paper?
+1. How wrong is each mean if you simply delete the gaps? Compare the errors with the true means.
+2. What do you think of the rule "below 5 % gaps, you can delete without looking"?
+3. What could be the reason for the gaps in the order value? How could you have become suspicious *without* the paper?
 
-**✏️ Exercise 5.3** · *Milestone 5 · optional* — **What does the pattern catch?** The shop has these products: Test order, Probe pack Earl Grey, Microprobe thermometer, Gift card, Giftbox Darjeeling, Ginger tea gift edition, Iced tea, Tea pot, Mint 50g, Latest Harvest 100 g. (a) Write down by hand what each pattern finds (upper and lower case don't matter):
+**✏️ Exercise 5.3** · *Milestone 5 · optional* — **What does the pattern catch?** The shop has these products: Test order, Probe pack Earl Grey, Microprobe thermometer, Gift card, Giftbox Darjeeling, Ginger tea gift edition, Iced tea, Tea pot, Mint 50g, Latest Harvest 100 g.
+
+1. Write down by hand what each pattern finds (upper and lower case don't matter):
 
 - `^(test|probe)`
 - `^test|probe`
@@ -555,19 +574,46 @@ No milestone needs this part, and it doesn't count in the evaluation. It's for t
 - `\bgift\b`
 - `[0-9]+ ?g$`
 
-(b) "Probe" is the German word for a sample. The shop wants to remove test orders and samples, and nothing else. Which pattern would you use, and what do you still have to do each time new data arrives? (c) "Mint 0.05 kg" should also count as a name with a weight. Describe in words what the last pattern has to allow.
+2. "Probe" is the German word for a sample. The shop wants to remove test orders and samples, and nothing else. Which pattern would you use, and what do you still have to do each time new data arrives?
+3. "Mint 0.05 kg" should also count as a name with a weight. Describe in words what the last pattern has to allow.
 
-**✏️ Exercise 5.4** · *Milestone 5 · optional* — **Returns without a partner.** Customer 23 bought and returned the same tea, in this order: +2, +3, −5, +4, −1, −6. (a) Which returns find a partner with the rule from Section 5.1? (b) Nobody can return more than they have bought so far. Turn this sentence into a rule that you can calculate, and use it here. (c) One return breaks your rule. Name three harmless reasons for it. (d) All six quantities add up to −3. What does that do to a list of the best-selling products?
+**✏️ Exercise 5.4** · *Milestone 5 · optional* — **Returns without a partner.** Customer 23 bought and returned the same tea, in this order: +2, +3, −5, +4, −1, −6.
 
-**✏️ Exercise 6.2** · *Milestone 6 · optional* — **Words in another order.** (a) "assam black" and "black assam" have an edit distance of 10. Which additional step in the normal form makes them equal? (b) Is this step idempotent? (c) Find two *different* drinks or sweets that your step would merge by mistake. (d) How would you notice such a mistake in the table?
+1. Which returns find a partner with the rule from Section 5.1?
+2. Nobody can return more than they have bought so far. Turn this sentence into a rule that you can calculate, and use it here.
+3. One return breaks your rule. Name three harmless reasons for it.
+4. All six quantities add up to −3. What does that do to a list of the best-selling products?
 
-**✏️ Exercise 6.3** · *Milestone 6 · optional* — **Too many pairs.** A shop has 1,000 different names with 30 letters each. (a) How many pairs of names are there, and how many fields do you have to fill in the tables of Section 6.2 to compare them all? (b) Somebody suggests comparing only names with the same first letter. Assume 20 first letters with 50 names each. How many pairs are left? (c) Which typos do you miss now? Find a way to catch most of them without comparing everything.
+**✏️ Exercise 6.2** · *Milestone 6 · optional* — **Words in another order.**
 
-**✏️ Exercise 7.2** · *Milestone 7 · optional* — **Everything passes, everything is wrong.** A validation function has four checks: no price is missing, all prices are above 0, all quantities are at least 1, and the table has between 900 and 1,000 rows. (a) Invent three tables that pass all four checks and are worthless anyway. (b) Write one additional check for each of them. (c) Which kind of error can *no* check inside the table find? What do you need for it?
+1. "assam black" and "black assam" have an edit distance of 10. Which additional step in the normal form makes them equal?
+2. Is this step idempotent?
+3. Find two *different* drinks or sweets that your step would merge by mistake.
+4. How would you notice such a mistake in the table?
 
-**💻 Exercise 7.3** · *Milestone 7 · optional* — **Break it on purpose.** Invent a clean table with 500 order lines: 10 products, each with its own code, name and price, and quantities from 1 to 5. Write checks for it. Then write a function that damages one random cell in one of four ways: it empties the cell, makes the number negative, multiplies it by 100, or swaps it with the cell of another row in the same column. (a) Predict which kinds of damage your checks find. (b) Damage a fresh copy a few hundred times per kind and count. (c) Which damage do your checks never find, and why?
+**✏️ Exercise 6.3** · *Milestone 6 · optional* — **Too many pairs.** A shop has 1,000 different names with 30 letters each.
 
-**✏️ Exercise 8.2** · *Milestone 8 · optional* — **Three problems at once.** Of 1,000 rows, 60 are copies, 50 have no price and 40 have no date. 15 are copies without a price, 10 are copies without a date, 8 have neither price nor date, and 3 have all three problems. (a) How many rows have at least one problem? Extend the formula from Section 8.2 to three groups. (b) How many have exactly one problem? (c) You remove first the copies, then the rows without a price, then those without a date. Write the three lines of the log.
+1. How many pairs of names are there, and how many fields do you have to fill in the tables of Section 6.2 to compare them all?
+2. Somebody suggests comparing only names with the same first letter. Assume 20 first letters with 50 names each. How many pairs are left?
+3. Which typos do you miss now? Find a way to catch most of them without comparing everything.
+
+**✏️ Exercise 7.2** · *Milestone 7 · optional* — **Everything passes, everything is wrong.** A validation function has four checks: no price is missing, all prices are above 0, all quantities are at least 1, and the table has between 900 and 1,000 rows.
+
+1. Invent three tables that pass all four checks and are worthless anyway.
+2. Write one additional check for each of them.
+3. Which kind of error can *no* check inside the table find? What do you need for it?
+
+**💻 Exercise 7.3** · *Milestone 7 · optional* — **Break it on purpose.** Invent a clean table with 500 order lines: 10 products, each with its own code, name and price, and quantities from 1 to 5. Write checks for it. Then write a function that damages one random cell in one of four ways: it empties the cell, makes the number negative, multiplies it by 100, or swaps it with the cell of another row in the same column.
+
+1. Predict which kinds of damage your checks find.
+2. Damage a fresh copy a few hundred times per kind and count.
+3. Which damage do your checks never find, and why?
+
+**✏️ Exercise 8.2** · *Milestone 8 · optional* — **Three problems at once.** Of 1,000 rows, 60 are copies, 50 have no price and 40 have no date. 15 are copies without a price, 10 are copies without a date, 8 have neither price nor date, and 3 have all three problems.
+
+1. How many rows have at least one problem? Extend the formula from Section 8.2 to three groups.
+2. How many have exactly one problem?
+3. You remove first the copies, then the rows without a price, then those without a date. Write the three lines of the log.
 
 ## Extra hard
 

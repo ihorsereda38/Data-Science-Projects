@@ -663,9 +663,17 @@ No milestone needs this part, and it doesn't count in the evaluation. It's for t
 | 25 to 50 | 80 | 8 |
 | over 50 | 60 | 24 |
 
-(a) Calculate the three rates. Is the age a useful column? (b) Write −1, 0 and 1 for the three groups and fit a logistic regression with this single column. Which coefficient does it get? Use the two conditions from Section 3.5. (c) Somebody reads the table of coefficients and writes: "The age has no influence." What went wrong, and which plot would have prevented it? (d) Name two ways to give the age to the model so that it can use it.
+1. Calculate the three rates. Is the age a useful column?
+2. Write −1, 0 and 1 for the three groups and fit a logistic regression with this single column. Which coefficient does it get? Use the two conditions from Section 3.5.
+3. Somebody reads the table of coefficients and writes: "The age has no influence." What went wrong, and which plot would have prevented it?
+4. Name two ways to give the age to the model so that it can use it.
 
-**✏️ Exercise 2.2** · *Milestone 2 · optional* — **Who pays the rent?** The model for the six members in Section 3 is $z = 3.04 - 1.214 \cdot \text{visits}$. The visits have the mean 2.5 and the standard deviation 1.71. (a) Somebody scales the visits first. Which two coefficients give exactly the same predictions as before? (b) Somebody else counts the visits per *year*, so all values are 52 times as large. Which coefficient does the same model have now? (c) In Section 3.7, a coefficient $b$ pays the rent $b^2/2$ (with $C = 1$). Calculate the rent for the three versions. (d) So what does a penalty do to a feature with large numbers, and what to one with small numbers? Why is scaling more than a question of taste here?
+**✏️ Exercise 2.2** · *Milestone 2 · optional* — **Who pays the rent?** The model for the six members in Section 3 is $z = 3.04 - 1.214 \cdot \text{visits}$. The visits have the mean 2.5 and the standard deviation 1.71.
+
+1. Somebody scales the visits first. Which two coefficients give exactly the same predictions as before?
+2. Somebody else counts the visits per *year*, so all values are 52 times as large. Which coefficient does the same model have now?
+3. In Section 3.7, a coefficient $b$ pays the rent $b^2/2$ (with $C = 1$). Calculate the rent for the three versions.
+4. So what does a penalty do to a feature with large numbers, and what to one with small numbers? Why is scaling more than a question of taste here?
 
 **✏️ Exercise 3.4** · *Milestone 3 · optional* — **What the conditions promise.** A model knows two columns, "monthly contract" and "joined in January". It has an intercept and one coefficient for each of them. For the four groups it predicts:
 
@@ -676,27 +684,80 @@ No milestone needs this part, and it doesn't count in the evaluation. It's for t
 | Monthly | other | 100 | 32 | 34.3 |
 | Monthly | January | 20 | 16 | 13.7 |
 
-(a) Add up the last two columns: for all members, for all monthly contracts, and for everybody who joined in January. What do you notice? Which condition from Section 3.5 is behind each result? (b) But in the single groups, the model is wrong. Why can't it do better? (c) Which additional column would repair all four groups at once? (d) A colleague says: "In total, the model predicts exactly as many cancellations as really happened. So it's a good model." Invent a useless model that can say the same.
+1. Add up the last two columns: for all members, for all monthly contracts, and for everybody who joined in January. What do you notice? Which condition from Section 3.5 is behind each result?
+2. But in the single groups, the model is wrong. Why can't it do better?
+3. Which additional column would repair all four groups at once?
+4. A colleague says: "In total, the model predicts exactly as many cancellations as really happened. So it's a good model." Invent a useless model that can say the same.
 
-**💻 Exercise 3.5** · *Milestone 3 · optional* — **How long may a step be?** Take the six members with the visits counted from the middle, and a single slope $b$. Start at 0 and walk as in Section 3.6: always go "step size times the sum". (a) Try the step sizes 0.1, 0.5, 1.5, 1.7 and 3. How many steps do you need until the slope stays close to −1.214 (within 0.005)? (b) What happens with 1.7 and with 3? (c) Close to the minimum, the sum is about "curvature times distance to the minimum". Show with this sentence that the step size must be smaller than 2/curvature, and calculate the limit. (d) Now walk with Newton steps, but start at −3 instead of 0. What happens? Does it contradict the sentence "there is only one minimum"?
+**💻 Exercise 3.5** · *Milestone 3 · optional* — **How long may a step be?** Take the six members with the visits counted from the middle, and a single slope $b$. Start at 0 and walk as in Section 3.6: always go "step size times the sum".
 
-**✏️ Exercise 3.6** · *Milestone 3 · optional* — **Why not squared errors?** You could also give the S-curve the loss from project 04, $(p - y)^2$. (a) Calculate its derivative with respect to the score $z$. (Exercise 3.2 helps.) (b) A member stayed, so $y = 0$. Calculate this derivative and the one of the log-loss for the predictions 50 %, 88 % and 99.3 %. (c) A model is completely sure and completely wrong. Which of the two losses corrects it, and what does the other one do? (d) What does that mean for the walk to the minimum?
+1. Try the step sizes 0.1, 0.5, 1.5, 1.7 and 3. How many steps do you need until the slope stays close to −1.214 (within 0.005)?
+2. What happens with 1.7 and with 3?
+3. Close to the minimum, the sum is about "curvature times distance to the minimum". Show with this sentence that the step size must be smaller than 2/curvature, and calculate the limit.
+4. Now walk with Newton steps, but start at −3 instead of 0. What happens? Does it contradict the sentence "there is only one minimum"?
 
-**✏️ Exercise 4.3** · *Milestone 4 · optional* — **Red, yellow, green.** The people at the front desk don't like percentages. So the ten members from Section 4 get colours: red from 60 % on, yellow from 30 % on, green below that. (a) Calculate the AUC of the colours. If both people of a pair have the same colour, the pair counts half. Why is that fair? (b) The result is *higher* than the 0.83 for the percentages. How can a score with less information be better? (c) Now there are only two colours: red from 50 % on, otherwise green. Calculate the AUC again. Show that it's the mean of two shares: leaving members who are red, and staying members who are green. (d) Somebody gives the AUC function the yes/no predictions of a model instead of the probabilities. What do they get?
+**✏️ Exercise 3.6** · *Milestone 3 · optional* — **Why not squared errors?** You could also give the S-curve the loss from project 04, $(p - y)^2$.
 
-**✏️ Exercise 5.3** · *Milestone 5 · optional* — **What is a model worth?** Suppose that the probabilities in Section 7.2 are exactly right: 100 members with 10 %, 60 with 30 % and 40 with 70 %. A miss costs 40 €, a false alarm 10 €. (a) Calculate the expected costs if the gym calls nobody, everybody, or everybody from 20 % on. (b) Without a model, the gym would take the better one of the first two. So how much is the model worth for these 200 members? (c) There's only time for 50 calls. Whom do you call, and what does the lack of time cost? (d) What would a perfect prediction be worth? Which share of it does this model reach?
+1. Calculate its derivative with respect to the score $z$. (Exercise 3.2 helps.)
+2. A member stayed, so $y = 0$. Calculate this derivative and the one of the log-loss for the predictions 50 %, 88 % and 99.3 %.
+3. A model is completely sure and completely wrong. Which of the two losses corrects it, and what does the other one do?
+4. What does that mean for the walk to the minimum?
 
-**💻 Exercise 5.4** · *Milestone 5 · optional* · 🔁 — **How lucky is the best one?** Back to the coins from Section 5.2. (a) Simulate the best result among 10, 100 and 1,000 people with 20 flips each. (b) And among 100 people with 200 flips each. What helps more against a lucky winner, fewer people or more flips? (c) Now the hundred people *share* 18 of their 20 flips, and only the last two are their own. Predict the best result before you simulate it. (d) A gym tries the thresholds 30 %, 31 %, 32 % and so on. Are these more like the people in (a) or like those in (c)?
+**✏️ Exercise 4.3** · *Milestone 4 · optional* — **Red, yellow, green.** The people at the front desk don't like percentages. So the ten members from Section 4 get colours: red from 60 % on, yellow from 30 % on, green below that.
 
-**✏️ Exercise 6.3** · *Milestone 6 · optional* · 🔁 — **Two ways to say "more often".** (a) Calculate the odds ratio and the ratio of the rates for three changes: 1 % → 3 %, 10 % → 40 %, 60 % → 90 %. (b) When are both almost the same? Show it with the formula for the odds. (c) Now describe the second change by the people who *stay*: 90 % → 60 %. What happens to both numbers? (d) A newspaper reads "odds ratio 6" and writes "six times as likely". For which kind of event is that almost right, and for which is it impossible?
+1. Calculate the AUC of the colours. If both people of a pair have the same colour, the pair counts half. Why is that fair?
+2. The result is *higher* than the 0.83 for the percentages. How can a score with less information be better?
+3. Now there are only two colours: red from 50 % on, otherwise green. Calculate the AUC again. Show that it's the mean of two shares: leaving members who are red, and staying members who are green.
+4. Somebody gives the AUC function the yes/no predictions of a model instead of the probabilities. What do they get?
 
-**✏️ Exercise 6.4** · *Milestone 6 · optional* — **Trading coefficients.** Take the model from Section 8.1: $z = -1.0 + 1.8 \cdot M - 0.6 \cdot V + 0.7 \cdot J$. (a) How many more visits per week make up for a monthly contract? (b) By which factor do the odds change if somebody comes twice more per week? (c) Compare a member with "monthly contract, joined in January" with one with "yearly contract, joined in May" and equally many visits. Calculate the odds ratio in two ways. (d) Somebody uses a column for the *yearly* contract instead of the monthly one. Which coefficient does it get? What happens to the intercept and to the predictions?
+**✏️ Exercise 5.3** · *Milestone 5 · optional* — **What is a model worth?** Suppose that the probabilities in Section 7.2 are exactly right: 100 members with 10 %, 60 with 30 % and 40 with 70 %. A miss costs 40 €, a false alarm 10 €.
 
-**✏️ Exercise 7.3** · *Milestone 7 · optional* — **Copies.** Instead of using weights, somebody copies rows: every member who cancelled appears three times in the table. (a) They copy first and split into training and test data afterwards. What is wrong with the test? Think of a model that simply remembers all rows. (b) What would be the right order? Should the test rows be copied as well? (c) Somebody copies *all* rows ten times. What happens to the coefficients (without a penalty), and what to their standard errors ([project 04, Section 7.1](../04_linear-regression-house-prices/CONCEPTS.md))? (d) 56 people have cancelled. After copying, the table contains 168 of them. How many people can the model learn from?
+1. Calculate the expected costs if the gym calls nobody, everybody, or everybody from 20 % on.
+2. Without a model, the gym would take the better one of the first two. So how much is the model worth for these 200 members?
+3. There's only time for 50 calls. Whom do you call, and what does the lack of time cost?
+4. What would a perfect prediction be worth? Which share of it does this model reach?
 
-**✏️ Exercise 7.4** · *Milestone 7 · optional* · 🔁 — **The model moves.** The model was trained in a gym where 28 % cancel. Now a second gym uses it, where only 10 % cancel. Otherwise people are alike: those who leave look like the leaving members of the first gym, and those who stay look like the staying ones. (a) Calculate the odds of cancelling for a random member in both gyms. By which factor do they differ? (b) For a member of the second gym, the model says 40 %. What is the right probability? What about 20 % and 90 %? (c) The second gym wants to call everybody from 20 % on. To which number of the *old* model does that correspond? (d) What do you have to know about the second gym for this correction, and what don't you have to know?
+**💻 Exercise 5.4** · *Milestone 5 · optional* · 🔁 — **How lucky is the best one?** Back to the coins from Section 5.2.
 
-**✏️ Exercise 8.2** · *Milestone 8 · optional* — **Compared with whom?** In Section 8.1, Eva's three visits contribute −1.8, as much as her contract. But nearly everybody comes sometimes. So compare her with a *typical* member: 60 % have a monthly contract, 2.5 visits are average, and 20 % joined in January. (a) Put these averages into the model. Which score and which probability do you get? (b) For each feature, calculate how much Eva differs from the typical member: coefficient times (her value − average). Check that the typical score plus the three differences gives Eva's score. (c) What speaks most strongly for Eva leaving now? What has become of her visits? (d) Both tables are right. Which one would you give to the person who calls her?
+1. Simulate the best result among 10, 100 and 1,000 people with 20 flips each.
+2. And among 100 people with 200 flips each. What helps more against a lucky winner, fewer people or more flips?
+3. Now the hundred people *share* 18 of their 20 flips, and only the last two are their own. Predict the best result before you simulate it.
+4. A gym tries the thresholds 30 %, 31 %, 32 % and so on. Are these more like the people in (1) or like those in (3)?
+
+**✏️ Exercise 6.3** · *Milestone 6 · optional* · 🔁 — **Two ways to say "more often".**
+
+1. Calculate the odds ratio and the ratio of the rates for three changes: 1 % → 3 %, 10 % → 40 %, 60 % → 90 %.
+2. When are both almost the same? Show it with the formula for the odds.
+3. Now describe the second change by the people who *stay*: 90 % → 60 %. What happens to both numbers?
+4. A newspaper reads "odds ratio 6" and writes "six times as likely". For which kind of event is that almost right, and for which is it impossible?
+
+**✏️ Exercise 6.4** · *Milestone 6 · optional* — **Trading coefficients.** Take the model from Section 8.1: $z = -1.0 + 1.8 \cdot M - 0.6 \cdot V + 0.7 \cdot J$.
+
+1. How many more visits per week make up for a monthly contract?
+2. By which factor do the odds change if somebody comes twice more per week?
+3. Compare a member with "monthly contract, joined in January" with one with "yearly contract, joined in May" and equally many visits. Calculate the odds ratio in two ways.
+4. Somebody uses a column for the *yearly* contract instead of the monthly one. Which coefficient does it get? What happens to the intercept and to the predictions?
+
+**✏️ Exercise 7.3** · *Milestone 7 · optional* — **Copies.** Instead of using weights, somebody copies rows: every member who cancelled appears three times in the table.
+
+1. They copy first and split into training and test data afterwards. What is wrong with the test? Think of a model that simply remembers all rows.
+2. What would be the right order? Should the test rows be copied as well?
+3. Somebody copies *all* rows ten times. What happens to the coefficients (without a penalty), and what to their standard errors ([project 04, Section 7.1](../04_linear-regression-house-prices/CONCEPTS.md))?
+4. 56 people have cancelled. After copying, the table contains 168 of them. How many people can the model learn from?
+
+**✏️ Exercise 7.4** · *Milestone 7 · optional* · 🔁 — **The model moves.** The model was trained in a gym where 28 % cancel. Now a second gym uses it, where only 10 % cancel. Otherwise people are alike: those who leave look like the leaving members of the first gym, and those who stay look like the staying ones.
+
+1. Calculate the odds of cancelling for a random member in both gyms. By which factor do they differ?
+2. For a member of the second gym, the model says 40 %. What is the right probability? What about 20 % and 90 %?
+3. The second gym wants to call everybody from 20 % on. To which number of the *old* model does that correspond?
+4. What do you have to know about the second gym for this correction, and what don't you have to know?
+
+**✏️ Exercise 8.2** · *Milestone 8 · optional* — **Compared with whom?** In Section 8.1, Eva's three visits contribute −1.8, as much as her contract. But nearly everybody comes sometimes. So compare her with a *typical* member: 60 % have a monthly contract, 2.5 visits are average, and 20 % joined in January.
+
+1. Put these averages into the model. Which score and which probability do you get?
+2. For each feature, calculate how much Eva differs from the typical member: coefficient times (her value − average). Check that the typical score plus the three differences gives Eva's score.
+3. What speaks most strongly for Eva leaving now? What has become of her visits?
+4. Both tables are right. Which one would you give to the person who calls her?
 
 ## Extra hard
 

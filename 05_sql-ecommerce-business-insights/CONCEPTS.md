@@ -723,25 +723,74 @@ INSERT INTO items VALUES
   (104, 'Soil', 3, 6);
 ```
 
-**✏️ Exercise 1.2** · *Milestone 1 · optional* — **Keys on probation.** Take the seven rows of `items`. (a) There are six pairs of columns. Test each pair with the counting trick from Section 1.3. Which pairs are different in every row? (b) Only one of them is really a key. Invent orders that could come in tomorrow and that break the others. (c) So what can the counting test prove, and what can't it? (d) A customer orders one fern at the normal price and a second one at half price, in the same order. What does the key (order, product) say to that? How would you change the table?
+**✏️ Exercise 1.2** · *Milestone 1 · optional* — **Keys on probation.** Take the seven rows of `items`.
 
-**✏️ Exercise 2.3** · *Milestone 2 · optional* — **Everybody except the unknown.** (a) How many customers does `WHERE city = 'Berlin' OR city <> 'Berlin'` return? Why not all four? (b) `WHERE id IN (2, NULL)` returns Ben. What does `WHERE id NOT IN (2, NULL)` return? Write it as "id is not 2 AND id is not NULL" and think with the three answers true, false and unknown. (c) Somebody looks for customers without an order: `WHERE id NOT IN (SELECT customer_id FROM orders)`. This works, until a guest without a customer number places an order. What happens then, and why is that dangerous? (d) Name two ways to ask the question safely.
+1. There are six pairs of columns. Test each pair with the counting trick from Section 1.3. Which pairs are different in every row?
+2. Only one of them is really a key. Invent orders that could come in tomorrow and that break the others.
+3. So what can the counting test prove, and what can't it?
+4. A customer orders one fern at the normal price and a second one at half price, in the same order. What does the key (order, product) say to that? How would you change the table?
 
-**✏️ Exercise 2.4** · *Milestone 2 · optional* — **The busiest weekday.** A shop counts its orders per weekday, from Monday, 2 March, to Tuesday, 31 March 2026. (a) Suppose it gets exactly 10 orders every single day. Which numbers does the query show, and which weekdays seem to be the best? (b) What would be a fair number? (c) The shop was closed on two Sundays. You want to divide by the number of different days in `orders`. What goes wrong? Where can you get the right denominator? (d) How large can the mistake in (a) be if you have two years of data?
+**✏️ Exercise 2.3** · *Milestone 2 · optional* — **Everybody except the unknown.**
 
-**✏️ Exercise 3.3** · *Milestone 3 · optional* — **Bought together.** Which products are often in the same order? You join `items` with *itself*: every line meets every line of the same order. (a) How many rows do you get? Find a formula for orders with $n_1, n_2, \dots$ lines. (b) Which of these rows are useless? How many remain with the additional condition `a.product <> b.product`, and how many with `a.product < b.product`? (c) Count the pairs. Which one is the most frequent? (d) Fern and pot are together in 2 of 4 orders. How many common orders would you expect if they had nothing to do with each other? What would you need before you put both on one shelf?
+1. How many customers does `WHERE city = 'Berlin' OR city <> 'Berlin'` return? Why not all four?
+2. `WHERE id IN (2, NULL)` returns Ben. What does `WHERE id NOT IN (2, NULL)` return? Write it as "id is not 2 AND id is not NULL" and think with the three answers true, false and unknown.
+3. Somebody looks for customers without an order: `WHERE id NOT IN (SELECT customer_id FROM orders)`. This works, until a guest without a customer number places an order. What happens then, and why is that dangerous?
+4. Name two ways to ask the question safely.
 
-**✏️ Exercise 4.3** · *Milestone 4 · optional* — **Average growth.** The number of orders grows by 50 %, then falls by 20 %, then grows by 25 %. (a) What is the factor for all three months together? (b) Somebody reports "on average +18 % per month", the mean of the three numbers. Start with 100 orders and apply this growth three times. Where do you end, and where did the shop really end? (c) Which constant growth per month leads to the right number? (d) Why is the ordinary mean always too high if the growth wobbles? Test it with +50 % and −50 %.
+**✏️ Exercise 2.4** · *Milestone 2 · optional* — **The busiest weekday.** A shop counts its orders per weekday, from Monday, 2 March, to Tuesday, 31 March 2026.
 
-**✏️ Exercise 4.4** · *Milestone 4 · optional* — **Three rows aren't three months.** Orders per month: January 90, February 120, March 60, April 150, June 90. In May the shop was closed, so there's no row. Somebody smooths the numbers with a window over "this row and the two rows before it" (`ROWS 2 PRECEDING`) and takes the average. (a) Fill in the five results. (b) Which of them aren't averages over three months in a row? What do they contain instead? (c) What is the right value for June if May had 0 orders? What if the May export has only got lost? (d) Which table do you need so that every month has a row *before* you use the window? How do you join it?
+1. Suppose it gets exactly 10 orders every single day. Which numbers does the query show, and which weekdays seem to be the best?
+2. What would be a fair number?
+3. The shop was closed on two Sundays. You want to divide by the number of different days in `orders`. What goes wrong? Where can you get the right denominator?
+4. How large can the mistake in (1) be if you have two years of data?
 
-**✏️ Exercise 5.3** · *Milestone 5 · optional* — **Equally loyal, and still different.** In two shops, the customers behave in exactly the same way: 30 % come back one month after their first purchase, and 20 % after two months. Shop A wins 100 new customers every month. Shop B grows and wins 100, 200 and 400. (a) Which share of the customers in the third month are returning customers, in A and in B? (b) What do the two cohort tables look like? (c) Shop B writes to its investors: "The share of loyal customers has halved compared with shop A. We have to do something." What do you answer? (d) How could a shop push this share to 100 % as quickly as possible? What does that tell you about the number?
+**✏️ Exercise 3.3** · *Milestone 3 · optional* — **Bought together.** Which products are often in the same order? You join `items` with *itself*: every line meets every line of the same order.
 
-**✏️ Exercise 5.4** · *Milestone 5 · optional* — **The wonderful new customers.** In a shop, every customer comes back in each later month with a probability of 10 %, and the months are independent. But the query has lost everybody who never came back (first decision in Section 5.3). (a) A cohort has 9 later months. Which share of it has come back at least once? (b) So which monthly rate does the query show for this cohort instead of 10 %? (c) Calculate the same for cohorts with 5, 2 and 1 later months. (d) Which story does a manager read from this table? Which simple check would have exposed the mistake?
+1. How many rows do you get? Find a formula for orders with $n_1, n_2, \dots$ lines.
+2. Which of these rows are useless? How many remain with the additional condition `a.product <> b.product`, and how many with `a.product < b.product`?
+3. Count the pairs. Which one is the most frequent?
+4. Fern and pot are together in 2 of 4 orders. How many common orders would you expect if they had nothing to do with each other? What would you need before you put both on one shelf?
 
-**💻 Exercise 6.2** · *Milestone 6 · optional* — **Last year's best customers.** Invent 1,000 customers who are all alike: each of them buys once a year on average, always for the same price, and only chance decides how often (Poisson distribution). (a) Which share of the first year's sales comes from the best 10 % of the buyers? (b) Follow *the same people* into the second year. Predict their share before you calculate it. (c) Repeat everything with customers who are really different: give each one a personal rate, for example from a gamma distribution with the shape 0.5 and the mean 1. (d) What does the second year tell you that the Pareto curve of one year can't?
+**✏️ Exercise 4.3** · *Milestone 4 · optional* — **Average growth.** The number of orders grows by 50 %, then falls by 20 %, then grows by 25 %.
 
-**✏️ Exercise 7.3** · *Milestone 7 · optional* — **A phone book with two columns.** A phone book is sorted by family name, and by first name within the same family name. An index on two columns, (customer_id, day), works in the same way. (a) Which of these questions can use it: all orders of customer 5; the orders of customer 5 in March; all orders of one day; the newest order of customer 5? (b) Why isn't an index on (day, customer_id) the same thing? For which of the four questions is it better? (c) A table of trials has the columns person, session and trial. Your decoder always asks for "all trials of person 7 in session 2, in the right order". Which index fits?
+1. What is the factor for all three months together?
+2. Somebody reports "on average +18 % per month", the mean of the three numbers. Start with 100 orders and apply this growth three times. Where do you end, and where did the shop really end?
+3. Which constant growth per month leads to the right number?
+4. Why is the ordinary mean always too high if the growth wobbles? Test it with +50 % and −50 %.
+
+**✏️ Exercise 4.4** · *Milestone 4 · optional* — **Three rows aren't three months.** Orders per month: January 90, February 120, March 60, April 150, June 90. In May the shop was closed, so there's no row. Somebody smooths the numbers with a window over "this row and the two rows before it" (`ROWS 2 PRECEDING`) and takes the average.
+
+1. Fill in the five results.
+2. Which of them aren't averages over three months in a row? What do they contain instead?
+3. What is the right value for June if May had 0 orders? What if the May export has only got lost?
+4. Which table do you need so that every month has a row *before* you use the window? How do you join it?
+
+**✏️ Exercise 5.3** · *Milestone 5 · optional* — **Equally loyal, and still different.** In two shops, the customers behave in exactly the same way: 30 % come back one month after their first purchase, and 20 % after two months. Shop A wins 100 new customers every month. Shop B grows and wins 100, 200 and 400.
+
+1. Which share of the customers in the third month are returning customers, in A and in B?
+2. What do the two cohort tables look like?
+3. Shop B writes to its investors: "The share of loyal customers has halved compared with shop A. We have to do something." What do you answer?
+4. How could a shop push this share to 100 % as quickly as possible? What does that tell you about the number?
+
+**✏️ Exercise 5.4** · *Milestone 5 · optional* — **The wonderful new customers.** In a shop, every customer comes back in each later month with a probability of 10 %, and the months are independent. But the query has lost everybody who never came back (first decision in Section 5.3).
+
+1. A cohort has 9 later months. Which share of it has come back at least once?
+2. So which monthly rate does the query show for this cohort instead of 10 %?
+3. Calculate the same for cohorts with 5, 2 and 1 later months.
+4. Which story does a manager read from this table? Which simple check would have exposed the mistake?
+
+**💻 Exercise 6.2** · *Milestone 6 · optional* — **Last year's best customers.** Invent 1,000 customers who are all alike: each of them buys once a year on average, always for the same price, and only chance decides how often (Poisson distribution).
+
+1. Which share of the first year's sales comes from the best 10 % of the buyers?
+2. Follow *the same people* into the second year. Predict their share before you calculate it.
+3. Repeat everything with customers who are really different: give each one a personal rate, for example from a gamma distribution with the shape 0.5 and the mean 1.
+4. What does the second year tell you that the Pareto curve of one year can't?
+
+**✏️ Exercise 7.3** · *Milestone 7 · optional* — **A phone book with two columns.** A phone book is sorted by family name, and by first name within the same family name. An index on two columns, (customer_id, day), works in the same way.
+
+1. Which of these questions can use it: all orders of customer 5; the orders of customer 5 in March; all orders of one day; the newest order of customer 5?
+2. Why isn't an index on (day, customer_id) the same thing? For which of the four questions is it better?
+3. A table of trials has the columns person, session and trial. Your decoder always asks for "all trials of person 7 in session 2, in the right order". Which index fits?
 
 **✏️ Exercise 8.2** · *Milestone 8 · optional* — **Both cities grow, the average falls.**
 
@@ -750,7 +799,10 @@ INSERT INTO items VALUES
 | Berlin | 200 | 60 | 200 | 62 |
 | Hamburg | 300 | 25 | 800 | 27 |
 
-(a) Calculate the average value of an order for the whole shop in both years. (b) How can it fall although it grows in both cities? (c) What would the average be in 2026 if the shares of the two cities had stayed the same? Use it to split the change of the average into two parts: "customers spend more" and "other mixture". (d) Is the shop doing badly? Which number answers that?
+1. Calculate the average value of an order for the whole shop in both years.
+2. How can it fall although it grows in both cities?
+3. What would the average be in 2026 if the shares of the two cities had stayed the same? Use it to split the change of the average into two parts: "customers spend more" and "other mixture".
+4. Is the shop doing badly? Which number answers that?
 
 ## Extra hard
 
