@@ -412,7 +412,7 @@ All three end with the same thing: a weight for each word, a sum, and a border a
 
 ![Two loss curves over the score in the right direction. The SVM's loss falls in a straight line and is exactly zero from 1 on. The loss of logistic regression is a smooth curve that gets closer and closer to zero.](img/losses.svg)
 
-Look at the right half of the picture. As soon as a note is clearly on the right side ($z > 1$), the SVM forgets it completely. Only the difficult notes near the border decide where the border lies. They're called **support vectors**. Logistic regression still listens a bit to every note, even to the clear ones.
+Look at the right half of the picture. As soon as a note is clearly on the right side ($z \gt 1$), the SVM forgets it completely. Only the difficult notes near the border decide where the border lies. They're called **support vectors**. Logistic regression still listens a bit to every note, even to the clear ones.
 
 What does this mean in practice? For texts, all three are often within one or two points of each other. The SVM gives you no probabilities, only a distance to the border. If you need probabilities, for example for a threshold with costs, it's the wrong choice.
 
@@ -626,7 +626,7 @@ For 1, draw the words as dots and the pairs as arrows. Both notes walk along the
 **🔥 Exercise 7.3** · *Milestone 7 · extra hard* — **The two fences.** A linear SVM without a constant minimizes $\frac{1}{2} \Vert w \Vert^2 + C \sum_i \max(0, 1 - y_i w^T x_i)$, with $y_i = \pm 1$.
 
 1. The distance of a point with $w^T x = 1$ from the border is $1/\Vert w \Vert$. Derive this. Why does a small $\Vert w \Vert$ mean a wide street between the two groups?
-2. Show that at the minimum, $w$ is a sum of training notes, and that notes with $y_i w^T x_i > 1$ don't appear in it.
+2. Show that at the minimum, $w$ is a sum of training notes, and that notes with $y_i w^T x_i \gt 1$ don't appear in it.
 3. You delete all notes that aren't support vectors, and train again. What happens to the border? Is the same true for logistic regression?
 4. One note lies far on the wrong side because its label is wrong. How strongly can it pull at $w$ at most? Which setting limits this?
 5. In 50,000 dimensions with 1,000 notes, a line can nearly always separate the two groups perfectly. So why is the width of the street the more important question there?

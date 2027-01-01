@@ -103,7 +103,7 @@ So a whole crossing with thousands of values becomes a single object: one ellips
 
 But not every table with three numbers is an ellipse. In each direction, so for every mixture $w$ of the sensors, the variance must be positive:
 
-$$w^T C w > 0$$
+$$w^T C w \gt 0$$
 
 Such a matrix is called **symmetric positive definite**, or SPD for short. With two sensors, it means: both variances are positive, and the determinant is positive too. The second condition only says that the correlation lies between −1 and 1.
 
