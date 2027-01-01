@@ -519,7 +519,7 @@ Remember the filters from [B01, Section 9](../B01_signals-dsp-fundamentals/CONCE
 
 **A reviewer would ask:** "Is this better than predicting the mean, and better than repeating the last wave?"
 
-**✏️ Exercise 9.1** · *Milestone 9 · core* — (a) The kiosk ($a = 0.8$, surprises with the variance 1) is 50 above its mean this week. What do you predict for the next three weeks? (b) What's the variance of the error after 1, 2 and 3 weeks, and what's the variance of the whole series ($1/(1 - a^2)$)? (c) A swing has $r = 0.98$ at 100 values per second. What share can you predict after 100 ms and after 500 ms? (d) Two people have alpha at 10 Hz, one with a peak of 1 Hz width, the other with 4 Hz. For whom can you look further ahead? (e) Your model predicts 50 ms ahead with an error that's only 5 % smaller than "always the mean". Is it a bad model, or a bad signal?
+**✏️ Exercise 9.1** · *Milestone 9 · core* — (a) The kiosk ($a = 0.8$, surprises with the variance 1) is 50 above its mean this week. What do you predict for the next three weeks? (b) What's the variance of the error after 1, 2 and 3 weeks? Compare it with the variance of the whole series, which is $1/(1 - a^2)$. (c) A swing has $r = 0.98$ at 100 values per second. What share can you predict after 100 ms and after 500 ms? (d) Two people have alpha at 10 Hz, one with a peak of 1 Hz width, the other with 4 Hz. For whom can you look further ahead? (e) Your model predicts 50 ms ahead with an error that's only 5 % smaller than "always the mean". Is it a bad model, or a bad signal?
 
 > ➡️ **Checkpoint: you now have everything for Milestone 9.** Do it, then Part C. Optional practice for later: 9.2, 🔥 9.3 and 🔥 9.4 (Part D).
 
