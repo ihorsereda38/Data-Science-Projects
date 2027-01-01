@@ -582,7 +582,7 @@ No milestone needs this part, and it doesn't count in the evaluation. It's for t
 
 ## Extra hard
 
-**🔥 Exercise 2.4** · *Milestone 2 · extra hard* — **Everything that respects the place.** A *shift* $S$ moves a row of numbers by one place: $(Sx)_i = x_{i-1}$ (at the end, it begins again at the front).
+**🔥 Exercise 2.4** · *Milestone 2 · extra hard* — **Everything that respects the place.** A *shift* $S$ moves a row of numbers by one place: $y = Sx$ means $y_i = x_{i-1}$ (at the end, it begins again at the front).
 
 1. A layer is linear if it can be written as $y = Ax$. What does it mean in words if $AS = SA$?
 2. Show: if $AS = SA$, then $A_{i+1, j+1} = A_{i, j}$ for all places. So the matrix has the same numbers along each diagonal.
