@@ -321,7 +321,7 @@ async function rich(text, from = S.id) {
     else a.replaceWith(...a.childNodes);
   }
   for (const t of page.querySelectorAll('table')) {
-    const names = [...t.querySelectorAll('th')].map(h => h.textContent);
+    const names = [...t.querySelectorAll('th')].map(h => { const c = h.cloneNode(true); c.querySelectorAll('.katex-mathml').forEach(m => m.remove()); return c.textContent; });   // a formula contains its text twice
     if (names.length > 2 && [...t.querySelectorAll('td')].some(c => c.textContent.length > 24)) t.className = 'stack';   // tables with sentences turn into lists on a phone
     for (const r of t.tBodies[0]?.rows ?? []) [...r.cells].forEach((c, i) => c.dataset.l = names[i] ?? '');
     const box = document.createElement('div');
