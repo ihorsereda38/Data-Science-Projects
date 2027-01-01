@@ -242,7 +242,7 @@ function path() {
 
 /* ---------- The project on the first page ---------- */
 const DOCS = { concepts: 'Concepts', task: 'Task', evaluation: 'Evaluation' };
-const reading = (p, x) => `First read <a class="go" href="#read/${p.id}/concepts/${x.read.match(/\d+/)?.[0] ?? ''}">${esc(and(x.read))}</a>${x.core ? `, then do exercise${x.core.includes(',') ? 's' : ''} ${esc(and(x.core))}` : ''}${x.quick ? `${x.core ? ' and' : ', then'} quickly check ${esc(and(x.quick))}` : ''}.`;
+const reading = (p, x) => `First read <a class="go" href="#read/${p.id}/concepts/${x.read.match(/\d+/)?.[0] ?? ''}">${esc(x.read.includes(',') ? `sections ${and(x.read.replaceAll('§', ''))}` : x.read.replaceAll('§', 'section '))}</a>${x.core ? `, then do exercise${x.core.includes(',') ? 's' : ''} ${esc(and(x.core))}` : ''}${x.quick ? `${x.core ? ' and' : ', then'} quickly check ${esc(and(x.quick))}` : ''}.`;
 const row = (id, n, title, body, now) => `<details id="${id}"${now ? ' open' : ''}><summary><span class="n">${n}</span><span>${title}</span></summary><div class="in">${body}</div></details>`;
 let drawn = '';
 function project() {
