@@ -566,8 +566,8 @@ Perhaps it doesn't have to be *one* model for everybody. After the last round, e
 | Model | own two kinds | all ten kinds |
 |---|---|---|
 | common | 75 % | 75 % |
-| common, then own practice | 95 % | 46 % |
-| alone from the beginning | 94 % | 19 % |
+| common + practice | 95 % | 46 % |
+| alone | 94 % | 19 % |
 
 At home, the own copy is as good as learning alone, and it still knows something about foreign forests. This is called **personalization**.
 
