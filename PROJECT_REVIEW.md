@@ -4,7 +4,9 @@
 
 > **Update 2026-12-29:** points 1, 3, 4, 8, 9 and 10 and the briefs in section 3 are fixed. In point 2, the B01 document is fixed, and 01–10 now have concept documents.
 >
-> **Still open:** the concept documents for B02 and 11–13 (point 2), your decisions about the plan (points 5–7), the grading rules, README and roadmap (section 4), your notebooks (section 5) and the repository (section 6). The eight old briefs that I still have to rewrite now say so at the top.
+> **Update 2027-01-02:** point 2 is done. Every project with a finished brief now has a concept document: 01–21, 24, 26, 27, 30–32, 34–39, 43, 48, 49 and B01–B06. The other 12 (B07–B10, 23, 25, 28, 29, 42, 45, 47, 50) get theirs together with their briefs.
+>
+> **Still open:** your decisions about the plan (points 5–7), the grading rules, README and roadmap (section 4), your notebooks (section 5) and the repository (section 6). The eight old briefs that I still have to rewrite now say so at the top.
 
 ## 1. Short answer
 
@@ -88,7 +90,7 @@ Project 12 builds on 04 from the first sentence, and 34 compares with its result
 
 - **Phase 3 is full, and B10 is its last project.** B10 is the paper reproduction for your PhD applications, which start around October 2027. If you're a few weeks late, exactly this part is missing.
 - **Phase 5 needs about 50 hours more than it has**, and its last project is the capstone.
-- **Two things aren't counted at all**, because they came later: the tests without help (about 35 hours in total) and the concept documents (3–4 hours for B01).
+- **Two things aren't counted at all**, because they came later: the tests without help (about 35 hours in total) and the concept documents. Reading them and doing the core exercises takes about 2–3 hours per project (a bit more for B01), so about 100 hours for all 42.
 
 **My suggestion:** move 19, 20 and 21 to the end of phase 2, and 39 and 42 to phase 4. Start phase 3 with B07 and B10, so B10 is done in October 2027. Phase 5 is then still about 14 hours too long, so I'd also drop 43. It's the only project there without a link to BCI. After that, phase 5 almost fits (130 of 125 hours).
 

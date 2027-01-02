@@ -87,7 +87,7 @@ Writing or rewriting project briefs (`NN_*.md`, BCI modules) is curriculum desig
 
 ## 10. Concept documents (`CONCEPTS.md`)
 
-Every project folder gets a `CONCEPTS.md` (+ `CONCEPTS_answers.md`), written one phase ahead of the learner. Reference format: [02](02_descriptive-statistics-world-happiness/CONCEPTS.md). The pilot [B01](B01_signals-dsp-fundamentals/CONCEPTS.md) still has the older, shorter style. Writing them is curriculum design (rule 9) — do it fully. Format chosen by Ihor:
+Every project folder gets a `CONCEPTS.md` (+ `CONCEPTS_answers.md`). Since January 2027, every project with a finished brief has one. The missing ones (B07–B10, 23, 25, 28, 29, 42, 45, 47 and 50) come together with their briefs. When a brief changes or gets its BCI part, update its document in the same step. Reference format: [02](02_descriptive-statistics-world-happiness/CONCEPTS.md). The pilot [B01](B01_signals-dsp-fundamentals/CONCEPTS.md) still has the older, shorter style. Writing them is curriculum design (rule 9) — do it fully. Format chosen by Ihor:
 - **Part A — Map:** the question behind each milestone, study path, prerequisite check, short reading list.
 - **Part B — Concepts:** about 70 % explanation, 30 % ✏️ exercises (answers in `CONCEPTS_answers.md`). Go deep: derive *how* things are computed (e.g. how logistic-regression coefficients are fitted), don't just name them.
 - **Explain first** (his feedback of 29 Dec 2026: no bare formulas, connect them to the topic). No formula stands alone. The order is: the question in the topic → the idea in words → the formula with every symbol named → where it comes from → an example with numbers → what it does *not* tell you → **In your project** or a 🔒 item → **In BCI**.

@@ -25,9 +25,10 @@ This curriculum is being adapted into a path towards **BCI (brain–computer int
 
 ## How to use this
 1. Read the brief fully before starting — objective, milestones, and the evaluation checklist define "done."
-2. Do the work in whatever tools you like; Python + the standard DS/ML stack is assumed throughout, but nothing stops you from substituting your own.
-3. Check yourself against the evaluation checklist and common pitfalls before moving on — the pitfalls list is often the most important part of each brief.
-4. Don't skip the "stretch goals" entirely even if you don't do them — read them, they preview where the next few projects are headed.
+2. Open `CONCEPTS.md` in the project folder. It explains the ideas behind the milestones, with pictures, invented examples and exercises. Read a section right before the milestone it belongs to. (Every project with a finished brief has one.)
+3. Do the work in whatever tools you like; Python + the standard DS/ML stack is assumed throughout, but nothing stops you from substituting your own.
+4. Check yourself against the evaluation checklist and common pitfalls before moving on — the pitfalls list is often the most important part of each brief.
+5. Don't skip the "stretch goals" entirely even if you don't do them — read them, they preview where the next few projects are headed.
 
 ## Tier 1 — Beginner (01–05)
 Foundations: reading data, descriptive statistics, cleaning, your first model, SQL.
