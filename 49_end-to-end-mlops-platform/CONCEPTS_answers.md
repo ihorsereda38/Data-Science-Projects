@@ -40,7 +40,7 @@ Try each exercise first, for 20 minutes at most. If you had to look, close this 
 
 ## 8. The year
 
-**8.1** (a) The alarm decides when to train, and a human moves the sign. 46 trainings would cost €92,000 and need 46 approvals. (b) The alarm only says "Look here!", and the exam decides. That it rejects most of them shows that it works. But if almost all the alarms come from the seasons, I can still choose a better comparison. (c) Otherwise, you can't play a year in fast motion. And if you repeat an old run, something else comes out than the first time. (d) The first one is early, but it doesn't know whether there's any harm. The second one is late, but it knows. And each of them notices changes that the other one misses, for example the brake pads.
+**8.1** (a) Not every week: that's €92,000 and 46 approvals. The alarm sounds like the right answer, and it only needs two or three approvals. But mine trained 15 times, so it costs €30,000. "Every 8 weeks" costs €10,000, needs five approvals, and was just as good here. So take the fixed plan, or first get rid of the alarms from the seasons. (b) The alarm only says "Look here!", and the exam decides. That it rejects most of them shows that it works. But if almost all the alarms come from the seasons, I can still choose a better comparison. (c) Otherwise, you can't play a year in fast motion. And if you repeat an old run, something else comes out than the first time. (d) The first one is early, but it doesn't know whether there's any harm. The second one is late, but it knows. And each of them notices changes that the other one misses, for example the brake pads.
 
 ---
 

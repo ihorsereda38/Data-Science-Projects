@@ -594,7 +594,7 @@ Two things stand out. In weeks 12 to 14, all the plans are equally bad, because 
 So were Sections 3 to 7 a waste of time? No. In my city, a training takes less than a second, and the data are never broken. But think of the sensors in Section 7.1: without an exam and a guard, they'd be in the model a few weeks later. So the exam is an insurance. Its price is six points, in the four weeks after a change. Whether that's worth it depends:
 
 - If training is cheap, do it every week, with a guard for the data, and think about whether you can afford the insurance.
-- If training is expensive, or if somebody has to approve every change, let the alarm decide.
+- If training is expensive, or if somebody has to approve every change, train rarely: at fixed times, or after an alarm. But first get rid of the alarms from the seasons. Mine led to 15 trainings, and "every 8 weeks" only needed 5.
 - If almost nothing ever changes, train rarely.
 
 ### 8.4 What the simulation doesn't tell you
